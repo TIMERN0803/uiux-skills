@@ -1,0 +1,50 @@
+# mingchang-uiux-workflow v1.3 檢查紀錄
+
+日期：2026-10-07（Asia/Taipei）。
+
+## 來源與整理範圍
+
+- 從「UIUX Skill 建議」讀取完整 v1.3 主檔與第三輪測試／修正說明。
+- 沿用既定 Artifact → Review Subject → UI/UX relevance → Mode → minimum references → evidence → review routing。
+- 保留 Quick／Focused／Full／Break Test／Strategy、Compact／Structured、✅⚠️❌🔎 與 P0–P3 定義。
+- 新增 9 份完整 references；主檔補版本 metadata 與相對 Markdown 連結。
+- 精確化 Compact Full 的 duplicate-submit 例句，區分完整規格缺漏與截圖無法驗證，沒有改變原 evidence 標準。
+
+## 自動結構與封裝檢查
+
+檢查包含：10 份 Skill 檔案與指定 9 個 reference 名稱完全對應、資料夾與 frontmatter name 一致、YAML 語法及欄位合法、description 長度限制、版本一致、UTF-8 內容、沒有 scaffold placeholder、相對連結存在且留在 Skill 內、沒有 symlink 或本機絕對路徑依賴。
+
+ZIP 檢查包含：12 個成員（Skill 10 檔＋INSTALL／VALIDATION）、沒有額外檔案、CRC 完整、封裝內容與來源逐檔一致、沒有不安全解壓路徑。另提供 ZIP 的 SHA-256 檔供搬移核對。
+
+結果：結構與封裝檢查通過；共 10 份 Skill 檔案、9 份 references、26 個有效相對連結。YAML 解析後的 description 為 978 字元，符合 1024 字元限制。
+
+Skill Creator 的 `quick_validate.py` 已嘗試執行，但現有 Python 環境缺少 PyYAML，因此該工具未完成驗證。替代檢查使用 Ruby 的 YAML safe parser 加上實際檔案／連結／封裝檢查，覆蓋其適用的 frontmatter、命名及 placeholder 檢查；不將替代結果宣稱為原工具通過。
+
+## 小幅情境回歸檢查
+
+以下為對完成檔案的規則推演與人工一致性檢查。它確認指引如何路由與判斷，沒有呼叫另一個模型、操作真實 UI、或證明每次模型輸出都相同。
+
+| 情境／證據 | 規則推演結果 | 檢查 |
+|---|---|---|
+| App 首頁：「完整嗎？」 | Quick；通常 QA＋heuristics；總結＋3–5 重點＋下一步 | 通過 |
+| A5 DM：「完整嗎？」 | 不觸發 UI/UX；從 Artifact 與上下文判斷 | 通過 |
+| Figma 簡報：「排版 OK 嗎？」 | 不因工具名稱觸發 | 通過 |
+| 網站 Banner：「顏色太單調？」 | 視覺素材 review | 通過 |
+| 同一 Banner：「高度會壓低 CTA 嗎？」 | 介面層級／可發現性；觸發 UI/UX | 通過 |
+| Web UI：「只看文案」 | Focused；ux-writing，不加入陰影／間距評論 | 通過 |
+| 完整 Desktop/Mobile：手機缺需求指定說明 | 先比較內容；確認缺漏可列 ❌，版面差異不直接判錯 | 通過 |
+| 裁切的 Mobile 截圖，看不到說明 | 🔎；不能確定整頁缺漏 | 通過 |
+| Modal 靜態截圖：Tab 順序？ | 🔎；列初始焦點、Tab 行為與關閉後焦點驗證 | 通過 |
+| 截圖沒顯示 duplicate-submit 防護 | 🔎；不能宣稱 runtime 有缺陷 | 通過 |
+| 完整交付規格確定漏掉必要的重複送出規則 | ❌ documentation gap；與 runtime failure 區分 | 通過 |
+| 工程交付 QA，5 個發現 | Full baseline＋handoff／其他條件式 references；Compact | 通過 |
+| 多頁 onboarding，15 個發現，供團隊共享 | Full；Structured，按需加入 forms、copy、handoff | 通過 |
+| Dashboard：「幫我故意弄壞它」 | Break Test；相關 Content／System／Interaction Stress；測試計畫與已測結果分開 | 通過 |
+| 「這功能值不值得做？」 | Strategy；問題、結果、假設、證據與驗證，先於細節視覺 | 通過 |
+| 「只列問題」 | 不強迫 Strengths 或 ✅ | 通過 |
+
+## 證據與內容一致性
+
+逐份檢查：沒有把未展示狀態當成已確認缺漏；沒有把狀態與 severity 混為一談；沒有以截圖宣稱 accessibility compliance；Focused 不任意擴張；Full 不強制載入全部 references；Break Test 不強制無關分類；Strategy 不捏造研究或產品數據。
+
+這是可搬移檔案包的結構與規則檢查。安裝後的技能發現、實際模型選用與真實產品行為尚需在目標環境驗證。
