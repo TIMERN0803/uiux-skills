@@ -1,40 +1,19 @@
-# Product Strategy — v1.3
+# Product strategy
 
-Use when the uncertainty concerns whether a feature should exist, which problem it solves, prioritization, assumptions, or the outcome to validate. Follow [SKILL.md](../SKILL.md). Do not load strategy merely because the user asks for Full Review.
+Follow [SKILL.md](../SKILL.md) for review modes, evidence status, and priority.
 
-## Reason from the problem
+Don't load merely because Full Review was requested.
 
-Establish what is known about:
+**Reason from the problem.** Establish what's known about: target user and situation; task or unmet need; current workaround; frequency and consequence; behavior/outcome the feature should change; constraints and cost. Separate supplied facts, sourced observations, assumptions, unknowns. Never invent interview findings, adoption numbers, market evidence, or personas.
 
-- the target user and situation;
-- the task or unmet need;
-- the current workaround;
-- frequency and consequence of the problem;
-- the behavior or outcome the feature should change;
-- business/project constraints and delivery cost.
+**Examine the solution.** Does the feature address the underlying problem or just a requested implementation? A client request proves a requirement, not user demand. Compare plausible alternatives (simpler flow, clearer content, process change, deferral). Use JTBD-style reasoning only when it helps.
 
-Separate supplied facts, source-backed observations, assumptions, and unknowns. Do not invent interview findings, adoption numbers, market evidence, or detailed personas.
-
-## Examine the proposed solution
-
-Ask whether the feature addresses the underlying problem or merely expresses a requested implementation. A client request is evidence of a requirement, not proof of user demand. Compare plausible alternatives, including a simpler flow, clearer content, a service/process change, or deferring the feature where those options fit the constraints.
-
-Use JTBD-style reasoning when useful: in a specific situation, a user wants to make progress toward an outcome. Do not force a framework or fill a canvas when a concise decision is enough.
-
-## Form a testable hypothesis
-
-State the suspected problem, proposed intervention, observable outcome, and evidence that would change the decision. For example:
+**Testable hypothesis.** State problem, intervention, observable outcome, and evidence that would change the decision:
 
 「如果重複填寫資料是申請中斷的主要原因，讓符合條件的使用者沿用已確認資料，應能降低重複輸入與中斷；先驗證問題頻率，再決定完整開發。」
 
-Define success/failure criteria from project goals or propose them explicitly as assumptions. Avoid fabricated universal thresholds or a fixed sample size presented as proof.
+Success criteria come from project goals or are labeled as assumptions; no fabricated thresholds or sample sizes.
 
-## Choose a proportionate validation
+**Proportionate validation.** Test the riskiest assumption the cheapest credible way: existing support data/analytics, user conversations, focused prototype, authorized limited experiment. Say what the method can and can't establish. Never contact users, run live experiments, or publish changes just because this skill suggests a method.
 
-Prioritize the riskiest assumption and the least costly credible way to test it: review existing support evidence or analytics, talk to relevant users, test a focused prototype, or run an authorized limited experiment. Explain what the method can and cannot establish. Do not contact users, send messages, run a live experiment, or publish changes solely because this skill recommends a method.
-
-## Strategy output
-
-Give a conditional recommendation: proceed, simplify, validate first, or defer, with the evidence and tradeoff supporting it. Name the key assumption and next validation step. Detailed visual feedback comes after sufficient problem clarity.
-
-Use 🔎 for an important unverified demand or outcome assumption. Use ❌ only when evidence confirms a requirement conflict or other meaningful problem. A hypothesis is not a demonstrated product failure, and Strategy Review need not assign P0–P3 to speculative opportunities.
+**Output.** Conditional recommendation — proceed, simplify, validate first, or defer — with evidence and tradeoff, the key assumption, and the next validation step. Unverified demand → 🔎; ❌ only for a confirmed requirement conflict. P0–P3 not needed for speculative opportunities.
