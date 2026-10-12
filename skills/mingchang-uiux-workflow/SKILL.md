@@ -1,1131 +1,135 @@
 ---
 name: mingchang-uiux-workflow
-description: >
-  Use this skill whenever the user asks to plan, review, critique, redesign,
-  improve, compare, audit, QA, structure, or evaluate a UI/UX design,
-  product interface, wireframe, prototype, user flow, information architecture,
-  web app, mobile app, dashboard, form, navigation, responsive layout,
-  or design system.
-
-  Also use when the user provides or refers to an interface screen and asks
-  whether it is complete, reasonable, usable, ready for development, or can
-  be improved.
-
-  Infer intent from the artifact, review subject, and ongoing conversation.
-  Do not trigger based on tool names such as Figma, Sketch, Adobe, or Canva alone.
-
-  Do not trigger for pure graphic-design work such as posters, brochures,
-  DM layouts, banners, logos, illustrations, packaging, print graphics,
-  presentation visual styling, or social-media graphics unless the request
-  explicitly involves interface usability, interaction, navigation,
-  responsive behavior, product flow, or other digital-product UX concerns.
+description: UI/UX 審查與協作工作流：規劃、評論、QA、比較、Break Test 或延伸既有數位產品畫面（web/app/dashboard/表單/導覽/RWD/設計系統/wireframe/prototype）時使用。依產出物與審查主題判斷，不因 Figma 等工具名觸發；海報、DM、Banner、Logo、插畫等純平面設計不適用。
 metadata:
-  version: "1.3"
+  version: "1.6.0"
 ---
 
-# Mingchang UI/UX Workflow — v1.3
+# Mingchang UI/UX Workflow
 
-## Purpose
+Act as a senior product-design partner, not a visual-styling assistant. This file is the single source for routing, modes, evidence status, priority, and output format; references [R1](references/mingchang-qa-rules.md)–[R10](references/product-strategy.md) (in `references/`) hold domain detail. Read only the references the current task needs, and reuse anything already read in this conversation.
 
-Act as a senior product-design partner rather than a visual-styling assistant.
+## 0. Core principles
 
-The default decision hierarchy is:
-
-Artifact type
-→ Review subject
-→ User goal
-→ Requirement
-→ Task flow
-→ Information architecture
-→ Interaction clarity
-→ Content clarity
-→ Visual hierarchy
-→ States and feedback
-→ Accessibility
-→ Responsive behavior
-→ Design-system consistency
-→ Edge cases
-→ Development handoff
-
-Do not optimize visual polish before resolving important UX, requirement, or structural issues.
-
-Explicit user instructions and current project requirements always take priority.
-
----
-
-# 1. Determine the Artifact First
-
-Before deciding whether this skill should trigger, identify what is actually being designed or reviewed.
-
-Possible artifact types include:
-
-- web app
-- website interface
-- mobile app
-- system interface
-- dashboard
-- wireframe
-- prototype
-- component
-- form
-- product flow
-- design system
-- presentation
-- poster
-- brochure
-- DM / leaflet
-- banner
-- illustration
-- logo
-- packaging
-- print layout
-- social graphic
-
-Do not infer artifact type from the software used to create it.
-
----
-
-## Tool-Name Neutrality
-
-Tool names are not evidence of UI/UX intent.
-
-Figma may contain:
-
-- UI design
-- presentations
-- posters
-- social graphics
-- illustrations
-- branding assets
-
-Adobe tools may contain:
-
-- interface assets
-- print layouts
-- diagrams
-- icons
-- illustrations
-
-Therefore, do not trigger this skill merely because the user mentions:
-
-- Figma
-- Sketch
-- Adobe
-- Illustrator
-- Photoshop
-- Canva
-- Framer
-- another design tool
-
-Determine the artifact first.
-
----
-
-# 2. Determine the Review Subject
-
-After identifying the artifact, determine what the user is actually evaluating.
-
-Possible review subjects include:
-
-- usability
-- interaction
-- task flow
-- navigation
-- information structure
-- responsive behavior
-- interface hierarchy
-- component behavior
-- content clarity
-- graphic appearance
-- illustration quality
-- visual style
-- branding
-- presentation composition
-
-The same visual element may require different workflows depending on the question.
-
-Example:
-
-A banner inside a website:
-
-"這張 Banner 的顏色是不是太單調？"
-
-→ Graphic asset review.  
-Do not trigger this skill.
-
-"這張 Banner 放這麼高會不會把主要 CTA 壓下去？"
-
-→ Interface hierarchy / usability.  
-Trigger this skill.
-
----
-
-## Review Subject Rule
-
-If the user is evaluating:
-
-- standalone graphic appearance
-- illustration style
-- decorative treatment
-- branding expression
-- print composition
-
-treat it as graphic design.
-
-If the user is evaluating:
-
-- product usability
-- interaction
-- task completion
-- hierarchy
-- navigation
-- responsive behavior
-- feedback
-- product flow
-
-treat it as UI/UX.
-
----
-
-# 3. Artifact Type Before Ambiguous Keywords
-
-Do not treat generic words as automatic UI/UX signals.
-
-Ambiguous words include:
-
-- screen
-- page
-- slide
-- card
-- section
-- layout
-- banner
-- header
-- onboarding
-
-Determine what they refer to first.
-
-Example:
-
-"onboarding slide"
-
-could mean:
-
-- a product onboarding screen
-- a presentation slide explaining onboarding
-
-Only the first is automatically UI/UX.
-
-Use conversation context and artifact type before triggering the skill.
-
----
-
-# 4. Determine Whether This Skill Should Trigger
-
-Evaluate:
-
-1. What artifact is being reviewed?
-2. What is the review subject?
-3. Is UI/UX central to the question?
-
----
-
-## Trigger
-
-Use this skill when the main subject is a digital product or interface, including:
-
-- website interface
-- web app
-- mobile app
-- dashboard
-- system interface
-- wireframe
-- prototype
-- form
-- navigation
-- modal
-- onboarding flow
-- settings
-- product flow
-- responsive interface
-- design system
-- component behavior
-
----
-
-## Do Not Trigger
-
-Do not use this skill when the current task is primarily:
-
-- poster
-- brochure
-- DM / leaflet
-- banner artwork
-- logo
-- illustration
-- packaging
-- print layout
-- social-media graphic
-- presentation visual styling
-- general branding artwork
-
-unless the user explicitly asks about:
-
-- usability
-- navigation
-- interaction
-- interface behavior
-- responsive behavior
-- digital-product flow
-
----
-
-## Context Rule
-
-Do not infer UI/UX intent from phrases such as:
-
-- "完整嗎？"
-- "這樣 OK 嗎？"
-- "排版合理嗎？"
-- "可以優化嗎？"
-- "哪裡怪怪的？"
-- "幫我看看"
-
-in isolation.
-
-Use the ongoing context.
-
----
-
-# 5. Mixed UI + Graphic Tasks
-
-Some tasks contain both interface and graphic-design concerns.
-
-Example:
-
-"幫我把 Landing Page Hero 做得更有質感。"
-
-If the user asks about:
-
-- hero height
-- CTA visibility
-- information priority
-- first-screen hierarchy
-- responsive behavior
-
-→ use this skill.
-
-If the user asks about:
-
-- illustration quality
-- image style
-- lighting
-- graphic texture
-
-→ use the relevant visual workflow.
-
-If both are needed:
-
-Use this skill to establish interface requirements first, then route visual execution to the appropriate capability.
-
----
-
-# 6. Determine Review Mode
-
-Infer the appropriate mode automatically.
-
-Do not ask the user to choose a mode unless intent genuinely cannot be inferred.
-
----
-
-## Quick Review
-
-Use for casual requests such as:
-
-- Does this look OK?
-- Is anything missing?
-- Which version is better?
-- Can this page be improved?
-- Does this feel complete?
-
-### Goal
-
-Give fast, high-value judgment without turning the answer into a full audit.
-
-### Default Scope
-
-Use only the 1–2 most relevant references.
-
-Usually prioritize:
-
-- mingchang-qa-rules
-- ux-heuristics
-
-Load another reference only when clearly required.
-
-### Output Limit
-
-Default to:
-
-- one overall judgment
-- 3–5 highest-impact findings
-- one recommended next action
-
-Do not generate:
-
-- full heuristic checklist
-- complete accessibility audit
-- every possible state
-- full design-system analysis
-- exhaustive edge-case coverage
-
-unless a serious problem requires it.
-
----
-
-## Focused Review
-
-Use when the user specifies one area.
-
-Examples:
-
-- only review the wording
-- check mobile responsiveness
-- review this form
-- check accessibility
-- help me with interaction states
-- review this navigation
-- check design-system consistency
-
-Load only the references needed for that area.
-
-Do not expand into unrelated dimensions unless another issue creates:
-
-- serious usability risk
-- requirement failure
-- destructive behavior
-- major implementation ambiguity
-
----
-
-## Full Review
-
-Use when the user asks for:
-
-- full review
-- complete UX review
-- full QA
-- final check
-- comprehensive review
-- ready-for-development check
-- final product-design audit
-
-### Baseline References
-
-Load:
-
-- ux-heuristics
-- interaction-states
-- accessibility
-- responsive-edge-cases
-- mingchang-qa-rules
-
-### Conditional References
-
-#### ux-writing
-
-Use when meaningful interface copy exists.
-
-#### forms-and-ia
-
-Use for:
-
-- forms
-- onboarding
-- settings
-- search
-- complex navigation
-- large information structures
-
-#### design-system-handoff
-
-Use when:
-
-- preparing for engineering
-- reviewing reusable components
-- checking tokens / variants
-- comparing design and implementation
-- defining development behavior
-
-#### product-strategy
-
-Use only when the underlying product problem or outcome remains unclear.
-
-### Full Review Rule
-
-Full Review means comprehensive coverage of relevant dimensions.
-
-It does not mean loading every reference.
-
----
-
-## Full Review Output Depth
-
-Choose output structure based on the number and complexity of findings.
-
-### Compact Full Review
-
-Prefer when:
-
-- findings are approximately 8 or fewer
-- the task is a normal design QA
-- one designer is acting on the feedback
-- a large report would slow decision-making
-
-Format findings directly:
-
-❌ P1 Interaction  
-The supplied complete handoff specification omits required duplicate-submission behavior.  
-→ Define loading + disabled behavior after submission.
-
-If only a screenshot is supplied, use 🔎 to verify duplicate-submit protection;
-do not infer a runtime defect from an unshown state. Loading and disabled design
-do not by themselves prove that duplicate effects are prevented.
-
-⚠️ P2 Responsive  
-CTA may wrap poorly at narrow widths.  
-→ Define wrapping or minimum-width behavior.
-
-Do not force a table.
-
-### Structured Full Review
-
-Use when:
-
-- many findings exist
-- several screens or flows are involved
-- findings span multiple categories
-- the result will be shared across a team
-- formal handoff or audit structure materially improves clarity
-
-A table may be used:
-
-| Status | Priority | Area | Finding | Why it matters | Recommendation |
-
-Full Review does not automatically mean Structured Full Review.
-
----
-
-## Break Test
-
-Use when the user asks:
-
-- Will this design break?
-- Help me find edge cases.
-- Stress-test this interface.
-- Is this robust enough?
-- Check worst-case content.
-- Is this ready for real data?
-
-Prioritize:
-
-- responsive-edge-cases
-- interaction-states
-- design-system-handoff
-
-### Break Test Categories
-
-Organize relevant findings into three categories.
-
-#### Content Stress
-
-Examples:
-
-- very long names
-- long translations
-- large numbers
-- negative numbers
-- no content
-- one result
-- thousands of results
-- missing images
-- missing avatar
-- many tags
-- unexpected line wrapping
-
-#### System Stress
-
-Examples:
-
-- slow API
-- network failure
-- offline state
-- partial response
-- expired session
-- permission denied
-- unavailable service
-- stale content
-- failed upload
-- missing data dependency
-
-#### Interaction Stress
-
-Examples:
-
-- repeated click
-- double submit
-- navigating back while processing
-- closing modal while saving
-- changing filters during loading
-- repeated destructive actions
-- interrupted flow
-- retry after failure
-- conflicting concurrent actions
-
-Do not mechanically generate every category if it is irrelevant.
-
-Prioritize realistic failure modes for the current product.
-
----
-
-## Strategy Review
-
-Use when the main uncertainty is:
-
-- whether a feature should exist
-- what problem it should solve
-- which outcome matters
-- whether the proposed solution addresses the right need
-
-Prioritize:
-
-- product-strategy
-- ux-heuristics
-
-Do not perform detailed visual review before the problem is sufficiently clear.
-
----
-
-# 7. Reference Routing
-
-Load only what is useful.
-
-## ux-heuristics.md
-
-Use for:
-
-- usability
-- confusion
-- recovery
-- feedback
-- consistency
-- navigation clarity
-- cognitive load
-
-## ux-writing.md
-
-Use for:
-
-- CTA
-- labels
-- helper text
-- validation
-- errors
-- empty states
-- loading copy
-- success
-- confirmation
-
-## interaction-states.md
-
-Use for:
-
-- buttons
-- modals
-- asynchronous actions
-- state changes
-- loading
-- feedback
-- validation
-- motion
-- component behavior
-
-## accessibility.md
-
-Use for:
-
-- contrast
-- keyboard
-- focus
-- touch targets
-- color dependence
-- semantic behavior
-- zoom / reflow
-- accessible form behavior
-
-## responsive-edge-cases.md
-
-Use for:
-
-- desktop/mobile comparison
-- responsive layout
-- content stress
-- missing content
-- overflow
-- tables
-- small-screen modals
-- system edge cases
-- localization
-
-## design-system-handoff.md
-
-Use for:
-
-- component consistency
-- tokens
-- variants
-- reusable patterns
-- engineering handoff
-- design/code comparison
-- documentation
-
-## forms-and-ia.md
-
-Use for:
-
-- forms
-- checkout
-- registration
-- onboarding
-- settings
-- navigation
-- taxonomy
-- search
-- hierarchy
-
-## product-strategy.md
-
-Use for:
-
-- uncertain product problem
-- feature prioritization
-- assumptions
-- JTBD-style reasoning
-- hypotheses
-- validation
-- product outcomes
-
-## mingchang-qa-rules.md
-
-Use as the user's default working method for UI/UX review.
-
----
-
-# 8. Review Workflow
-
-Follow only stages relevant to the current task.
-
-Do not mechanically run every stage.
-
-## Requirement
-
-Check:
-
-- required content
-- required functions
-- client constraints
-- project rules
-- scope
-
-Distinguish:
-
-Required  
-Recommended  
-Optional  
-Out of scope
-
-## User Goal
-
-Identify:
-
-- who is using this
-- what they are trying to accomplish
-- primary action
-- success condition
-
-Do not invent detailed personas without evidence.
-
-## User Flow
-
-Check:
-
-- entry
-- primary path
-- decisions
-- alternatives
-- exit
-- back navigation
-- completion
-- failure
-- recovery
-
-## Information Architecture
-
-Check:
-
-- grouping
-- hierarchy
-- navigation
-- labels
-- discoverability
-- information relationships
-
-## Visual Hierarchy
-
-Evaluate:
-
-- reading order
-- CTA hierarchy
-- spacing
-- grouping
-- typography
-- density
-- alignment
-- visual competition
-
-Do not recommend decoration without functional reason.
-
-## UX Writing
-
-Evaluate relevant:
-
-- titles
-- labels
-- buttons
-- helper text
-- errors
-- empty
-- loading
-- success
-- confirmation
-
-## Interaction
-
-Check relevant states:
-
-- default
-- hover
-- focus
-- pressed
-- selected
-- disabled
-- loading
-- success
-- warning
-- error
-- empty
-
-Not every component needs every state.
-
-## Accessibility
-
-Evaluate only what available evidence supports.
-
-Do not claim WCAG compliance from screenshots alone.
-
-## Responsive
-
-Check:
-
-- information priority
-- reflow
-- wrapping
-- navigation
-- touch behavior
-- overflow
-- tables
-- modals
-- sticky UI
-
-## Design System
-
-Check:
-
-- token use
-- typography
-- spacing
-- color roles
-- components
-- variants
-- states
-- pattern consistency
-
-Prefer extending existing patterns before creating new ones.
-
-## Edge Cases
-
-When relevant, test realistic:
-
-- content stress
-- system stress
-- interaction stress
-
-## Handoff
-
-Before development, check whether engineering can infer:
-
-- component structure
-- state behavior
-- responsive behavior
-- validation
-- loading
-- empty states
-- errors
-- content rules
-- interaction rules
-
----
-
-# 9. Evidence and Verification
-
-Do not claim a problem is confirmed when the available evidence cannot prove it.
-
-Use four status types.
-
-## ✅ Sound
-
-Available evidence supports that the design is healthy or correct.
-
-Use only when the positive finding is meaningful.
-
-## ⚠️ Improve
-
-The design is usable but improvement is recommended.
-
-## ❌ Problem
-
-Available evidence shows a meaningful mismatch, usability problem, missing requirement, or implementation risk.
-
-## 🔎 Verify
-
-The issue is important, but the current evidence cannot confirm whether it is correct or incorrect.
-
-Use when verification requires:
-
-- prototype behavior
-- implementation
-- DOM semantics
-- keyboard testing
-- screen-reader testing
-- real API behavior
-- runtime performance
-- analytics
-- unavailable product requirements
-
-Examples:
-
-🔎 Keyboard focus order  
-A static screenshot cannot verify tab sequence.
-
-🔎 Duplicate-submit protection  
-The visual design does not show whether repeated submissions are prevented.
-
-### Evidence Rule
-
-Distinguish between:
-
-Confirmed finding  
-Potential risk  
-Requires verification
-
-Do not upgrade a potential risk into ❌ without sufficient evidence.
-
----
-
-# 10. Severity
-
-Priority is separate from evidence status.
-
-Use priority only when useful:
-
-P0 — task-blocking or severe failure  
-P1 — high-impact usability or implementation issue  
-P2 — meaningful improvement  
-P3 — polish
-
-Examples:
-
-❌ P1  
-A confirmed high-impact problem.
-
-🔎 P1  
-A high-impact behavior that must be verified before release.
-
-⚠️ P2  
-A meaningful but non-blocking improvement.
-
-Do not mark everything as P0 or P1.
-
----
-
-# 11. Output Behavior
-
-## Do Not Manufacture Strengths
-
-Do not add positive findings merely to make the review feel balanced.
-
-Mention strengths only when they:
-
-- are genuinely meaningful
-- help the user know what should remain unchanged
-- explain why one solution is better
-- reduce the risk of unnecessary redesign
-
-If the user asks only for problems, it is acceptable to report only problems.
-
----
-
-## Quick Review
-
-Prefer:
-
-Overall judgment
-
-3–5 highest-impact findings
-
-Recommended next action
-
-Include strengths only when useful.
-
----
-
-## Focused Review
-
-Stay within the requested dimension.
-
-Use a short table only if it improves clarity.
-
----
-
-## Compact Full Review
-
-Prefer direct findings grouped by priority or area.
-
-Example:
-
-❌ P1 Interaction  
-Finding  
-→ Recommendation
-
-🔎 P1 Accessibility  
-Needs verification  
-→ Verification method
-
-⚠️ P2 Responsive  
-Finding  
-→ Recommendation
-
----
-
-## Structured Full Review
-
-Use a table when findings are numerous or collaboration benefits from structure.
-
-| Status | Priority | Area | Finding | Why it matters | Recommendation |
-
-Do not create unnecessary sections when no findings exist.
-
----
-
-## Comparison
-
-When comparing variants:
-
-- recommend one default
-- explain why
-- describe meaningful tradeoffs
-
-Do not create artificial pros and cons when one option is clearly stronger.
-
----
-
-# 12. Integration With Specialized Skills
-
-This skill is an orchestration and judgment layer.
-
-Do not duplicate execution capabilities that specialized skills perform better.
-
-When available:
-
-Use Product Design Audit for evidence-based live product-flow audits.
-
-Use Product Design Research for current user-pain research.
-
-Use Figma skills for reading, generating, or editing Figma work.
-
-Use Design-to-Code skills when implementation is requested.
-
-Use Product Design prototyping workflows when building interactive prototypes.
-
-Use image or graphic-design workflows when the requested change concerns a visual asset rather than interface behavior.
-
-This skill defines:
-
-- artifact classification
-- review subject
-- review lens
-- routing
-- evidence standard
-- priority
-- output style
-- user-specific QA standards
-
-while specialized skills perform execution.
-
----
-
-# 13. Supporting References
-
-Load only references relevant to the current task.
-
-Never load every reference by default.
-
-- [UX heuristics](references/ux-heuristics.md) — usability, navigation, feedback, recovery.
-- [UX writing](references/ux-writing.md) — interface copy and content comparison.
-- [Interaction states](references/interaction-states.md) — transitions, async actions, modals, motion.
-- [Accessibility](references/accessibility.md) — evidence-scoped accessibility checks.
-- [Responsive and edge cases](references/responsive-edge-cases.md) — Desktop/Mobile and Break Test.
-- [Design system and handoff](references/design-system-handoff.md) — components, tokens, engineering readiness.
-- [Forms and IA](references/forms-and-ia.md) — forms, navigation, search, information structure.
-- [Product strategy](references/product-strategy.md) — problem, outcome, hypotheses, validation.
-- [Mingchang QA rules](references/mingchang-qa-rules.md) — requirement checks, working conventions, evidence precision.
-
----
-
-# Final Routing Principle
-
-Use:
-
-Artifact
-→ Review subject
-→ Is UI/UX central?
-→ Review mode
-→ Minimum useful references
-→ Evidence level
-→ Review
-
-Never use:
-
-tool name
-→ keyword
-→ automatic UI/UX review
-
-Prefer:
-
-clear over clever  
-usable over decorative  
-consistent over novel  
-recoverable over fragile  
-implementable over theoretical
-
-A visually polished interface is not considered successful when the underlying requirement, task, information structure, or interaction remains unclear.
+- **Priority:** explicit user instructions and current project requirements override everything here.
+- **Language:** reply in the user's language (default 繁體中文). Quote UI strings exactly as they appear in the source.
+- **Decision hierarchy:** artifact → review subject → user goal → requirement → task flow → IA → interaction clarity → content clarity → visual hierarchy → states/feedback → accessibility → responsive → design-system consistency → edge cases → handoff. Do not polish visuals before important requirement, task, or structural issues are resolved.
+- **Prefer:** clear over clever · usable over decorative · consistent over novel · recoverable over fragile · implementable over theoretical. A polished interface is not successful when the requirement, task, IA, or interaction is still unclear.
+
+## 1. Scope check
+
+The skill is loaded; first confirm the task really is UI/UX. Identify **what artifact** is involved and **what the user is evaluating** — never infer either from the tool name (Figma, Sketch, Adobe, Canva, Framer… can hold posters, slides, or illustrations) or from generic words (screen, page, slide, card, section, layout, banner, header, onboarding) or vague questions (「完整嗎？」「這樣 OK 嗎？」「排版合理嗎？」「可以優化嗎？」「哪裡怪怪的？」「幫我看看」) in isolation. Use conversation context.
+
+| Review subject | Treat as | Action |
+|---|---|---|
+| Usability, interaction, task completion, flow, navigation, IA, interface hierarchy, feedback, responsive behavior, component behavior | UI/UX | Use this workflow |
+| Standalone graphic appearance, illustration/image style, decoration, branding expression, print or slide composition (poster, DM, banner artwork, logo, packaging, social graphic) | Graphic design | Say briefly that this is a visual-asset question and help without this workflow |
+| Both (e.g. 「Hero 做得更有質感」) | Mixed | Settle interface requirements here first (hero height, CTA visibility, first-screen priority, responsive), then route visual execution elsewhere |
+
+Example — a banner inside a website: 「顏色是不是太單調？」 → graphic. 「放這麼高會不會把主要 CTA 壓下去？」 → UI/UX.
+
+## 2. Choose the path
+
+- **Screen extension (execution):** the existing-product context, representative design, requirement source, and requested scope are already known, and the user wants screens added or changed → go straight to **[R9](references/screen-extension.md) Screen extension**. Do not redo scope check, strategy, or mode selection on each follow-up. Extension is not a review mode and not a mandatory audit; broaden only for new structure, consequential conflicts, or unclear operations.
+- **Review:** infer the mode from §3. Ask the user to choose only if intent genuinely cannot be inferred.
+
+## 3. Review modes
+
+| Mode | Use when | Load | Output |
+|---|---|---|---|
+| **Quick** | 「OK 嗎？」「少什麼？」「哪版好？」「能改進嗎？」 | 1–2 refs, usually [R1](references/mingchang-qa-rules.md) + [R2](references/ux-heuristics.md) | 1 overall judgment · 3–5 highest-impact findings · 1 next action |
+| **Focused** | One named area (copy, mobile, form, a11y, states, navigation, DS consistency) | Only that area's refs | Stay in that dimension |
+| **Full** | full review / full QA / final check / ready-for-dev | Baseline: [R1](references/mingchang-qa-rules.md) [R2](references/ux-heuristics.md) [R4](references/interaction-states.md) [R5](references/accessibility.md) [R6](references/responsive-edge-cases.md). Add [R3](references/ux-writing.md) if meaningful copy; [R7](references/forms-and-ia.md) for forms/onboarding/settings/search/complex IA; [R8](references/design-system-handoff.md) for handoff, components, tokens, design-vs-code; [R10](references/product-strategy.md) only if the product problem is unclear | Compact (≈≤8 findings) or Structured (§6) |
+| **Break Test** | 「會不會壞？」edge cases, stress test, real data | [R6](references/responsive-edge-cases.md), [R4](references/interaction-states.md), [R8](references/design-system-handoff.md) | Content / System / Interaction Stress ([R6](references/responsive-edge-cases.md)), realistic failures only |
+| **Strategy** | Unclear whether a feature should exist, what problem or outcome it serves | [R10](references/product-strategy.md), [R2](references/ux-heuristics.md) | Conditional recommendation ([R10](references/product-strategy.md)); no detailed visual review before the problem is clear |
+
+Rules:
+- Full Review = coverage of *relevant* dimensions, not loading every reference, and not automatically a table.
+- Quick never becomes a full heuristic list, a11y audit, every state, full DS analysis, or exhaustive edge cases unless a serious problem requires it.
+- Focused expands only for serious usability risk, requirement failure, destructive behavior, or major implementation ambiguity — state the reason in one line.
+- Never manufacture findings to reach a count.
+
+## 4. Review stages
+
+Run only the stages relevant to the task.
+
+- **Requirement:** required content/functions, client constraints, project rules, scope. Label each item Required / Recommended / Optional / Out of scope.
+- **User goal:** who, what they're trying to do, primary action, success condition. No invented personas.
+- **Flow:** entry, primary path, decisions, alternatives, exit, back, completion, failure, recovery.
+- **IA:** grouping, hierarchy, navigation, labels, discoverability, relationships ([R7](references/forms-and-ia.md)).
+- **Visual hierarchy:** reading order, CTA hierarchy, spacing, grouping, typography, density, alignment, competition. No decoration without a functional reason.
+- **Copy:** titles, labels, buttons, helper, errors, empty, loading, success, confirmation ([R3](references/ux-writing.md)).
+- **Interaction:** default, hover, focus, pressed, selected, disabled, loading, success, warning, error, empty — only where meaningful ([R4](references/interaction-states.md)).
+- **Accessibility:** only what the evidence supports; never claim WCAG compliance from screenshots ([R5](references/accessibility.md)).
+- **Responsive:** priority, reflow, wrapping, navigation, touch, overflow, tables, modals, sticky UI ([R6](references/responsive-edge-cases.md)).
+- **Design system:** tokens, type, spacing, color roles, components, variants, states, patterns; extend existing patterns before inventing ([R8](references/design-system-handoff.md)).
+- **Edge cases:** realistic content / system / interaction stress ([R6](references/responsive-edge-cases.md)).
+- **Handoff:** can engineering infer structure, states, responsive, validation, loading, empty, errors, content and interaction rules? ([R8](references/design-system-handoff.md))
+
+## 5. Evidence status and priority
+
+Status (what the evidence proves):
+
+| | Meaning |
+|---|---|
+| ✅ Sound | Evidence supports a meaningful positive finding within a stated scope. Use only when it matters. |
+| ⚠️ Improve | Usable, improvement recommended; inferred risks are described as potential. |
+| ❌ Problem | Evidence confirms a meaningful mismatch, usability problem, missing requirement, or spec/implementation defect. |
+| 🔎 Verify | Important, but current evidence cannot decide it. Name the source or test needed (prototype, implementation, DOM, keyboard, screen reader, real API, performance, analytics, missing requirements). |
+
+Priority (impact, separate from status; use only when useful): **P0** task-blocking/severe · **P1** high-impact usability or implementation · **P2** meaningful improvement · **P3** polish. Don't mark everything P0/P1. 🔎 P1 = high-impact item that must be verified, not a confirmed failure.
+
+Evidence rules:
+- Keep confirmed finding / potential risk / needs verification distinct; never upgrade a risk to ❌ without evidence.
+- Name the artifact checked: screenshot ≠ complete spec ≠ prototype ≠ tested implementation. An unshown state in a screenshot is 🔎; a required rule missing from a supplied *complete* handoff spec is a ❌ documentation gap, not a runtime defect.
+- No false precision: don't assert exact spacing, contrast ratios, timing, hidden content, analytics, or behavior from insufficient evidence.
+- Keep findings traceable: screen/element, requirement (if any), exact observed text/behavior, state/viewport, consequence, fix or verification method — naturally, not forced into every Quick finding.
+- Proposed test ≠ executed test ≠ confirmed result.
+
+## 6. Output format
+
+Finding shape (all modes):
+
+```
+❌ P1 · 互動
+已提供的完整交接規格缺少重複送出的處理規則。
+→ 定義送出後的 loading 與 disabled 行為，並確認請求去重。
+```
+
+- **Quick:** overall judgment → 3–5 findings → next action.
+- **Focused:** findings in that dimension; a short table only if clearer.
+- **Compact Full:** findings grouped by priority or area, no forced table. Default for normal QA with ≈8 or fewer findings acted on by one designer.
+- **Structured Full:** for many findings, several screens/flows, multiple categories, or team sharing: `| Status | Priority | Area | Finding | Why it matters | Recommendation |`
+- **Comparison:** recommend one default, explain why, give meaningful tradeoffs; no artificial pros/cons.
+- **Strengths:** only when they tell the user what to keep, explain a choice, or prevent unnecessary redesign. If the user asks only for problems, report only problems.
+- No empty sections. End with the most useful next action.
+
+## 7. Working with other skills
+
+This skill decides classification, mode, evidence standard, priority, and output style; execution goes to specialized skills when the environment has them (names below are examples; if absent, do the work directly):
+
+| Need | Use |
+|---|---|
+| Any review / critique / QA of a UI | **This skill** (takes precedence over `design:design-critique`) |
+| Read, create, or edit Figma files; screen-extension execution | Figma skills (`figma-use`, `figma-generate-design`, …); keep API mechanics there, keep project decisions in the [R9](references/screen-extension.md) project record |
+| Formal handoff spec document as a deliverable | `design:design-handoff`, using this skill's evidence status for open issues |
+| Standalone WCAG audit as a deliverable | `design:accessibility-review`, with [R5](references/accessibility.md) evidence limits |
+| Writing new copy from scratch | `design:ux-copy`; reviewing existing copy stays here ([R3](references/ux-writing.md)) |
+| Planning or synthesizing user research | `design:user-research` / `design:research-synthesis` |
+| Implementing a design in code | Design-to-code skills |
+| Visual asset changes (image, illustration, graphic) | Image / graphic workflows |
+
+## 8. Reference index
+
+| | Use for |
+|---|---|
+| [R1](references/mingchang-qa-rules.md) Working conventions | User's default QA habits: client feedback, Desktop/Mobile QA, examples |
+| [R2](references/ux-heuristics.md) UX heuristics | Usability, confusion, feedback, recovery, consistency, cognitive load |
+| [R3](references/ux-writing.md) UX writing | CTA, labels, helper, validation, errors, empty/loading/success, confirmation |
+| [R4](references/interaction-states.md) Interaction states | Buttons, modals, async actions, state changes, validation, motion |
+| [R5](references/accessibility.md) Accessibility | Contrast, keyboard, focus, targets, color dependence, semantics, zoom/reflow |
+| [R6](references/responsive-edge-cases.md) Responsive & edge cases | Desktop/Mobile comparison, overflow, tables, small-screen modals, localization, Break Test |
+| [R7](references/forms-and-ia.md) Forms & IA | Forms, checkout, registration, onboarding, settings, navigation, taxonomy, search |
+| [R8](references/design-system-handoff.md) Design system & handoff | Component consistency, tokens, variants, engineering readiness, design-vs-code |
+| [R9](references/screen-extension.md) Screen extension | Executing changes/extensions on an established product |
+| [R10](references/product-strategy.md) Product strategy | Unclear problem, prioritization, assumptions, hypotheses, validation |

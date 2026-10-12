@@ -1,37 +1,26 @@
-# Interaction States — v1.3
+# Interaction states
 
-Use for components, modals, asynchronous actions, validation, feedback, and motion. Follow [SKILL.md](../SKILL.md). Review transitions and recovery, not just a collection of state drawings.
+Follow [SKILL.md](../SKILL.md) for review modes, evidence status, and priority.
 
-## Build a relevant state model
+Review transitions and recovery, not a collection of state drawings.
 
-For the current action, identify: trigger → current state → feedback → available actions → next state → recovery. Consider default, hover, focus, pressed, selected, disabled, loading, success, warning, error, and empty only where meaningful. Touch interactions do not rely on hover.
+**State model.** For each action: trigger → current state → feedback → available actions → next state → recovery. Touch has no hover. Record where behavior is defined (spec, prototype, code, observed runtime).
 
-Record where behavior is defined: supplied specification, interactive prototype, code, or observed runtime. An unshown state in a screenshot is 🔎, not proof that the implementation lacks it. An explicitly required behavior absent from the supplied complete handoff specification can be a confirmed documentation defect; describe that scope.
+**Async actions**
+- Distinguish idle, processing, success, failure; make the accepted action and progress understandable.
+- Define which controls stay usable while processing — disabling everything isn't automatic.
+- Submissions: verify protection against duplicate effects; a disabled-looking button doesn't prove deduplication.
+- Failure: what input remains, where the error shows, how retry works. Never silently close and discard work.
+- Filters/queries changed during loading: an earlier response must not overwrite a newer result.
+- Optimistic updates: pending feedback, failure recovery, reconciliation.
+- Define navigate-away, close-dialog, and interruption behavior.
 
-## Asynchronous actions
+**Modals.** Check purpose, title, consequence, primary/secondary actions, loading/error/success transitions. Define dismissal (close, backdrop, Escape, mobile back) per task; destructive or unsaved flows may differ from informational ones. Keyboard/AT checks — initial focus, contained navigation, accessible name, background interaction, focus return — can't be verified from static visuals ([R5](accessibility.md)).
 
-- Distinguish idle, processing, successful completion, and failure. Make the accepted action and current progress understandable.
-- Define which controls remain usable during processing. Disabling everything is not an automatic solution.
-- For submissions, verify protection against duplicate effects. A disabled-looking button cannot prove request deduplication.
-- On failure, define what input remains, where the error appears, and how retry works. Do not silently close a form and discard work.
-- When filters or queries change during loading, verify that an earlier response cannot replace a newer result.
-- For optimistic updates, define pending feedback, failure recovery, and reconciliation when those behaviors apply.
-- Specify what happens if the user navigates away, closes the dialog, or interrupts the operation.
-
-## Modal review
-
-Check the modal's purpose, title, consequence, primary/secondary actions, and applicable loading/error/success transitions. Define dismiss behavior for close, backdrop, Escape, and mobile navigation according to the task. A destructive or unsaved flow may need different dismissal rules from an informational dialog.
-
-Keyboard and assistive-technology verification should cover initial focus, contained navigation for a modal, accessible naming, background interaction, and focus restoration after closing. Static visuals cannot verify these behaviors. Read [accessibility.md](accessibility.md) when that review is relevant; use [ux-writing.md](ux-writing.md) for action and state wording.
-
-## Motion
-
-Use motion to clarify change, progress, or relationships. Ensure essential actions and feedback remain understandable with reduced motion. Assess interruption and completion behavior in a prototype or implementation; screenshots cannot prove duration or animation quality.
-
-## Findings
+**Motion.** Motion clarifies change, progress, or relationships; essentials stay understandable with reduced motion. Duration and interruption need a prototype or implementation.
 
 🔎 P1 · 重複送出  
 目前只有正常狀態截圖，無法確認處理中再次點擊是否會建立第二筆申請。  
 → 在慢速回應下重複送出，核對請求與最終資料是否只有一次有效操作。
 
-If the test actually produces duplicate records, report ❌ with the reproduction and observed consequence. Do not convert a proposed test into an executed result.
+If the test actually produces duplicates, report ❌ with reproduction and consequence.

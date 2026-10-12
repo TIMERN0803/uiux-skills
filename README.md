@@ -1,10 +1,10 @@
 # Mingchang UI/UX Workflow
 
-個人跨電腦使用的 UI/UX review Skill，版本 **v1.3**。
+個人跨電腦使用的 UI/UX review Skill，版本 **v1.6.0**。
 
 ## 內容
 
-完整內容位於 [skills/mingchang-uiux-workflow/SKILL.md](skills/mingchang-uiux-workflow/SKILL.md)，包含主檔與 9 份 references。
+完整內容位於 [skills/mingchang-uiux-workflow/SKILL.md](skills/mingchang-uiux-workflow/SKILL.md)，包含主檔與 10 份 references（含獨立的「延伸既有畫面」流程 `screen-extension.md`）。
 
 - Artifact／Review Subject 優先的 routing，避免工具名稱或模糊關鍵字誤觸。
 - Quick、Focused、Full、Break Test、Strategy 五種 review mode。
@@ -12,6 +12,8 @@
 - ✅ Sound、⚠️ Improve、❌ Problem、🔎 Verify；evidence status 與 P0–P3 分開。
 - Desktop／Mobile 先比較內容，再檢查 responsive behavior。
 - Break Test 區分適用的 Content／System／Interaction Stress。
+- 既有產品畫面延伸（Screen extension）為獨立執行流程，不屬於審查模式。
+- 回覆語言跟隨使用者，預設繁體中文。
 
 ## 在另一台電腦安裝
 
