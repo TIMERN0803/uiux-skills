@@ -36,6 +36,19 @@
 
 Codex 官方目前列出的使用者技能目錄是 `~/.agents/skills`。部分本機安裝工具使用 `$CODEX_HOME/skills`（通常為 `~/.codex/skills`）；請依目標環境與工具確認發現位置。
 
+## 版本管理
+
+目前版本：**v1.6.0**。版本號必須同時出現在：
+
+| 位置 | 用途 |
+|---|---|
+| `SKILL.md` 的 `metadata.version` | Codex／repo 讀取 |
+| `SKILL.md` 第一個標題 `# Mingchang UI/UX Workflow — vX.Y.Z` | claude.ai 儲存 skill 時只保留 name、description 與內文，不保留 metadata，所以內文標題是唯一看得到版本的地方 |
+| [CHANGELOG.md](CHANGELOG.md) | 變更紀錄 |
+| Git tag `vX.Y.Z` | 對應 repo 快照 |
+
+claude.ai 使用單檔版（references 併入附錄）。用 `python3 tools/build_single_file.py` 從本 repo 產生，確保兩邊內容一致。更新時：先改 repo、更新上述四處、合併後打 tag，再用產出的單檔更新 claude.ai。
+
 ## 維護
 
 主檔與 references 一起維護，版本標記在 SKILL.md 的 `metadata.version`。更新前檢查路徑、命名、routing 及 evidence 規則一致性。此版本的檢查紀錄在 [VALIDATION.md](VALIDATION.md)。
