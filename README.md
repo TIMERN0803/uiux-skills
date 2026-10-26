@@ -1,21 +1,21 @@
 # Mingchang UI/UX Workflow
 
-個人跨電腦使用的 UI/UX review Skill，版本 **v1.6.0**。
+明彰個人跨電腦使用的 UI/UX Skill 正本。這裡是唯一正本：claude.ai 上的 Skill 與各專案交接 repo（例如 `tzuchi-codex-handoff`）裡的副本，都以這裡的版本為準。
 
 ## 內容
 
-完整內容位於 [skills/mingchang-uiux-workflow/SKILL.md](skills/mingchang-uiux-workflow/SKILL.md)，包含主檔與 10 份 references（含獨立的「延伸既有畫面」流程 `screen-extension.md`）。
+| Skill | 版本 | 用途 | 誰使用 |
+|---|---|---|---|
+| [mingchang-uiux-workflow](skills/mingchang-uiux-workflow/SKILL.md) | **v2.3.0** | UI/UX 審查、畫面延伸、Figma 工具分流、委派 Codex 執行與驗收 | Claude、Codex |
+| [ui-spec-reviewer](skills/ui-spec-reviewer/SKILL.md) | **v1.0.0** | 獨立審查員：比對 PM Spec、Wireframe 與 UI，輸出可逐列決策的差異表 | Claude（Codex 不需要安裝，維持「執行者不自己驗收」） |
 
-- Artifact／Review Subject 優先的 routing，避免工具名稱或模糊關鍵字誤觸。
-- Quick、Focused、Full、Break Test、Strategy 五種 review mode。
-- Compact／Structured Full Review，依問題量與協作需求調整輸出。
-- ✅ Sound、⚠️ Improve、❌ Problem、🔎 Verify；evidence status 與 P0–P3 分開。
-- Desktop／Mobile 先比較內容，再檢查 responsive behavior。
-- Break Test 區分適用的 Content／System／Interaction Stress。
-- 既有產品畫面延伸（Screen extension）為獨立執行流程，不屬於審查模式。
-- 回覆語言跟隨使用者，預設繁體中文。
+`mingchang-uiux-workflow` 自 v2.x 起為單一檔案，只保留明彰自己的習慣與實務規則；一般 UX 知識不再另列 references。專案事實寫在各專案的交接文件，不寫進 Skill。
 
-## 在另一台電腦安裝
+## 更新 claude.ai
+
+v2.x 起不需要轉檔：把對應的 `SKILL.md` 內容存成 claude.ai 的 Skill 即可（name 與 description 會從開頭的 frontmatter 讀取）。
+
+## 在另一台電腦安裝（Codex）
 
 1. 登入有權限存取本私人 repository 的 GitHub 帳號。
 2. 在該電腦的 Codex 輸入：
@@ -28,32 +28,24 @@
 
 私人 repository 的安裝需要該電腦已具備適當的 GitHub 存取方式。不要把密碼、token 或其他憑證寫入 repository 或聊天內容。
 
-安裝是每台電腦各自保存本機副本。更新 GitHub 後不代表所有電腦的已安裝副本會自動更新；需在各台電腦請 Codex 更新，並確認來源版本。若技能未出現在清單，可重新啟動 Codex。
+安裝是每台電腦各自保存本機副本，更新 GitHub 不會自動更新已安裝的副本；需在各台電腦請 Codex 重新安裝並確認版本。Codex 官方列出的使用者技能目錄是 `~/.agents/skills`。
 
-## 手動安裝與搬移
-
-下載本 repository，將 `skills/mingchang-uiux-workflow` 整個資料夾複製到目標環境的使用者技能目錄。保留 `references/` 與相對路徑，不要只搬移 `SKILL.md`。
-
-Codex 官方目前列出的使用者技能目錄是 `~/.agents/skills`。部分本機安裝工具使用 `$CODEX_HOME/skills`（通常為 `~/.codex/skills`）；請依目標環境與工具確認發現位置。
+各專案交接 repo 的 `skills/` 是給該專案 Codex 讀的副本，正本更新後由 Claude 在該 repo 同步。
 
 ## 版本管理
 
-目前版本：**v1.6.0**。版本號必須同時出現在：
+版本號必須同時出現在：
 
 | 位置 | 用途 |
 |---|---|
 | `SKILL.md` 的 `metadata.version` | Codex／repo 讀取 |
-| `SKILL.md` 第一個標題 `# Mingchang UI/UX Workflow — vX.Y.Z` | claude.ai 儲存 skill 時只保留 name、description 與內文，不保留 metadata，所以內文標題是唯一看得到版本的地方 |
+| `SKILL.md` 第一個標題 `# ... — vX.Y.Z` | claude.ai 儲存 skill 時不保留 metadata，內文標題是唯一看得到版本的地方 |
 | [CHANGELOG.md](CHANGELOG.md) | 變更紀錄 |
-| Git tag `vX.Y.Z` | 對應 repo 快照 |
+| Git tag `<skill>-vX.Y.Z` | 對應 repo 快照 |
 
-claude.ai 使用單檔版（references 併入附錄）。用 `python3 tools/build_single_file.py` 從本 repo 產生，確保兩邊內容一致。更新時：先改 repo、更新上述四處、合併後打 tag，再用產出的單檔更新 claude.ai。
+更新順序：先改 repo、更新上述四處、合併後打 tag，再更新 claude.ai 與各交接 repo 的副本。每次更新的檢查紀錄寫在 [VALIDATION.md](VALIDATION.md)。
 
-## 維護
-
-主檔與 references 一起維護，版本標記在 SKILL.md 的 `metadata.version`。更新前檢查路徑、命名、routing 及 evidence 規則一致性。此版本的檢查紀錄在 [VALIDATION.md](VALIDATION.md)。
-
-這個 repository 用於雲端保存與分發指引檔案，不包含執行服務。Figma、Product Design 等整合需目標環境具備相關能力。
+這個 repository 用於雲端保存與分發指引檔案，不包含執行服務。Figma、Figwright 等整合需目標環境具備相關能力。
 
 ## 官方文件
 

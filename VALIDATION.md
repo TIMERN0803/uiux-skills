@@ -1,3 +1,21 @@
+# 2026-10-26 變更與檢查紀錄
+
+## 變更
+- mingchang-uiux-workflow：v1.6.0 → v2.3.0（同步 claude.ai 版本），移除 references 與單檔轉換工具。
+- 新增 ui-spec-reviewer v1.0.0。
+
+## 本次已執行的檢查
+- v2.3.0 內文與 claude.ai 版本、`tzuchi-codex-handoff` 副本逐字比對，frontmatter 以下完全一致。
+- 兩個 SKILL.md 的 frontmatter 皆有 name、description、metadata.version，且與內文標題版本一致。
+- repo 內沒有殘留指向 `references/` 或 `tools/` 的連結。
+
+## 尚未驗證
+- 未在 Codex 實際重新安裝 v2.3.0 並測試觸發。
+- ui-spec-reviewer 尚未用真實 Spec 與 Figma 畫面試跑。
+- `xinchen-codex-handoff` 的副本版本未比對。
+
+---
+
 # mingchang-uiux-workflow v1.6.0 變更與檢查紀錄
 
 日期：2026-10-12（Asia/Taipei）。以 v1.5.2 為基礎整理，內容規則不變，主要精簡結構。

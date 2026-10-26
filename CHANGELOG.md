@@ -1,5 +1,15 @@
 # Changelog
 
+## ui-spec-reviewer v1.0.0 — 2026-10-26
+- 新增獨立審查員 skill：比對 PM Spec、Wireframe 與 UI，只找差異不改稿，輸出差異表（決定欄留空）與三選一結論。
+- 狀態與優先級沿用 mingchang-uiux-workflow §4（✅ ❌ 🔎、P0–P3）。
+- 需求項目編號用 S01、S02…，與交接 repo 驗收紀錄的 R1、R2… 分開。
+
+## mingchang-uiux-workflow v2.3.0 — 2026-10-26 同步進 repo
+- 以 claude.ai 與各交接 repo 使用中的 v2.3.0 取代 repo 的 v1.6.0；內文逐字一致，只補上 `metadata.version`。
+- 結構改為單一檔案，只保留明彰的習慣與實務規則；移除 `references/` 與 `tools/build_single_file.py`（舊內容保留在 git 歷史）。
+- v1.7.0–v2.3.0 在 claude.ai 與專案協作中迭代，未逐版記錄；主要新增可見於本版：協作預設（§1）、預設慣例（§5）、元件與 DS（§6）、Plugin API 陷阱（§9）、Figwright／use_figma 工具分流（§10）、委派 Codex 執行與獨立驗收（§11）。
+
 ## v1.6.0 — 2026-10-12
 - 以 v1.5.2 為基礎整理，規則不變，精簡結構（主檔 1,142 → 135 行）。
 - 觸發判斷濃縮為單一「範圍確認」；模式、狀態、優先級、輸出格式各只定義一次。
