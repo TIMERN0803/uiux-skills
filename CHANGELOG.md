@@ -1,5 +1,10 @@
 # Changelog
 
+## mingchang-uiux-workflow v2.3.1 — 2026-10-27
+- §6 命名：所有工具建立的圖層都要語意化命名，不接受 `Frame 123`／`Rectangle 4`。
+- §6 Tokens：明示綁 token／style 的規則適用於所有寫入（含 Figwright `batch`、use_figma 對一般畫面的修改），寫入後重讀確認綁定。
+- 背景：停用 claude2figma 外掛（figma-preflight／style-binding／component-rules／reference-interpreter）後，把其中仍有價值且本檔未涵蓋的兩點併入；其餘規則 §6 原本已有。
+
 ## ui-spec-reviewer v1.0.0 — 2026-10-26
 - 新增獨立審查員 skill：比對 PM Spec、Wireframe 與 UI，只找差異不改稿，輸出差異表（決定欄留空）與三選一結論。
 - 狀態與優先級沿用 mingchang-uiux-workflow §4（✅ ❌ 🔎、P0–P3）。

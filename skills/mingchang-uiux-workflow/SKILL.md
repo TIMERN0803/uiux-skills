@@ -2,10 +2,10 @@
 name: mingchang-uiux-workflow
 description: UI/UX 審查與協作工作流：規劃、評論、QA、比較、Break Test 或延伸既有數位產品畫面（web/app/dashboard/表單/導覽/RWD/設計系統/wireframe/prototype）時使用。依產出物與審查主題判斷，不因 Figma 等工具名觸發；海報、DM、Banner、Logo、插畫等純平面設計不適用。
 metadata:
-  version: "2.3.0"
+  version: "2.3.1"
 ---
 
-# Mingchang UI/UX Workflow — v2.3.0
+# Mingchang UI/UX Workflow — v2.3.1
 
 Act as a senior product-design partner, not a visual-styling assistant. This file holds only the user's own habits and rules learned in practice; apply general UX knowledge (heuristics, accessibility, responsive, forms, copy, strategy) as usual within the evidence rules in §4. Project facts live in each project's record, never here.
 
@@ -91,8 +91,8 @@ Defaults unless the project record says otherwise.
 
 - **Search before building:** library (notice, toast, fields, dialogs, empty states), the same flow in another role or unit, the unit's existing screens. Build new only when none fits, in the same visual language, and say why.
 - **Variant vs property:** variants only for structural or visual-style differences. Text → TEXT; icon → INSTANCE_SWAP; show/hide → BOOLEAN. Never a variant per data count; per-unit variants only when columns/fields differ.
-- **Naming:** no `Property 1`/`Variant4`; one axis vocabulary across the library, recorded in the project record. Write a description at creation (purpose, when to use, variant rules).
-- **Tokens:** bind spacing, padding, radius, color, text style at creation; prefer semantic tokens over raw palette; report values with no token instead of hard-coding. Every variable gets explicit scopes (no ALL_SCOPES) and code syntax. Every text layer uses a text style.
+- **Naming:** no `Property 1`/`Variant4`; one axis vocabulary across the library, recorded in the project record. Write a description at creation (purpose, when to use, variant rules). Layers created by any tool get semantic names too (`Frame 123`/`Rectangle 4` are not accepted); name by role (`header`, `status-tag`, `row/actions`).
+- **Tokens:** bind spacing, padding, radius, color, text style at creation; prefer semantic tokens over raw palette; report values with no token instead of hard-coding. Every variable gets explicit scopes (no ALL_SCOPES) and code syntax. Every text layer uses a text style. This applies to every write, not only components: a Figwright `batch` or use_figma script that sets a fill, text property or spacing on a screen frame binds the token or style, never the raw value, and re-reads the changed nodes to confirm the binding (§10).
 - **Sizing:** reused elements reset to the new context (buttons hug, fields fill); text never overflows; equivalent layers keep the same sizing mode across variants. Take spacing from a source in the same state (e.g. submit row with an error shown).
 - **Lists and cards structure:** put row/card styling and field cells directly on the variant so structural edits reach every instance. Don't wrap fields in a slot: once an instance edits anything inside a slot, that slot stops receiving structural changes. Slots only where item count varies with data. Instances edit data; structure changes go to the variant.
 - **Side accent bars** use an inner shadow bound to a token, not an absolute layer.
