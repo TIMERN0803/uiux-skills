@@ -1,5 +1,12 @@
 # Changelog
 
+## mingchang-uiux-workflow v2.3.3 — 2026-10-28
+- §1 協作預設：新增「模型分工」——Opus（或 Fable）負責企劃與驗收，執行清單存進 Project（`claude/執行清單_<日期>.md`），Codex 的 TASK_SPEC 也由它寫，執行後用與執行者不同的工具驗收；Sonnet 在 Project 開新對話只照清單執行；清單逐條寫節點 ID、目前值、目標值、讀回方式，需使用者先回答的事標「沒回覆就不做」，現況與清單不符就停下交回 Opus；Codex 只接規則已定、數量大的批次。
+- §1 One unit per conversation：一串對話處理一個主題；主題結束或對話太長時，給使用者可直接貼到新對話的 prompt。
+- §11 Contract：TASK_SPEC 指定的工具優先於 AGENTS 的預設工具，規格須寫明。
+- §11 Verify independently：驗收時發現、用 use_figma 腳本幾次呼叫就能完成的小修正，Claude 直接修並記在驗收紀錄，不再開一輪交給 Codex。
+- 背景：2026-10-28 試行模型分工後確認；同日 Codex 照 AGENTS 預設改用官方 use_figma、沒照 TASK_SPEC 用 Figwright，結果用完額度。
+
 ## mingchang-uiux-workflow v2.3.2 — 2026-10-28
 - §10 工具分流：token／style 綁定移出 Figwright `batch`；大量寫入（綁變數、批次改屬性）改用 use_figma，一個分區一支腳本、迴圈寫在腳本內，先試做一項並讀回再跑整批。
 - §10：Figwright 綁變數曾回報成功、用 Figwright 讀回也顯示已綁，但實際未寫入檔案（同輪改名正常；原因未查明）。批次前須用 use_figma 或使用者在 Figma 目視確認一項有綁上，否則改用 use_figma。
