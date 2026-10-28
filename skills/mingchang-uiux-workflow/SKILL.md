@@ -2,10 +2,10 @@
 name: mingchang-uiux-workflow
 description: UI/UX 審查與協作工作流：規劃、評論、QA、比較、Break Test 或延伸既有數位產品畫面（web/app/dashboard/表單/導覽/RWD/設計系統/wireframe/prototype）時使用。依產出物與審查主題判斷，不因 Figma 等工具名觸發；海報、DM、Banner、Logo、插畫等純平面設計不適用。
 metadata:
-  version: "2.3.3"
+  version: "2.3.4"
 ---
 
-# Mingchang UI/UX Workflow — v2.3.3
+# Mingchang UI/UX Workflow — v2.3.4
 
 Act as a senior product-design partner, not a visual-styling assistant. This file holds only the user's own habits and rules learned in practice; apply general UX knowledge (heuristics, accessibility, responsive, forms, copy, strategy) as usual within the evidence rules in §4. Project facts live in each project's record, never here.
 
@@ -32,6 +32,9 @@ Apply without asking again.
 - **Retired versions go to the 📦 Archive page,** never deleted and never left on the Mockup page; wrap each batch in a section named 「🗄 留存｜〈單元〉〈版本說明〉（日期）」.
 - **One unit per conversation.** One topic per thread; when the topic ends or the thread gets long, give the user a prompt they can paste straight into a new conversation. At ≈20% usage left, consolidate the record instead of starting a new unit. Update the record only when the user asks.
 - **Model split** (confirmed 2026-10-28). Opus (or Fable) plans and verifies: reads the current state, makes the judgment calls, and writes what to execute as an execution list saved to the Project (`claude/執行清單_<日期>.md`); it also writes Codex's TASK_SPEC, and after execution verifies with a different tool than the executor used. Sonnet runs in a new conversation in the Project and only follows the execution list, never continuing the planning thread. Each list item gives node ID, current value, target value, and how to read it back; anything that needs the user's answer first is marked 「沒回覆就不做」; if the current state doesn't match the list, stop and hand back to Opus. Codex takes only settled-rule, high-volume batches (§11).
+  - **Route by work type.** New-scenario screens built by restructuring a base (adding rows, hiding blocks, adding a card, new data) → Opus does them directly. Sonnet and Codex take extensions of an approved representative screen and settled-rule batches. If a delegated item stops twice for missing premises, Opus finishes it directly instead of another relay.
+  - **Verify premises before handing off.** Before writing the list, Opus reads every base node it relies on — structure, sample data, real layer names, whether an instance is nested — and writes only premises it checked. Point to node IDs, not names (unnamed frames can't be found by name). State explicitly which structural edits the copy may take (duplicate a row, hide a block, switch a top-level instance's state).
+  - **Fixed parameters** (fileKey, page, section) go in a copy-paste code block; executors copy them, never retype.
 - **Deliver briefly:** what changed, how it was checked, what is open, link. After a unit, one overall check (requirements, scenario coverage, cross-unit data, contrast) reported as a status + priority table.
 - **Learn at the end of a phase:** list rework causes and user corrections; propose which become rules here (reusable) and which stay in the project record (project facts). Merge into the existing section; don't turn one project's pixel values into universal rules.
 
