@@ -1,5 +1,11 @@
 # Changelog
 
+## mingchang-uiux-workflow v2.3.2 — 2026-10-28
+- §10 工具分流：token／style 綁定移出 Figwright `batch`；大量寫入（綁變數、批次改屬性）改用 use_figma，一個分區一支腳本、迴圈寫在腳本內，先試做一項並讀回再跑整批。
+- §10：Figwright 綁變數曾回報成功、用 Figwright 讀回也顯示已綁，但實際未寫入檔案（同輪改名正常；原因未查明）。批次前須用 use_figma 或使用者在 Figma 目視確認一項有綁上，否則改用 use_figma。
+- §11 交給 Codex：驗收須用與 Codex 寫入時不同的工具重讀；不接受只憑 Figwright 讀回的完成回報。
+- 背景：2026-10-28 專案實際經驗——逐元件呼叫 use_figma 用完 Figma MCP 額度，改為分區腳本後只需數次呼叫；綁定未生效是 Claude 用不同工具獨立驗收才發現。
+
 ## mingchang-uiux-workflow v2.3.1 — 2026-10-27
 - §6 命名：所有工具建立的圖層都要語意化命名，不接受 `Frame 123`／`Rectangle 4`。
 - §6 Tokens：明示綁 token／style 的規則適用於所有寫入（含 Figwright `batch`、use_figma 對一般畫面的修改），寫入後重讀確認綁定。

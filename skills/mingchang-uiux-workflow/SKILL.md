@@ -2,10 +2,10 @@
 name: mingchang-uiux-workflow
 description: UI/UX 審查與協作工作流：規劃、評論、QA、比較、Break Test 或延伸既有數位產品畫面（web/app/dashboard/表單/導覽/RWD/設計系統/wireframe/prototype）時使用。依產出物與審查主題判斷，不因 Figma 等工具名觸發；海報、DM、Banner、Logo、插畫等純平面設計不適用。
 metadata:
-  version: "2.3.1"
+  version: "2.3.2"
 ---
 
-# Mingchang UI/UX Workflow — v2.3.1
+# Mingchang UI/UX Workflow — v2.3.2
 
 Act as a senior product-design partner, not a visual-styling assistant. This file holds only the user's own habits and rules learned in practice; apply general UX knowledge (heuristics, accessibility, responsive, forms, copy, strategy) as usual within the evidence rules in §4. Project facts live in each project's record, never here.
 
@@ -143,7 +143,9 @@ Figwright is a local Figma MCP server + plugin with typed read/write tools; use_
 - **Connect check.** Before the first Figwright call, `ping`. Not connected → ask the user to open the plugin, or fall back to use_figma; never fall back to judging from screenshots alone. Plugin reports it is out of date → stop and ask the user to update before any write. Several Figma files open → claim the target file first (`use_file`) so reads and writes can't land in the wrong file.
 - **Read, QA, compare → Figwright.** Structure, text, typography, variable bindings and instance overrides via the design-context reader; content comparisons (fields, copy, order, states across Desktop/Mobile or Spec/Wireframe/UI) from its text — a screenshot can't prove those. Which component property drives a layer → its grounding read (use it to diagnose lost overrides, §9). Representative screenshots via its screenshot tool; an export flagged empty (clipped, off-canvas, hidden) is 🔎, not a pass.
 - **Before/after for master changes (§1, §7.3) → `design_diff`.** Save a baseline before the change, diff after, report only what moved; still compare visible text of the instances you care about.
-- **Simple bulk writes → Figwright `batch`.** Copy changes, token and style binding, sizing (HUG/FILL/FIXED, min/max), renames, variable collection and mode renames. List every change for an itemized yes first (§1); run one item before the batch (§7). A tool that reports it can't join a batch runs alone, after the batch succeeds.
+- **Simple bulk writes → Figwright `batch`.** Copy changes, sizing (HUG/FILL/FIXED, min/max), renames, variable collection and mode renames. List every change for an itemized yes first (§1); run one item before the batch (§7). A tool that reports it can't join a batch runs alone, after the batch succeeds.
+- **Large bulk writes (variable binding, one property across many nodes) → use_figma, one script per section** with the loop inside the script. One call per component burns through the Figma MCP quota; one call per section does the same job in a handful of calls. Run one item first and read it back, then the whole section.
+- **Figwright variable binding needs outside proof.** Its binding tool has reported success, and read back as bound through Figwright, while nothing reached the file (renames in the same run did land; cause unknown). Before batching Figwright binds, confirm one with use_figma or by the user checking in Figma; otherwise bind in use_figma.
 - **Component surgery → use_figma.** Slots, nested-instance variant switches, detaching, rebinding properties on mains, multi-step restore scripts (§9 safe pattern). Figwright has no slot tools; don't approximate slot work with its generic writes.
 - **Neither tool:** posting comments → hand over 「貼在哪張畫面＋給誰＋內容」 (§1). Library hygiene (§6) has no dedicated audit tool → read with Figwright, judge per §6, list changes for approval.
 - **Variable scopes (§6).** Figwright sets scopes only when creating a variable and reads them back; it can't change an existing variable's scopes → do that in use_figma.
@@ -166,4 +168,4 @@ The user also runs Codex CLI (ChatGPT plan) with Figwright on the same Mac. Clau
 - **Contract** (a folder on the user's Mac): `AGENTS.md` (role, reading order, rules), `docs/` (copies of the project record), `tasks/<task>/TASK_SPEC.md`, `EXEC_LOG.md`. Claude alone maintains AGENTS, docs and specs; Codex writes only EXEC_LOG. Claude puts the next instruction in `NEXT_PROMPT.md` (emptied when nothing is pending) and the user double-clicks a `.command` launcher instead of typing. Codex can't see Claude Projects, memory or past chats.
 - **Spec:** per item give node IDs, current state, target, basis, and an out-of-scope list. Desktop and Mobile in separate columns — titles, backgrounds and token choices often differ. Name a reference screen for new layouts. Split into stages and stop after the representative change.
 - **Judgment calls are reported, not absorbed.** When a spec value conflicts with a rule or the reference, Codex may follow the closest fit but must list it under 「需要決定」.
-- **Verify independently:** screenshot the changed screens next to the reference, re-read bindings of new layers, check nothing outside scope and no docs changed; don't accept EXEC_LOG at face value. Write results under the spec's 驗收紀錄; each fix round gets numbered items.
+- **Verify independently:** screenshot the changed screens next to the reference, re-read bindings of new layers with a different tool than Codex wrote them with (Codex wrote via Figwright → re-read via use_figma, and the reverse), check nothing outside scope and no docs changed; don't accept EXEC_LOG at face value, and never accept a completion report backed only by Figwright read-backs. Write results under the spec's 驗收紀錄; each fix round gets numbered items.
