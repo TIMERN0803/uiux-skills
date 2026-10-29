@@ -6,7 +6,7 @@
 
 | Skill | 版本 | 用途 | 誰使用 |
 |---|---|---|---|
-| [mingchang-uiux-workflow](skills/mingchang-uiux-workflow/SKILL.md) | **v2.3.3** | UI/UX 審查、畫面延伸、Figma 工具分流、委派 Codex 執行與驗收 | Claude、Codex |
+| [mingchang-uiux-workflow](skills/mingchang-uiux-workflow/SKILL.md) | **v2.3.5** | UI/UX 審查、畫面延伸、Figma 工具分流、委派 Codex 執行與驗收 | Claude、Codex |
 | [ui-spec-reviewer](skills/ui-spec-reviewer/SKILL.md) | **v1.0.0** | 獨立審查員：比對 PM Spec、Wireframe 與 UI，輸出可逐列決策的差異表 | Claude（Codex 不需要安裝，維持「執行者不自己驗收」） |
 
 `mingchang-uiux-workflow` 自 v2.x 起為單一檔案，只保留明彰自己的習慣與實務規則；一般 UX 知識不再另列 references。專案事實寫在各專案的交接文件，不寫進 Skill。
