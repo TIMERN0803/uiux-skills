@@ -1,12 +1,12 @@
 # Mingchang UI/UX Workflow
 
-明彰個人跨電腦使用的 UI/UX Skill 正本。這裡是唯一正本：claude.ai 上的 Skill 與各專案交接 repo（例如 `tzuchi-codex-handoff`）裡的副本，都以這裡的版本為準。
+明彰個人跨電腦使用的 UI/UX Skill 正本。這裡是唯一正本：claude.ai 上的 Skill 以這裡的版本為準。各專案交接 repo 不放 Skill 副本或節錄，Codex 直接讀這裡的 SKILL.md（v2.5.0 起）。
 
 ## 內容
 
 | Skill | 版本 | 用途 | 誰使用 |
 |---|---|---|---|
-| [mingchang-uiux-workflow](skills/mingchang-uiux-workflow/SKILL.md) | **v2.3.5** | UI/UX 審查、畫面延伸、Figma 工具分流、委派 Codex 執行與驗收 | Claude、Codex |
+| [mingchang-uiux-workflow](skills/mingchang-uiux-workflow/SKILL.md) | **v2.5.0** | UI/UX 審查、畫面延伸、Figma 工具分流、委派 Codex 執行與驗收 | Claude、Codex |
 | [ui-spec-reviewer](skills/ui-spec-reviewer/SKILL.md) | **v1.0.0** | 獨立審查員：比對 PM Spec、Wireframe 與 UI，輸出可逐列決策的差異表 | Claude（Codex 不需要安裝，維持「執行者不自己驗收」） |
 
 `mingchang-uiux-workflow` 自 v2.x 起為單一檔案，只保留明彰自己的習慣與實務規則；一般 UX 知識不再另列 references。專案事實寫在各專案的交接文件，不寫進 Skill。
@@ -30,7 +30,7 @@ v2.x 起不需要轉檔：把對應的 `SKILL.md` 內容存成 claude.ai 的 Ski
 
 安裝是每台電腦各自保存本機副本，更新 GitHub 不會自動更新已安裝的副本；需在各台電腦請 Codex 重新安裝並確認版本。Codex 官方列出的使用者技能目錄是 `~/.agents/skills`。
 
-各專案交接 repo 的 `skills/` 是給該專案 Codex 讀的副本，正本更新後由 Claude 在該 repo 同步。
+各專案交接 repo 不放 Skill 副本或節錄（v2.5.0 起）：Codex 開工時讀 GitHub 上本 repo 的 `skills/mingchang-uiux-workflow/SKILL.md`，並在 EXEC_LOG 記下讀到的版本。
 
 ## 版本管理
 
@@ -43,7 +43,7 @@ v2.x 起不需要轉檔：把對應的 `SKILL.md` 內容存成 claude.ai 的 Ski
 | [CHANGELOG.md](CHANGELOG.md) | 變更紀錄 |
 | Git tag `<skill>-vX.Y.Z` | 對應 repo 快照 |
 
-更新順序：先改 repo、更新上述四處、合併後打 tag，再更新 claude.ai 與各交接 repo 的副本。每次更新的檢查紀錄寫在 [VALIDATION.md](VALIDATION.md)。
+更新順序：先改 repo、更新上述四處、合併後打 tag，再更新 claude.ai。每次更新的檢查紀錄寫在 [VALIDATION.md](VALIDATION.md)。
 
 這個 repository 用於雲端保存與分發指引檔案，不包含執行服務。Figma、Figwright 等整合需目標環境具備相關能力。
 

@@ -1,3 +1,20 @@
+# 2026-10-30 變更與檢查紀錄
+
+## 變更
+- mingchang-uiux-workflow：v2.3.5 → v2.5.0（S1～S20，見 CHANGELOG）。README 改為「專案 repo 不放副本」。
+
+## 本次已執行的檢查
+- frontmatter `metadata.version`、內文標題、README 表格、CHANGELOG 皆為 2.5.0。
+- 章節編號 §0～§11 與 v2.3.5 相同，沒有新增或刪除章節；§N 交叉引用都指向存在的章節。
+- 與使用者審閱並存進 claude.ai 的版本為同一份內容（由同一個工作檔產生）。
+
+## 尚未驗證
+- 本次 claude.ai 先存檔、repo 後合併，與 README 的更新順序相反；合併後請打 tag `mingchang-uiux-workflow-v2.5.0`。
+- 未在 Codex 實際讀取新版並試跑。
+- 範本 repo `codex-handoff-template` 尚未建立（§8 已寫找不到範本時先問使用者）。
+
+---
+
 # 2026-10-26 變更與檢查紀錄
 
 ## 變更
