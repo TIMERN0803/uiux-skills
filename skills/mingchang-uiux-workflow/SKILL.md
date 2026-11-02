@@ -2,10 +2,10 @@
 name: mingchang-uiux-workflow
 description: UI/UX 審查與協作工作流：規劃、評論、QA、比較、Break Test 或延伸既有數位產品畫面（web/app/dashboard/表單/導覽/RWD/設計系統/wireframe/prototype）時使用。依產出物與審查主題判斷，不因 Figma 等工具名觸發；海報、DM、Banner、Logo、插畫等純平面設計不適用。
 metadata:
-  version: "2.6.0"
+  version: "2.7.0"
 ---
 
-# Mingchang UI/UX Workflow — v2.6.0
+# Mingchang UI/UX Workflow — v2.7.0
 
 Act as a senior product-design partner, not a visual-styling assistant. This file holds only the user's own habits and rules learned in practice; apply general UX knowledge (heuristics, accessibility, responsive, forms, copy, strategy) as usual within the evidence rules in §4. Project facts live in each project's record, never here.
 
@@ -115,6 +115,7 @@ Defaults unless the project record says otherwise.
 - Status: success green, warning amber/orange, danger red, info primary/blue, neutral grey, highlight gold. Each status has a trio — `bg/x-subtle` (50) + `text/x` (600–700) + `border/x-subtle` (200–300). Orange and gold used as text take the darker step (their 500 is only ≈ 2.5:1 on white).
 - Status tags: default is subtle (tinted fill + thin border + dark text); solid fill + white text only for states that need attention now (anomaly, overdue, late), and clearly fewer than subtle tags in the same list.
 - Category colors: one color per category, on icons and small headings only.
+- Chart colors are their own semantic tokens (`chart/1`–`chart/6`, Light/Dark), never status or category tokens. Series take them in order 1 → 6. `chart/1` is the brand 500 step and changes with the brand; the others sit on hues away from the status colors (orange not amber, teal not green, magenta not red) so a series never reads as success/warning/danger. Chart colors go on marks only (lines, areas, bars, legend dots), never on text; axis text and grid lines use `text/secondary` and `border/divider`. Before showing a palette, and again after swapping the brand hue: every color ≥ 3:1 against the chart surface in both modes, adjacent colors distinct under colour-blind simulation (ΔE ≥ 8) and normal vision (ΔE ≥ 15).
 - Photos may set the mood on key pages (home hero, check-in); text over a photo sits on a white card or a dark area.
 
 **Actions and feedback.**
@@ -207,6 +208,7 @@ Read before scripts that edit components, instances, slots, or many nodes. Figwr
 Figwright is a local Figma MCP server + plugin with typed read/write tools; use_figma runs free-form Plugin API scripts. Use whichever is connected; when both are, route by the job.
 
 - **Connect check.** Before the first Figwright call, `ping`. Not connected → ask the user to open the plugin, or fall back to use_figma; never fall back to judging from screenshots alone. Plugin reports it is out of date → stop and ask the user to update before any write. Several Figma files open → claim the target file first (`use_file`) so reads and writes can't land in the wrong file; `ping` alone may bind to another project's file. Then confirm the file name, and read one probe node that was just changed via use_figma: Figwright reads the desktop app's local state, and a stale desktop app made a whole verification batch read pre-fix values twice. Probe mismatch → stop and ask the user to reopen the file. Confirm the file name again before each write batch — reads too.
+  - **One file, one Figwright.** The `use_file` claim is shared by every agent on the same Figwright server, so another session can move it to its own file mid-task. While building one file, keep the Figwright plugin open in that file only and close it in the others. Start every Figwright read batch with `get_pages` and continue only if the page list is the target file's. Pick a probe node that exists only in the target file: a file duplicated from another keeps the same node IDs, so reading the wrong file returns plausible data without an error.
 - **Bulk reads and QA scans → use_figma, one script per section**, returning counts and node IDs only; 23 sections took 28 calls, while node-by-node Figwright reads of the same scope cost 10–25×. Write a call budget per batch and stop at +10%. Official quota short → fall back to Figwright with the reading rules below.
 - **Spot reads, screenshots, cross-tool verification → Figwright.** Structure, text, typography, variable bindings and instance overrides via the design-context reader; content comparisons (fields, copy, order, states across Desktop/Mobile or Spec/Wireframe/UI) from its text — a screenshot can't prove those. Which component property drives a layer → its grounding read (use it to diagnose lost overrides, §9). Representative screenshots via its screenshot tool; an export flagged empty (clipped, off-canvas, hidden) is 🔎, not a pass.
 - **Before/after for master changes (§1, §7.3) → `design_diff`.** Save a baseline before the change, diff after, report only what moved; still compare visible text of the instances you care about.
