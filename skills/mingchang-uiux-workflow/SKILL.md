@@ -2,10 +2,10 @@
 name: mingchang-uiux-workflow
 description: UI/UX 審查與協作工作流：規劃、評論、QA、比較、Break Test 或延伸既有數位產品畫面（web/app/dashboard/表單/導覽/RWD/設計系統/wireframe/prototype）時使用。依產出物與審查主題判斷，不因 Figma 等工具名觸發；海報、DM、Banner、Logo、插畫等純平面設計不適用。
 metadata:
-  version: "2.5.0"
+  version: "2.6.0"
 ---
 
-# Mingchang UI/UX Workflow — v2.5.0
+# Mingchang UI/UX Workflow — v2.6.0
 
 Act as a senior product-design partner, not a visual-styling assistant. This file holds only the user's own habits and rules learned in practice; apply general UX knowledge (heuristics, accessibility, responsive, forms, copy, strategy) as usual within the evidence rules in §4. Project facts live in each project's record, never here.
 
@@ -104,6 +104,18 @@ Defaults unless the project record says otherwise.
 **Tables.** First column and wrapping free-text columns (reason, note, description) left; short values (time, name, route, amount, status, action) centered; header matches cells. Columns ordered by relationship. Action column fixed width (buttons + side padding), last before the chevron, header 「操作」 centered; spare width spread across the row. Header and list share width and column set. Several tables on a page: status column rightmost, equal widths. Reserve width with the real cell type with its content switched off, never transparent layers.
 
 **Lists and cards.** Primary identity (who, when) in body text and strong text color. Status tags right after the title; trailing edge holds only actions; selection checkbox first; several tags → status first. Attach tags to stable elements, never to text that may wrap. Section header: icon + title left, count right (count colored by meaning); same icon on both devices. Every state of an expandable card, including cancelled, has an expanded version.
+
+**Color** (extracted from 慈濟, 欣晨, 萬事通 on 2026-11-02; evidence in repo `docs/配色萃取_2026-11-02.md`). The brand hue is always the client's; these rules decide how it is used. Check every new template, palette or visual direction against them before showing it.
+- Two layers: primitive scales (50–950) and semantic tokens (`bg/` `text/` `border/` `icon/` `status/`); screens bind semantic tokens only.
+- Page background is a cool near-white (`bg/page`, L ≈ 97%, e.g. #F5F7F9), never #FFFFFF; content sits on white cards (`bg/surface`) separated by the background, not by heavy borders. Shadows stay light (≈ black 5%, strong ≤ 20%).
+- Greys are cool and carry the primary's hue (S 10–25%, hue within ≈ 20° of the primary); no neutral #808080-type greys. Primary text is a tinted near-black, not #000. Secondary text ≥ 4.5:1 on white; lighter greys only for placeholders, tertiary icons and disabled.
+- Brand fills (primary button, brand background) use the 600–700 step with white text ≥ 4.5:1; hover one step darker, pressed one more. The 500 step is for focus rings, illustrations and light hovers only. Headings and default icons may use the 900 step instead of black.
+- Brand color stays scarce: primary button, selected nav, links, selected-row tint (50 step), a few key figures. One solid primary button per screen; secondary actions are text or outline buttons.
+- Template placeholder primary is a low-saturation steel blue (S ≈ 50%: 500 #408BB7, 600 #3174A0, 700 #275A7D, 900 #224158). When swapping in the client hue, keep the step rules, re-check the 600 contrast and re-tint the greys to the new hue.
+- Status: success green, warning amber/orange, danger red, info primary/blue, neutral grey, highlight gold. Each status has a trio — `bg/x-subtle` (50) + `text/x` (600–700) + `border/x-subtle` (200–300). Orange and gold used as text take the darker step (their 500 is only ≈ 2.5:1 on white).
+- Status tags: default is subtle (tinted fill + thin border + dark text); solid fill + white text only for states that need attention now (anomaly, overdue, late), and clearly fewer than subtle tags in the same list.
+- Category colors: one color per category, on icons and small headings only.
+- Photos may set the mood on key pages (home hero, check-in); text over a photo sits on a white card or a dark area.
 
 **Actions and feedback.**
 - An option that can't be chosen is shown disabled with its reason, not accepted then rejected by a toast.
