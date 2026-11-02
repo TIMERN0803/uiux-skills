@@ -1,3 +1,19 @@
+# 2026-11-02（v2.7.0）變更與檢查紀錄
+
+## 變更
+- mingchang-uiux-workflow：v2.6.0 → v2.7.0（§5 Color 新增圖表用色、§10 Connect check 新增 One file, one Figwright、Variable scopes 補「Figwright 不回傳變數說明」，見 CHANGELOG）。
+
+## 本次已執行的檢查
+- frontmatter `metadata.version`、內文標題、README 表格、CHANGELOG 皆為 2.7.0。
+- 章節編號 §0～§11 不變；§5 新增一條、§10 Connect check 新增一個子項、§10 Variable scopes 補一句；新內容沒有引用其他章節編號。
+- 圖表規則的門檻（對比 ≥ 3:1、色盲 ΔE ≥ 8、一般視覺 ΔE ≥ 15）與公版 `chart/1～6` 的驗證結果一致（`docs/公版v1.1.0建置/批0_紀錄.md` 第六節、`批1_紀錄.md`）。
+
+## 尚未驗證
+- 合併後打 tag `mingchang-uiux-workflow-v2.7.0`，再把 SKILL.md 存進 claude.ai。
+- 未在 Codex 實際讀取新版並試跑。
+
+---
+
 # 2026-11-02 變更與檢查紀錄
 
 ## 變更
