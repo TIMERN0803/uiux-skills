@@ -110,8 +110,8 @@ R1～R10 全部完成並驗收，公版升 v1.0.1。use_figma 全檔門檻：遠
 ### 新發現（未修，待使用者決定）
 | # | 項目 | 狀態 | 說明 |
 |---|---|---|---|
-| N1 | User menu 的 `Unit`（原「單位」）TEXT 屬性沒有任何圖層綁定 | ⚠️ P3 | 單位 Badge 的文字來自巢狀 Badge 實例自己的 Label 屬性，改 Unit 不會改畫面；全檔 0 個 User menu 實例，目前沒有實際影響 |
-| N2 | table/cell 12 個變體中 2 個沒有綁 `Content` | 🔎 | 修正前就是 10／12；可能是 Tag、Action 類型用巢狀元件而刻意不綁，未確認 |
-| N3 | Mockup 範例 Section 的桌機畫面沒有放 `desktop/chrome` | 🔎 | 手機畫面有放 mobile/chrome，桌機範例只有 header；是否要放進範例由使用者決定 |
+| N1 | User menu 的 `Unit`（原「單位」）TEXT 屬性沒有任何圖層綁定 | ⚠️ P3 | 單位 Badge 的文字來自巢狀 Badge 實例自己的 Label 屬性，改 Unit 不會改畫面；全檔 0 個 User menu 實例，目前沒有實際影響；**已處理（v1.0.2，見 `docs/公版審查_v1.0.1/色彩檢查_v1.0.2.md`）** |
+| N2 | table/cell 12 個變體中 2 個沒有綁 `Content` | 🔎 | 修正前就是 10／12；可能是 Tag、Action 類型用巢狀元件而刻意不綁，未確認；**已處理（v1.0.2，見 `docs/公版審查_v1.0.1/色彩檢查_v1.0.2.md`）** |
+| N3 | Mockup 範例 Section 的桌機畫面沒有放 `desktop/chrome` | 🔎 | 手機畫面有放 mobile/chrome，桌機範例只有 header；是否要放進範例由使用者決定；**已處理（v1.0.2，見 `docs/公版審查_v1.0.1/色彩檢查_v1.0.2.md`）** |
 
 > 工具備註：shell 連不到 www.figma.com（截圖網址下載被代理拒絕），截圖改用工具的 base64 回傳。
