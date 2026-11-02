@@ -3,7 +3,8 @@
 ## mingchang-uiux-workflow v2.7.0 — 2026-11-02
 - §5 Color 新增**圖表用色**：圖表分類色是獨立的 Semantic token（`chart/1`～`chart/6`，Light／Dark），不借用狀態色或分類色；系列依 1→6 取色；`chart/1` 是主色 500 階、跟著換主色；其餘避開狀態色系（橘不是琥珀、青綠不是綠、洋紅不是紅）；只上圖形（線、面、長條、圖例點），不當文字，軸文字與格線用 `text/secondary`、`border/divider`；出色盤前與換主色後都要驗證：兩種模式對比 ≥ 3:1、相鄰色色盲模擬 ΔE ≥ 8、一般視覺 ΔE ≥ 15。
 - §10 Connect check 新增 **One file, one Figwright**：`use_file` 的綁定由同一個 Figwright 伺服器上的所有工作階段共用，可能被別的工作階段改走；建置一個檔時只在那個檔開 Figwright；每批 Figwright 讀取先 `get_pages` 確認頁面清單；探針選目標檔獨有的節點（從別的檔複製出來的檔節點 ID 相同，讀錯檔不會報錯）。
-- 使用者 2026-11-02 決定：版號升 v2.7.0（新增規則）；§10 補充與 §5 放同一個 PR。
+- §10 Variable scopes 補一句：Figwright 的變數讀取不回傳說明（v0.7.0 實測），變數說明要用 use_figma 讀回確認。
+- 使用者 2026-11-02 決定：版號升 v2.7.0（新增規則）；§10 兩項補充與 §5 放同一個 PR。
 - 背景：Figma 公版 v1.1.0 建置批 0（`docs/公版v1.1.0建置/批0_紀錄.md` 第三節：Figwright 兩次讀到慈濟檔）與批 1（新增 `chart/1～6`，候選色以 dataviz 驗證腳本檢查）。
 
 ## mingchang-uiux-workflow v2.6.0 — 2026-11-02
