@@ -37,6 +37,24 @@
 | D5 | 欣晨 title／list 是業務專用，沒重建；11 區保留 table/title、table/list 範例組，另加 card 範例 | F4 第 11 區只要求「各放一個範例單元變體」 |
 | D6 | 桌機瀏覽器外框兩個來源檔都沒有，這次沒建 | F4 第 90 區列了「瀏覽器外框」 |
 
-## 待辦
-- 不同模型二次審查（本次，見同資料夾 `TASK_SPEC.md`）。
-- 方案文件「確認紀錄／進度」那一行未更新（使用者手動）。
+
+## 二次審查與 lead 抽查（2026-11-02，Skill §4 第 2～3 步）
+
+- 第 2 步：Codex＋Figwright 唯讀審查完成（`REVIEW_公版v1.0.0.md`，11:30～11:38，Figwright 106 次、錯誤 0）。20 列：成立 5、部分成立 13、不成立 1（Q5）、證據不足 1（Q14）；補 RV-1～RV-7、需要決定 RQ-1～RQ-3。第 1 次（11:16）停在連線檢查，見 `REVIEW_公版v1.0.0_第1次_連線未通過.md`。
+- 第 3 步：lead 換工具（官方 Figma MCP `use_figma`，唯讀腳本 6 支，1 支因 `TextEncoder` 不存在報錯後改寫重跑）抽查所有 ❌ 與「找不到」類判斷：
+
+| 項目 | Codex 判斷 | lead 抽查（use_figma） | 結論 |
+|---|---|---|---|
+| RV-1 Guide 組別文字未綁 | ❌ P1 | 組別變體文字 `11024:1010` 的 characters 屬性引用＝null（單元、情境兩變體都有 `名稱#9413:0`）；Mockup 4 個 Guide 實例中 1 個顯示≠屬性值（`11024:1014` 屬性「組別名稱」、顯示「單元名稱」） | ❌ 成立 P1 |
+| RV-2 業務樣本字 | ❌ P2 | 06 區 8 個文字含民事／刑事／研究單位；`Select/option 9328:531` Label 預設「民事」、`Link item 9449:9705` Title 預設「研究單位提供之原始合約範本」；其他區與元件說明 0 | ❌ 成立 P2 |
+| RV-3 scopes／說明 | 🔎 | Primitives 78 個＋`theme/switch` scopes＝[]（不是 ALL_SCOPES）；231 個變數說明、WEB code syntax 全有 | 不成立：空陣列＝刻意不出現在挑選器 |
+| RV-4 0 值未綁 | ❌ P2 | 主元件（不含實例內部）各區共 368 處 0 值間距／內距未綁；非 0 未綁：90 區 Guide 內距 50／30、圓角 10，09 區 `9206:7075` itemSpacing＝255 | ❌ 成立 P2（範圍比 Codex 抽查大） |
+| RV-5 Guide 外溢 | ❌ P2 | set x＝48、寬 1648，Section 寬 1208，超出 488 | ❌ 成立 P2 |
+| RV-6 說明／屬性名 | ❌ P2 | 4 組說明寫「Required」；基礎區中文 TEXT 屬性：table/cell「內容」，**另有 User menu `9459:770`「姓名」「單位」（Codex 未列）**；基礎區變體軸 0 個中文 | ❌ 成立 P2 |
+| RV-7 Toast 訊息 | ❌ P2 | 屬性只有 Show action、Action label、Type；Message 文字引用＝null | ❌ 成立 P2 |
+| D6 桌機外框 | 「找不到」 | 元件庫頁全部元件／frame／實例名稱搜尋 browser／瀏覽器／chrome／外框／window：只有 mobile/chrome、mobile/chrome-2 | ❌ 成立（Figwright search_nodes＋use_figma 名稱搜尋，兩種方法一致） |
+| RQ-2 狀態變體 | 待決定 | Input 無 Hover；Checkbox、Radio 無 Hover；Choice card、Upload、Filter chip 無 Disabled | 事實成立，交使用者決定 |
+| Q2／Q3 外部變數／樣式 | 部分成立 | 元件庫頁 3,924 節點（含隱藏、實例內部、填色／筆畫／效果上的綁定）：129 個變數、27 個樣式全本地；變數別名 0 個連外；Mockup 頁 47 變數、10 樣式全本地 | ✅ 成立（補足 Codex 未覆蓋的範圍） |
+
+- 第 4 步：使用者決定見 `決定表.md`（U1～U4，全選建議）。修正清單 R1～R10，負責人與清單編號逐列對到決定，0 漏。
+- 待辦：第 5～6 步（修正、換工具驗收）在新對話做；修完公版升 v1.0.1。方案文件「確認紀錄／進度」那一行未更新（使用者手動）。
