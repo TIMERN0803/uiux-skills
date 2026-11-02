@@ -1,3 +1,21 @@
+# 2026-11-02 變更與檢查紀錄
+
+## 變更
+- mingchang-uiux-workflow：v2.5.0 → v2.6.0（§5 新增 Color，見 CHANGELOG）。
+- 新增 `docs/配色萃取_2026-11-02.md`（萃取依據，不屬於 Skill）。
+
+## 本次已執行的檢查
+- frontmatter `metadata.version`、內文標題、README 表格、CHANGELOG 皆為 2.6.0。
+- 章節編號 §0～§11 不變，只在 §5 內新增一段；新段落沒有引用其他章節編號。
+- 規則中的色值都來自三案 Figma 變數的實際讀取值；對比值用 WCAG 相對亮度公式計算。
+
+## 尚未驗證
+- 合併後打 tag `mingchang-uiux-workflow-v2.6.0`，再把 SKILL.md 存進 claude.ai。
+- Figma 公版 v1.0.1 的色彩變數尚未依 §5 Color 檢查。
+- 未在 Codex 實際讀取新版並試跑。
+
+---
+
 # 2026-10-30 變更與檢查紀錄
 
 ## 變更
