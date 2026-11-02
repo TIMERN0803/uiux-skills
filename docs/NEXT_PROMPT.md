@@ -1,1 +1,0 @@
-你是唯讀審查員。照 `docs/公版審查_v1.0.0/TASK_SPEC.md` 做 Figma 公版 v1.0.0 的二次審查：先讀 GitHub `TIMERN0803/mingchang-uiux-workflow` 的 `skills/mingchang-uiux-workflow/SKILL.md`，再讀同資料夾的 `QA_REPORT.md`。只用 Figwright 的讀取工具，不要修改 Figma、不要執行 git、不要改其他檔案，只填 `docs/公版審查_v1.0.0/REVIEW_公版v1.0.0.md`。寫完就停，告訴使用者「審查完成，請輸入 /quit 關閉，啟動檔會自動上傳」。
