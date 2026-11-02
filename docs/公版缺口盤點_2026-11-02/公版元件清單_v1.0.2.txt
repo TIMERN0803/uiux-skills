@@ -1,0 +1,135 @@
+
+## 01 Color
+
+## 02 Typography
+
+## 03 Icon 9287:5696
+  COMP icon/chevron-down 9183:1429
+  COMP icon/arrow-left 9183:1433
+  COMP icon/arrow-right 9183:1437
+  COMP icon/search 9183:1441
+  COMP icon/x 9183:1445
+  COMP icon/calendar 9183:1449
+  COMP icon/upload 9183:1453
+  COMP icon/file 9183:1457
+  COMP icon/link 9183:1469
+  COMP icon/download 9183:1473
+  COMP icon/trash-2 9183:1477
+  COMP icon/refresh-cw 9183:1481
+  COMP icon/info 9183:1489
+  COMP icon/check 9183:1493
+  COMP icon/chevron-left 9317:6395
+  COMP icon/chevron-right 9317:6405
+  COMP icon/menu 9309:343
+  COMP icon/loader-circle 9221:1719
+  COMP icon/folder 9267:1529
+  COMP illustration/NoResults 9224:1855
+  COMP icon/folder-open 9021:1082
+  COMP icon/files 9021:1103
+  COMP icon/file-text 9325:6669
+  COMP icon/sun 9057:19153
+  COMP icon/moon 9058:2131
+  COMP illustration/Success 9400:3547
+  COMP illustration/FilePdf 9449:760
+  COMP illustration/FileDoc 9449:771
+  COMP illustration/FileImage 9449:782
+  COMP illustration/File 9449:793
+  COMP icon/external-link 9449:801
+  COMP icon/chevron-up 9452:764
+  COMP icon/log-out 9459:764
+  COMP icon/plus 9394:737
+  COMP icon/arrow-left-right 9529:720
+  COMP icon/funnel 9657:965
+  COMP icon/clock 11020:897
+  COMP icon/circle-x 11020:909
+  COMP icon/circle-check 11020:919
+  COMP icon/triangle-alert 11020:931
+  COMP icon/bell 11023:929
+  COMP icon/case-sensitive 11023:943
+  COMP icon/ellipsis 11023:955
+  COMP icon/lock 11023:965
+  COMP icon/share 11023:977
+  COMP icon/wifi 11023:991
+  COMP icon/signal 11023:1007
+  COMP icon/battery-full 11023:1023
+
+## 05 Button 9287:5698
+  SET Button 9170:1304 [54] Size=Default/Large; Type=Primary/Secondary/Text/Danger/Danger outline/Danger text; State=Default/Hover/Focus/Pressed/Disabled/Loading
+  SET Icon button 11020:1091 [10] Type=Primary/Outline; State=Default/Hover/Focus/Pressed/Disabled
+
+## 06 Input 9287:5699
+  SET Input 9170:1336 [9] State=Default/Valid/Focus/Error/Error_Valid/Error_Focus/Disabled/Readonly/Hover
+  SET Textarea 9170:1368 [8] State=Default/Valid/Focus/Error/Error_Valid/Error_Focus/Disabled/Readonly
+  SET Select 9170:1400 [6] State=Default/Valid/Focus/Error/Error_Valid/Disabled
+  SET Date range 9253:1557 [6] State=Default/Valid/Focus/Error/Error_Valid/Disabled
+  SET Upload 9170:1496 [5] State=Default/Hover/Uploading/Error/Disabled
+  SET File item 9170:1504 [4] Action=Download/Remove/Download primary/Download secondary
+  SET Date picker/day 9319:380 [14] Type=Default/Today; State=Default/Hover/Selected/Range start/Range end/Range/Disabled
+  SET Date picker/nav 9319:405 [6] Direction=Prev/Next; State=Default/Hover/Disabled
+  SET Date picker/title 9319:416 [2] State=Default/Hover
+  SET Date picker/option 9319:425 [4] State=Default/Hover/Selected/Current
+  SET Date picker 9319:5484 [4] Mode=Day/Range/Month/Year
+  SET Select/option 9328:531 [4] State=Default/Hover/Selected/Disabled
+  SET Link item 9449:9705 [2] Action=Remove/Open
+  SET Time 11023:1147 [6] State=Default/Valid/Focus/Disabled/Error/Error_Valid
+
+## 07 Selection & Tag 9287:5700
+  SET Checkbox 9170:1426 [8] Selected=false/true; State=Default/Focus/Disabled/Hover
+  SET Radio 9170:1452 [8] Selected=false/true; State=Default/Focus/Disabled/Hover
+  SET Choice card 9170:1482 [5] Selected=false/true; State=Default/Hover/Disabled
+  SET Badge 9170:1474 [13] Color=brand/success/warning/danger/neutral/info/highlight; Style=Soft/Solid
+  SET Filter chip 9203:714 [4] State=Default/Hover/Focus/Disabled
+  SET Switch 11020:949 [8] Selected=true/false; State=Default/Hover/Focus/Disabled
+  SET Switch field 11020:966 [2] Selected=true/false
+  COMP Badge/count 11020:968
+
+## 08 Feedback & Popup 9287:5701
+  SET Modal 9275:1739 [4] Size=Small/Medium/Large/Mobile
+  SET List feedback 9203:834 [3] State=NoData/NoResults/Error
+  SET Load more 9203:811 [3] State=Default/Loading/End
+  COMP Filter page 9663:17920
+  SET Toast 11020:987 [3] Type=Success/Warning/Error
+  COMP Notice 11020:999
+  SET Tooltip 11020:1015 [3] Arrow=Center/Left/Right
+  COMP Loading 11020:1020
+  COMP Drawer 11023:1148
+
+## 09 Navigation & Layout 9287:5702
+  SET Breadcrumb item 9203:673 [4] Role=Link/Current; State=Default/Hover/Focus
+  SET Breadcrumb 9203:695 [4] Levels=2/3/4/5
+  SET header 9315:697 [2] Device=PC/Mobile
+  SET Nav item 9315:481 [3] State=Default/Hover/Selected
+  COMP Nav menu 9315:698
+  SET Nav tab 3137:2579 [3] State=Default/Selected/Hover
+  SET Theme switch 9047:17843 [2] Selected=Light/Dark
+  COMP User menu 9459:770
+  SET Title/內頁 9637:16577 [2] Device=PC/Mobile
+  SET Page header 9654:16857 [2] Device=PC/Mobile
+  SET Segmented tab 9203:723 [4] State=Default/Hover/Focus/Selected
+  SET Segmented tabs 9209:756 [2] Selected=First/Second
+  SET Filter bar 9879:1192 [6] Type=Full/Simple; Device=PC/Mobile; Applied=No/Yes
+  SET Nav bar 11023:1237 [4] Type=Guest/Menu/Title back/Back
+  COMP Sidebar 11023:1254
+
+## 10 List & Card 基礎 9287:5703
+  SET table/cell 9282:1747 [12] Type=Text/Strong/Secondary/Header/Tag/Action; Align=Left/Center
+  COMP card/note 11020:1025
+  SET Group header 11020:1050 [4] State=Default/Empty; Color=brand/danger/success
+  SET card/field 11023:1199 [4] Device=PC/Mobile; Layout=Fixed label/Space between
+
+## 11 Table & Card｜共用 9287:5704
+  SET table/title 9282:1804 [1] 單元=範例
+  SET table/list 9282:2006 [4] 單元=範例; 狀態=預設/Hover/Focus/載入中
+  SET card 11023:1358 [1] 單元=範例
+
+## 90 不需開發（展示用） 9413:741
+  SET Guide/頁面名稱 9413:742 [3] 類型=單元/情境/組別
+  COMP mobile/chrome 11023:1277
+  COMP mobile/chrome-2 11023:1296
+  COMP mobile/header group 11023:1333
+  COMP desktop/chrome 11037:1009
+
+## 04 Brand & Image 11023:1055
+  COMP Logo 11023:1057
+
+## 20 單元元件｜〈單元〉 11023:1522
