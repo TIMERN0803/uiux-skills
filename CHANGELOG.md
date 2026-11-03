@@ -1,5 +1,14 @@
 # Changelog
 
+## mingchang-uiux-workflow v2.7.1 — 2026-11-03
+- §7 第 5 點 QA：元件庫頁加變體後要檢查重疊——元件組在絕對定位的 Section 裡變寬或變高，會蓋到同 Section 與相鄰 Section。
+- §9 Read back what you just set 新增一項：移除框線做出新樣式（Outline → Ghost）前，先確認 Focus 狀態是不是靠那條框線；是的話在 Focus 變體補回。
+- §9 Checkpoint：引用完整性檢查（屬性引用是否指向存在的 key）只檢查主元件自己的圖層，跳過巢狀實例。
+- §9 Layout：複製變體做新尺寸前，先確認來源是 FIXED 還是 AUTO（FIXED 改內距尺寸不變，改成 AUTO）；把子圖層包進新的 auto layout（`createAutoLayout`）前，先列出絕對定位的子圖層——新框會裁切它們並成為新的參考框，要設 `clipsContent=false` 並依參考變體擺回。
+- §9 Values：搬到新父層的節點沿用舊父層的 x、y（暫存框裡 `createNodeFromSvg`＋`flatten` 的路徑落在 −6,041），搬完要明確設定 x、y。
+- 使用者 2026-11-03 決定：L1～L6 照提案位置與句子寫入；L2 只放 §9（不重複寫進 §6）；版號 v2.7.1（批 2 紀錄第七節 F8）。
+- 背景：Figma 公版 v1.1.0 建置批 2（既有元件補狀態與變體），`docs/公版v1.1.0建置/批2_紀錄.md` 第六節 L1～L6（PR #28）。
+
 ## mingchang-uiux-workflow v2.7.0 — 2026-11-02
 - §5 Color 新增**圖表用色**：圖表分類色是獨立的 Semantic token（`chart/1`～`chart/6`，Light／Dark），不借用狀態色或分類色；系列依 1→6 取色；`chart/1` 是主色 500 階、跟著換主色；其餘避開狀態色系（橘不是琥珀、青綠不是綠、洋紅不是紅）；只上圖形（線、面、長條、圖例點），不當文字，軸文字與格線用 `text/secondary`、`border/divider`；出色盤前與換主色後都要驗證：兩種模式對比 ≥ 3:1、相鄰色色盲模擬 ΔE ≥ 8、一般視覺 ΔE ≥ 15。
 - §10 Connect check 新增 **One file, one Figwright**：`use_file` 的綁定由同一個 Figwright 伺服器上的所有工作階段共用，可能被別的工作階段改走；建置一個檔時只在那個檔開 Figwright；每批 Figwright 讀取先 `get_pages` 確認頁面清單；探針選目標檔獨有的節點（從別的檔複製出來的檔節點 ID 相同，讀錯檔不會報錯）。
