@@ -1,5 +1,16 @@
 # Changelog
 
+## mingchang-uiux-workflow v2.8.1 — 2026-11-03
+- §6 Tokens：Slots count too 後面補「元件組與 0 值也算」——`combineAsVariants` 建出的元件組圓角預設 5、沒綁，要綁 `rounded/none`。
+- §9 Overrides：主元件裡改「綁了 TEXT 屬性的文字」改的是整個元件組共用的預設值；各變體要不同預設文字時不綁同一個屬性，或只在實例改。
+- §9 Read back：INSTANCE_SWAP 換圖示「會」丟顏色覆寫改成「可能」丟（公版裡兩個圖示圖層結構相同時保留了），換完一律讀回；新增 `isExposedInstance` 要等實例放進元件後才能設；新增元件組圓角與自檢條件要和批末掃描相同。
+- §9 Slots：開頭新增 `createSlot()` 會自動建 SLOT 屬性、屬性名稱跟著 slot 節點名稱（改名改節點，不能用 `editComponentProperty`）、`combineAsVariants` 後合併多個 slot 屬性的做法、實例改過 slot 內容後 slot 以外的結構仍會同步。
+- §9 Layout：建立元件時先 `resize()` 再設 AUTO；依比例算寬的子層（進度條、SCALE 約束）等兄弟層放好、父層寬度定了再設。
+- §9 Finding nodes：在變體裡用名稱找圖層會找到巢狀實例內部的同名圖層；只找主元件自己的圖層。
+- §9 Values：`flatten` 後讀到的 x、y 不能沿用，依原始 viewBox 算；`createNodeFromSvg` 不 flatten、直接搬子層到同尺寸的框，座標正確。
+- 使用者 2026-11-03 決定：批 3 的 L8～L17 一起回寫（H11），版號 v2.8.1，Skill 與批 3 紀錄分兩個 PR。
+- 背景：`docs/公版v1.1.0建置/批3_紀錄.md` 第六節 W1～W5／V1～V4、第九節之四 W6～W8／V5～V8、第七節 L8～L17。
+
 ## mingchang-uiux-workflow v2.8.0 — 2026-11-03
 - §1 新增 **When the spec, the current state and the rules disagree**：已有決定能解決的照做並記依據；需要新決定的只停那一項，不先照最接近的做法改完再問；其他獨立項目繼續；整批共用的前提不對才整批停。§1 Model split 的「不符就停」與 §11 原本的「Codex may follow the closest fit」改成指向這條（原本互相矛盾）。
 - §1 Verify premises：Counting scope 補「畫面上的筆數是哪一種口徑」（總筆數／已載入／示意／有效／分組；含不含已取消），筆數文字不一定等於看得到的列數；新增 **Dependencies**：試改待確認的畫面不當複製來源、等待中的決定、跨 Section 共用的主元件或變數只給一個負責人、基準改變後要重核的項目。

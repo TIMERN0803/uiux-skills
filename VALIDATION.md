@@ -1,3 +1,22 @@
+# 2026-11-03（v2.8.1）變更與檢查紀錄
+
+## 變更
+- mingchang-uiux-workflow：v2.8.0 → v2.8.1（公版 v1.1.0 批 3 的 L8～L17 回寫 §6 Tokens、§9，見 CHANGELOG）。
+- 批 3 紀錄（第九節、第七節 L13～L17、H11 版號更正）與開工必讀現況欄另開 PR，不在本 PR。
+
+## 本次已執行的檢查
+- frontmatter `metadata.version`、內文標題、README 表格、CHANGELOG 皆為 2.8.1。
+- 章節編號 §0～§11 不變；只改 §6 Tokens 一句、§9 Overrides／Read back／Slots／Layout／Finding nodes／Values；沒有新增章節，新內容沒有引用其他章節編號。
+- 與批 3 紀錄第七節的對應：L8 Finding nodes ✅、L9 Overrides ✅、L10 Read back ✅、L11＋L16 Slots ✅、L12 Values ✅、L13 Read back＋§6 ✅、L14 Layout ✅、L15 Layout ✅、L17 Read back（改寫既有一句）✅，漏 0。
+- L17 改寫的依據只有公版兩例（List item、Menu item），所以寫成「可能丟、換完讀回」，沒有寫成「不會丟」。
+
+## 尚未驗證
+- 合併後打 tag `mingchang-uiux-workflow-v2.8.1`，把 SKILL.md 存進 claude.ai，Codex 重新安裝。
+- 未在 Codex 實際讀取新版並試跑。
+- L13～L15 的做法只在公版批 3 的 08、09 區用過一次。
+
+---
+
 # 2026-11-03（v2.8.0／ui-spec-reviewer v1.1.0）變更與檢查紀錄
 
 ## 變更
