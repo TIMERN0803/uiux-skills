@@ -1,3 +1,20 @@
+# 2026-11-03（v2.7.1）變更與檢查紀錄
+
+## 變更
+- mingchang-uiux-workflow：v2.7.0 → v2.7.1（公版 v1.1.0 批 2 的 Plugin API 陷阱 L1～L6 回寫 §7、§9，見 CHANGELOG）。
+
+## 本次已執行的檢查
+- frontmatter `metadata.version`、內文標題、README 表格、CHANGELOG 皆為 2.7.1。
+- 章節編號 §0～§11 不變；只在 §7 第 5 點、§9 Read back／Checkpoint／Layout／Values 追加句子，§6 未改；新內容沒有引用其他章節編號。
+- 六條與 `docs/公版v1.1.0建置/批2_紀錄.md` 第六節 L1～L6 逐條對應，漏 0。
+
+## 尚未驗證
+- 合併後打 tag `mingchang-uiux-workflow-v2.7.1`，再把 SKILL.md 存進 claude.ai。
+- 批 2 紀錄所在的 PR #28 尚未合併。
+- 未在 Codex 實際讀取新版並試跑。
+
+---
+
 # 2026-11-02（v2.7.0）變更與檢查紀錄
 
 ## 變更
