@@ -1,5 +1,12 @@
 # Changelog
 
+## mingchang-uiux-workflow v2.7.2 — 2026-11-03
+- §7 第 5 點 QA：寫入批的 `design_diff` 要在寫入的同一個對話做完，才能說這批完成——文字掃描抓不到尺寸變化（Toast 寬度跑掉，是隔天的 diff 才發現）。
+- §9 Layout：原本「Hidden FILL text may sit at width 0」改寫成同時涵蓋隱藏圖層不吃 auto layout 尺寸——先顯示、設定尺寸（先 resize 到父層），再隱藏回去。
+- §9 Layout：`createAutoLayout` 包層那句後面新增：原本在舊父層 FILL 的子圖層包層後不會保持 FILL，要先把新框設成 FILL，再把子圖層在新框裡設成 FILL。
+- 使用者 2026-11-03 決定：L7 另升 v2.7.2（v2.7.1 已打 tag、存進 claude.ai）；隱藏圖層規則併進現有「Hidden FILL text」那句；design_diff 時機放 §7 第 5 點；批 2 紀錄 F8 在同一個 PR 改成已完成。
+- 背景：`docs/公版v1.1.0建置/批2_紀錄.md` 第六節 L7（Toast 包層，F9 已修），v2.7.1 只回寫了 L1～L6。
+
 ## mingchang-uiux-workflow v2.7.1 — 2026-11-03
 - §7 第 5 點 QA：元件庫頁加變體後要檢查重疊——元件組在絕對定位的 Section 裡變寬或變高，會蓋到同 Section 與相鄰 Section。
 - §9 Read back what you just set 新增一項：移除框線做出新樣式（Outline → Ghost）前，先確認 Focus 狀態是不是靠那條框線；是的話在 Focus 變體補回。
