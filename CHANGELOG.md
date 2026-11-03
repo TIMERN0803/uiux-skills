@@ -1,5 +1,21 @@
 # Changelog
 
+## mingchang-uiux-workflow v2.8.0 — 2026-11-03
+- §1 新增 **When the spec, the current state and the rules disagree**：已有決定能解決的照做並記依據；需要新決定的只停那一項，不先照最接近的做法改完再問；其他獨立項目繼續；整批共用的前提不對才整批停。§1 Model split 的「不符就停」與 §11 原本的「Codex may follow the closest fit」改成指向這條（原本互相矛盾）。
+- §1 Verify premises：Counting scope 補「畫面上的筆數是哪一種口徑」（總筆數／已載入／示意／有效／分組；含不含已取消），筆數文字不一定等於看得到的列數；新增 **Dependencies**：試改待確認的畫面不當複製來源、等待中的決定、跨 Section 共用的主元件或變數只給一個負責人、基準改變後要重核的項目。
+- §4 新增 **Findings keep a status**：未處理／已修改待複驗／已確認修復／核准例外／證據過期；修正前的命中是歷史，不是殘留數；續跑時只讓受影響的證據過期並補驗，不把新舊結果相加。
+- §5 Desktop/Mobile：判定筆數或資料不一致前，先確認計數口徑，以及兩邊是同一筆資料、同情境的不同示例，還是刻意節錄。
+- §7 第 5 點：v2.7.2 的「寫入批的 design_diff 在同一對話做完」改成「需要 design_diff 的寫入批」，時機規則不變。
+- §10 原本「少量直接修改可略過 design_diff」改成 **Verification level follows the change's risk**：文字／版面／主元件與結構／token 綁定四級；自檢與獨立驗收分開記錄；小修只補驗改到的部分；沒跑的檢查不能寫成通過。
+- 使用者 2026-11-03 決定：採用 Codex 建議中的必要 5 項（規格衝突、驗收層級、依賴與共用元件、計數口徑、QA 證據狀態）與 ui-spec-reviewer 小改；figma-quality-check 不另建 Skill（範本 `tools/figma-prelude.js` 已有 VIS、TXTMISMATCH、RET）；版號 v2.8.0；回歸案例只做規則推演、標明未實測。範本同步升 v2.2.0。
+- 背景：Codex 對 v2.7.2 與慈濟、欣晨紀錄的分析；欣晨 `tasks/QA_修正_R2_批6BC/EXEC_LOG.md`（6A-7、6B-10、6D-2）、慈濟 `tasks/qa-scan/EXEC_LOG.md` 階段 3 續跑。
+
+## ui-spec-reviewer v1.1.0 — 2026-11-03
+- 新增**審查模式**：一致性核對（預設，PC → Mobile → WF／Spec，不擴張成 UX 評論）／規格完整性（加狀態、錯誤處理與恢復、DS 合規）／UX 評估（明確要求才加）。一致性核對不必有 Spec。
+- 判定結果新增「示意缺口」（Spec 有寫、只是沒獨立畫面）與「證據不足」；原文不同但意思相同列「文案」不列「缺漏」；筆數先確認口徑。
+- 優先級依實際影響判斷，不依類型固定（文案或 DS 問題會造成誤讀時可給 P0／P1）。
+- Spec 矛盾只影響個別條目時，該條列待確認、其他繼續；版本不明或整份衝突才整份停（與主 Skill §1 的不符處理一致）。
+
 ## mingchang-uiux-workflow v2.7.2 — 2026-11-03
 - §7 第 5 點 QA：寫入批的 `design_diff` 要在寫入的同一個對話做完，才能說這批完成——文字掃描抓不到尺寸變化（Toast 寬度跑掉，是隔天的 diff 才發現）。
 - §9 Layout：原本「Hidden FILL text may sit at width 0」改寫成同時涵蓋隱藏圖層不吃 auto layout 尺寸——先顯示、設定尺寸（先 resize 到父層），再隱藏回去。
