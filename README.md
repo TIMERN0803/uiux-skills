@@ -6,7 +6,7 @@
 
 | Skill | 版本 | 用途 | 誰使用 |
 |---|---|---|---|
-| [mingchang-uiux-workflow](skills/mingchang-uiux-workflow/SKILL.md) | **v2.8.1** | UI/UX 審查、畫面延伸、Figma 工具分流、委派 Codex 執行與驗收 | Claude、Codex |
+| [mingchang-uiux-workflow](skills/mingchang-uiux-workflow/SKILL.md) | **v2.8.2** | UI/UX 審查、畫面延伸、Figma 工具分流、委派 Codex 執行與驗收 | Claude、Codex |
 | [ui-spec-reviewer](skills/ui-spec-reviewer/SKILL.md) | **v1.1.0** | 獨立審查員：比對 PM Spec、Wireframe 與 UI，輸出可逐列決策的差異表 | Claude（Codex 不需要安裝，維持「執行者不自己驗收」） |
 
 [`docs/開工必讀.md`](docs/開工必讀.md) 是 Claude 專案「UI 工作流維護」的開工必讀：工作流相關正本位置（Skill、範本 repo、Figma 公版）、現況與待辦；結案回顧也放在 `docs/`。`docs/` 不屬於 Skill，安裝時不會帶到。

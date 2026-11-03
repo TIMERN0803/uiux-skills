@@ -1,5 +1,16 @@
 # Changelog
 
+## mingchang-uiux-workflow v2.8.2 — 2026-11-03
+- §9 Safe pattern：估回傳大小那句補 use_figma 沒有 `TextEncoder`，用 `JSON.stringify(x).length × 3` 估上限（L26）。
+- §9 Overrides：「Match property keys」改成用基本名稱（`key.split('#')[0]`）對照時先排除 VARIANT——變體軸與 TEXT／BOOLEAN 屬性可以同名（L19）。
+- §9 Read back：INSTANCE_SWAP 那句（v2.8.1 的 L17）改成「內層圖層結構（含名稱）相同才保留顏色覆寫」，建議清單只放同結構圖示、建立時用暫時實例換一次讀回顏色（L24）；複製含 slot 的變體那句補「複製到另一個元件組時 slot 會變成一般框」與 `createSlot()` 重建步驟（L20 後半；前半「屬性引用全掉、依來源圖層重綁」已涵蓋，不改）。
+- §9 Finding nodes：沒手動改名的文字圖層名稱會跟著內容變，依名稱重綁或比對前先改成固定名稱（L21）。
+- §9 Values：半透明 token 填色用圖層 `opacity`、不用 paint opacity，改完從實例讀回（L23）；`outlineStroke()` 外框搬家後位置會跑掉，外框前讀 `absoluteRenderBounds`、外框後擺回再 flatten（L18，接在 L12 那句後）。
+- §10 Connect check：`get_pages` 有回應不代表能讀節點，驗收前用一次小的 `get_nodes_info` 當探針，逾時就停、請使用者重開外掛（L25）。
+- §10 Before/after：寫入清單動到的每個既有主元件都在第一次寫入前存 design_diff 基準，不只事先列好的那些（L22）。
+- 使用者 2026-11-03 決定：批 4 的 L18～L22 與批 5 的 L23～L26 一起回寫，版號 v2.8.2；對照表 9 條全部照表改；PR #40（批 5 紀錄）先合併再開本 PR；批 4、批 5 紀錄「何時回寫 Skill」那列與開工必讀現況在本 PR 一起更新。
+- 背景：`docs/公版v1.1.0建置/批4_紀錄.md` 第六節 W1～W6、第七節 L18～L22；`批5_紀錄.md` 第五節 W1、V1、E1、F1，第六節 L23～L26。
+
 ## mingchang-uiux-workflow v2.8.1 — 2026-11-03
 - §6 Tokens：Slots count too 後面補「元件組與 0 值也算」——`combineAsVariants` 建出的元件組圓角預設 5、沒綁，要綁 `rounded/none`。
 - §9 Overrides：主元件裡改「綁了 TEXT 屬性的文字」改的是整個元件組共用的預設值；各變體要不同預設文字時不綁同一個屬性，或只在實例改。
