@@ -1,3 +1,22 @@
+# 2026-11-03（v2.8.2）變更與檢查紀錄
+
+## 變更
+- mingchang-uiux-workflow：v2.8.1 → v2.8.2（公版 v1.1.0 批 4 的 L18～L22、批 5 的 L23～L26 回寫 §9、§10，見 CHANGELOG）。
+- 同一個 PR：批 4 紀錄第八節、批 5 紀錄第七節「何時回寫 Skill」改成已回寫；開工必讀現況欄寫成合併後狀態。
+
+## 本次已執行的檢查
+- frontmatter `metadata.version`、內文標題、README 表格、CHANGELOG 皆為 2.8.2。
+- 章節編號 §0～§11 不變；只改 §9 Safe pattern／Overrides／Read back／Finding nodes／Values 與 §10 Connect check／Before/after；沒有新增章節或條目，全部併入既有句子。
+- 與紀錄的對應：L18 Values ✅、L19 Overrides ✅、L20 Read back（前半已涵蓋不改，後半併入 slot 那句）✅、L21 Finding nodes ✅、L22 §10 Before/after ✅、L23 Values ✅、L24 Read back（改寫 L17 那句）✅、L25 §10 Connect check ✅、L26 Safe pattern ✅，漏 0。
+- 沒有寫入專案像素值：批 4 W1 的 −0.75、批 5 V1 的 0.12 都沒進 Skill；L24 的 `Vector`／`path` 是 Figma 預設圖層名，不是專案數值。
+
+## 尚未驗證
+- 合併後打 tag `mingchang-uiux-workflow-v2.8.2`，用 Skill 卡片更新 claude.ai，Codex 重新安裝。
+- 未在 Codex 實際讀取新版並試跑。
+- L20、L23～L25 的做法各只在公版批 4 或批 5 出現一次；L24 的結構判斷只有 03 圖示 `Vector`／`path` 這一組例子。
+
+---
+
 # 2026-11-03（v2.8.1）變更與檢查紀錄
 
 ## 變更
