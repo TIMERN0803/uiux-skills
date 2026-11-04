@@ -1,3 +1,23 @@
+# 2026-11-04（v2.9.0）變更與檢查紀錄
+
+## 變更
+- mingchang-uiux-workflow：v2.8.3 → v2.9.0（§5 Color 放寬品牌色用法、新增 `chart/compare` 例外、卡片陰影／圓角／無框；§5 Lists and cards 補 KPI 寫法，見 CHANGELOG）。
+- 同一個 PR：批 6 紀錄第五段（第十八節，元件回寫 W1～W7）；README 表格版號；開工必讀現況欄寫成合併後狀態。
+
+## 本次已執行的檢查
+- frontmatter `metadata.version`、內文標題、README 表格、CHANGELOG 皆為 2.9.0。
+- 章節編號 §0～§11 不變；只改 §5：Lists and cards 段尾加 2 句（C4）、Color 的陰影那條加 1 句（C3）、品牌色那條整條換掉（C1）、圖表那條後面加 1 條（C2）。其他條文沒改。
+- C1～C4 跟批 6 紀錄第十七節草稿逐字對照（C3 用 S25 版）；第一段 Q3 的密度只寫在紀錄，沒有進 Skill。
+- 跟 §5 Style reference (Taste) 那段對照：它舉的衝突「§5 Color 白卡＋淡陰影」仍成立，不用改。
+- 規則跟公版現況一致：Segmented 選中 bg/brand＋白字對比 5.08:1；`chart/compare`＝brand/300；`card shadow` 已改成兩層。
+
+## 尚未驗證
+- 合併後打 tag `mingchang-uiux-workflow-v2.9.0`，用 Skill 卡片更新 claude.ai，Codex 重新安裝。
+- C1「選中的 Segmented 用實心」目前只在 S02、S03 驗證過；其餘 11 張做完後再看品牌實心色塊會不會太多（V17）。
+- C2 的對比例外只在一張折線圖實測過（去年 vs 本年）；目標線、長條圖對照系列還沒試。
+
+---
+
 # 2026-11-04（v2.8.3）變更與檢查紀錄
 
 ## 變更
