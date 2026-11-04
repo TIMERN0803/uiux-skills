@@ -1,5 +1,13 @@
 # Changelog
 
+## mingchang-uiux-workflow v2.9.0 — 2026-11-04
+- §5 Color「Brand color stays scarce」改成 **Brand color marks actions, selection and data**：品牌色可以用在主要按鈕、選中的導覽與 Segmented（600 實心）、連結、選取列淡底（50）、主要圖表系列（`chart/1`，面積用 `chart/1 area` 漸層）、KPI 小圖示塊（`bg/brand-subtle`＋`icon/brand`）；App 畫面不放品牌色實心的裝飾卡或主視覺區塊；每個畫面一顆實心主要按鈕不變（C1）。
+- §5 Color 圖表那條後面新增：`chart/compare`（品牌 300）是 3:1 規則唯一的例外，只用在跟 `chart/1` 並排的對照系列（去年、目標），一定要有圖例，不單獨出現、不當文字（C2）。
+- §5 Color 陰影那句後面補：卡片用 `card shadow`（6% y8 b24＋3% y1 b3）、`rounded/2xl`、無框；頁面用背景分隔卡片，不用框線（C3，依 S25）。
+- §5 Lists and cards 補 KPI 寫法：一列 KPI 放在同一個容器，用結構分隔線分開；每項＝品牌圖示塊＋標籤、數值 Bold＋次要單位、漲跌是小的淡底標籤＋箭頭（往好的方向綠、壞的方向紅、持平灰）＋比較文字（C4，取代 S9 候選「KPI 不放裝飾圖示」）。
+- 使用者 2026-11-04 決定：S02 第四版採用（S23），Skill 照草稿 C1～C4 放寬（S24，C3 用 S25 版），元件回寫 W1～W7 完成後一起開 PR，升 v2.9.0。
+- 背景：`docs/公版v1.1.0建置/批6_紀錄.md` 第十六、十七節（參考圖拆解、第四版、C1～C4 草稿）、第十八節（元件回寫 W1～W7）。
+
 ## mingchang-uiux-workflow v2.8.3 — 2026-11-04
 - §5 新增 **Style reference (Taste)**：要調整 App 畫面風格或提升視覺品質時，讀 repo `docs/參考_Taste/`（Leonxlnx/taste-skill，MIT，6 份參考文件）。只用在資訊層級、密度、用色、字級與圖表；Taste 的數字是它的樣本描述，不是門檻；跟本檔衝突（例如 §5 Tables 金額置中、§5 Color 白卡＋淡陰影）列出來由使用者決定，決定前照本檔；不拿掉主要操作、選取、錯誤與警告的必要色彩；先調一張代表畫面、保留調整前版本，動到已核准共用元件的列成決策項。
 - README：外部參考資料放 `docs/`、不放 `skills/`，Skill 維持單一檔案。
