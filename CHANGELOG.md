@@ -1,5 +1,11 @@
 # Changelog
 
+## mingchang-uiux-workflow v2.9.1 — 2026-11-04
+- §2 **Break Test** 補用法：做 Break Test 時讀 repo `docs/參考_BreakUI/`（emilkowalski/skills 的 `skills/break-ui/`，commit 2d22863，MIT，`SKILL.md`＋`CATALOG.md` 原文），用 `CATALOG.md` 的分類列測試項；先照它的格式回報，使用者點名才修。只有 Figma 稿時的發現維持 🔎、不能說「壞了」；換行或截斷這類取捨列成決策項由使用者決定。只當參考：讀元件程式碼、開發用的資料切換器、在瀏覽器量尺寸都不適用；跟本檔衝突列出來由使用者決定。
+- README：外部參考資料那句補上 `docs/參考_BreakUI/`。
+- 使用者 2026-11-04 決定：break-ui 跟 Taste 同做法，放進 Skill repo 的 `docs/` 當參考資料，不安裝成獨立 skill；只取極端資料分類與「先回報、再修」的報告格式。兩個衝突：嚴重度照 §4（不用 Broken／Ugly／Fragile）；描述、備註類文字表格照 §5 Tables 換行，卡片與列表預覽才考慮截斷＋可看全文（寫在 BreakUI README）。原訂 v2.8.4，PR #50（v2.9.0）先合併，改成 v2.9.1。
+- 同一個 PR：開工必讀待辦順序新增「公版 v1.1.0（批 7）完成後、下個新專案開案前收斂 Skill，升 v3.0.0」（2026-11-04 決定）。
+
 ## mingchang-uiux-workflow v2.9.0 — 2026-11-04
 - §5 Color「Brand color stays scarce」改成 **Brand color marks actions, selection and data**：品牌色可以用在主要按鈕、選中的導覽與 Segmented（600 實心）、連結、選取列淡底（50）、主要圖表系列（`chart/1`，面積用 `chart/1 area` 漸層）、KPI 小圖示塊（`bg/brand-subtle`＋`icon/brand`）；App 畫面不放品牌色實心的裝飾卡或主視覺區塊；每個畫面一顆實心主要按鈕不變（C1）。
 - §5 Color 圖表那條後面新增：`chart/compare`（品牌 300）是 3:1 規則唯一的例外，只用在跟 `chart/1` 並排的對照系列（去年、目標），一定要有圖例，不單獨出現、不當文字（C2）。

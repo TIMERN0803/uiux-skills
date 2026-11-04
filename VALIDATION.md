@@ -1,3 +1,23 @@
+# 2026-11-04（v2.9.1）變更與檢查紀錄
+
+## 變更
+- mingchang-uiux-workflow：v2.9.0 → v2.9.1（§2 Break Test 補 BreakUI 用法，見 CHANGELOG）。原訂 v2.8.4，PR #50 先合併後改號。
+- 新增 `docs/參考_BreakUI/`：`SKILL.md`、`CATALOG.md` 原文（emilkowalski/skills commit 2d22863，`skills/break-ui/` 全部檔案，未修改）＋ LICENSE（MIT，取自該 repo 根目錄）＋ README（來源、範圍、讀的時候注意、決定紀錄）。
+- 同一個 PR：README 表格版號與外部參考資料那句；開工必讀現況欄寫成合併後狀態、待辦順序新增 Skill 收斂（v3.0.0）一項。
+
+## 本次已執行的檢查
+- frontmatter `metadata.version`、內文標題、README 表格、CHANGELOG 皆為 2.9.1。
+- 以 v2.9.0 的 main 為底重新套用：章節編號 §0～§11 不變；只在 §2 Break Test 那條後面接一段，v2.9.0 的 §5 改動沒動到。
+- `SKILL.md`、`CATALOG.md`、`LICENSE` 與來源 commit 逐位元比對一致（`cmp`）。
+- README 兩個衝突（使用者已決定）已對照現行條文：§4 狀態＋優先級（✅⚠️❌🔎、P0～P3）；§5 Tables 把原因、備註、描述列為會換行的自由文字欄。
+- `docs/參考_BreakUI/` 不在 `skills/` 底下，安裝 Skill 時不會帶到；§2 已寫明要讀 GitHub。
+
+## 尚未驗證
+- 合併後打 tag `mingchang-uiux-workflow-v2.9.1`，用 Skill 卡片更新 claude.ai，Codex 重新安裝。
+- 未實測：只有 Figma 稿時，Claude／Codex 會不會照 CATALOG 分類列測試項、全部標 🔎，並把換行／截斷列成決策項而不是直接改。
+
+---
+
 # 2026-11-04（v2.9.0）變更與檢查紀錄
 
 ## 變更
