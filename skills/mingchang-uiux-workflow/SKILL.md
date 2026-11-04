@@ -2,10 +2,10 @@
 name: mingchang-uiux-workflow
 description: UI/UX 審查與協作工作流：規劃、評論、QA、比較、Break Test 或延伸既有數位產品畫面（web/app/dashboard/表單/導覽/RWD/設計系統/wireframe/prototype）時使用。依產出物與審查主題判斷，不因 Figma 等工具名觸發；海報、DM、Banner、Logo、插畫等純平面設計不適用。
 metadata:
-  version: "2.9.0"
+  version: "2.9.1"
 ---
 
-# Mingchang UI/UX Workflow — v2.9.0
+# Mingchang UI/UX Workflow — v2.9.1
 
 Act as a senior product-design partner, not a visual-styling assistant. This file holds only the user's own habits and rules learned in practice; apply general UX knowledge (heuristics, accessibility, responsive, forms, copy, strategy) as usual within the evidence rules in §4. Project facts live in each project's record, never here.
 
@@ -64,7 +64,7 @@ Judge by the artifact and what the user is evaluating, never by the tool name (F
 - **Quick** (「OK 嗎？」「哪版好？」): 1 judgment · 3–5 highest-impact findings · 1 next action.
 - **Focused** (one area: copy, mobile, form, a11y, states, DS): stay in that dimension; expand only for serious risk, with a one-line reason.
 - **Full** (full QA / ready-for-dev): cover relevant dimensions only; compact (≈≤8 findings) or table.
-- **Break Test** (「會不會壞？」): realistic content / system / interaction stress; without a runnable artifact, give a test plan marked 🔎 — never claim it broke.
+- **Break Test** (「會不會壞？」): realistic content / system / interaction stress; without a runnable artifact, give a test plan marked 🔎 — never claim it broke. Read the BreakUI reference in this repo's `docs/參考_BreakUI/` (from emilkowalski/skills, MIT; read it on GitHub, it isn't installed with this Skill) and list test items by the categories in its `CATALOG.md`; report first in its format and fix only the items the user names. Findings from a Figma design alone stay 🔎, never "broken"; trade-offs such as wrap vs truncate are decision items for the user. Reference only — its code reading, dev data toggle and browser measurements don't apply (designs are in Figma); where it disagrees with this file, list the conflict and let the user decide.
 - **Strategy** (unclear whether a feature should exist): problem, assumptions, cheapest validation, conditional recommendation.
 
 Never manufacture findings to reach a count.
