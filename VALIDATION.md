@@ -1,3 +1,24 @@
+# 2026-11-04（v2.8.3）變更與檢查紀錄
+
+## 變更
+- mingchang-uiux-workflow：v2.8.2 → v2.8.3（§5 新增 Style reference (Taste) 一段，見 CHANGELOG）。
+- 新增 `docs/參考_Taste/`：app-screens、tells、critique、colour、type、layout 6 份原文（commit 12af471，未修改）＋ LICENSE（MIT）＋ README（來源、範圍、讀的時候注意）。
+- 同一個 PR：README 表格版號與「外部參考資料放 docs/」一句；開工必讀現況欄寫成合併後狀態。
+
+## 本次已執行的檢查
+- frontmatter `metadata.version`、內文標題、README 表格、CHANGELOG 皆為 2.8.3。
+- 章節編號 §0～§11 不變；只在 §5 Color 與 Actions and feedback 之間加一段，其他條文沒改。
+- §5 那段舉的兩個衝突已對照現行條文：§5 Tables 把金額列在置中的短值裡；§5 Color 寫白卡＋淡陰影（≈ 黑 5%）。
+- `docs/參考_Taste/` 不在 `skills/` 底下，安裝 Skill 時不會帶到；§5 那段已寫明要讀 GitHub。
+- MIT 授權：LICENSE 原文保留，README 寫明來源 repo 與 commit。
+
+## 尚未驗證
+- 合併後打 tag `mingchang-uiux-workflow-v2.8.3`，用 Skill 卡片更新 claude.ai，Codex 重新安裝。
+- 未實測：Codex 讀到 §5 這段後，會不會照「參考、不是門檻」的方式用 Taste，以及衝突有沒有列出來而不是直接改。第一次實測是公版批 6 的 Dashboard 風格試稿。
+- 參考文件是英文原文，`app-screens.md` 約 1,200 行；實測時記錄 Codex 實際讀了哪幾份、讀取量是否造成負擔。
+
+---
+
 # 2026-11-03（v2.8.2）變更與檢查紀錄
 
 ## 變更

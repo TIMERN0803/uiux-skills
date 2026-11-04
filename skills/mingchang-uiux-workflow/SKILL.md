@@ -2,10 +2,10 @@
 name: mingchang-uiux-workflow
 description: UI/UX 審查與協作工作流：規劃、評論、QA、比較、Break Test 或延伸既有數位產品畫面（web/app/dashboard/表單/導覽/RWD/設計系統/wireframe/prototype）時使用。依產出物與審查主題判斷，不因 Figma 等工具名觸發；海報、DM、Banner、Logo、插畫等純平面設計不適用。
 metadata:
-  version: "2.8.2"
+  version: "2.8.3"
 ---
 
-# Mingchang UI/UX Workflow — v2.8.2
+# Mingchang UI/UX Workflow — v2.8.3
 
 Act as a senior product-design partner, not a visual-styling assistant. This file holds only the user's own habits and rules learned in practice; apply general UX knowledge (heuristics, accessibility, responsive, forms, copy, strategy) as usual within the evidence rules in §4. Project facts live in each project's record, never here.
 
@@ -124,6 +124,8 @@ Defaults unless the project record says otherwise.
 - Category colors: one color per category, on icons and small headings only.
 - Chart colors are their own semantic tokens (`chart/1`–`chart/6`, Light/Dark), never status or category tokens. Series take them in order 1 → 6. `chart/1` is the brand 500 step and changes with the brand; the others sit on hues away from the status colors (orange not amber, teal not green, magenta not red) so a series never reads as success/warning/danger. Chart colors go on marks only (lines, areas, bars, legend dots), never on text; axis text and grid lines use `text/secondary` and `border/divider`. Before showing a palette, and again after swapping the brand hue: every color ≥ 3:1 against the chart surface in both modes, adjacent colors distinct under colour-blind simulation (ΔE ≥ 8) and normal vision (ΔE ≥ 15).
 - Photos may set the mood on key pages (home hero, check-in); text over a photo sits on a white card or a dark area.
+
+**Style reference (Taste).** When asked to restyle app screens or raise their visual quality, read the Taste reference set in this repo's `docs/參考_Taste/` (from Leonxlnx/taste-skill, MIT; start with `app-screens.md`, then `tells.md` and `critique.md`; read it on GitHub, it isn't installed with this Skill). Use it only for information hierarchy, density, color use, type and chart presentation. Its figures describe its own sample (e.g. median ≈ 3% coloured pixels over 23 screens) — reference, never a threshold; flat cards, no zebra rows, icon-free KPIs and the like are judged against the screen's information needs, not applied to remove an "AI look". Where it disagrees with this file — e.g. §5 Tables centers short values including amounts, §5 Color puts content on white cards with a light shadow — list the conflict and let the user decide; this file applies until then. Never strip color needed for primary actions, selection, errors or warnings. Restyle one representative screen first (§1) with the same data, functions and existing components, and keep the before version for comparison; changes to approved shared components are decision items, not part of the restyle. Its scripts and landing-page run are not included and don't apply.
 
 **Actions and feedback.**
 - An option that can't be chosen is shown disabled with its reason, not accepted then rejected by a toast.

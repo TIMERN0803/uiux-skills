@@ -1,5 +1,11 @@
 # Changelog
 
+## mingchang-uiux-workflow v2.8.3 — 2026-11-04
+- §5 新增 **Style reference (Taste)**：要調整 App 畫面風格或提升視覺品質時，讀 repo `docs/參考_Taste/`（Leonxlnx/taste-skill，MIT，6 份參考文件）。只用在資訊層級、密度、用色、字級與圖表；Taste 的數字是它的樣本描述，不是門檻；跟本檔衝突（例如 §5 Tables 金額置中、§5 Color 白卡＋淡陰影）列出來由使用者決定，決定前照本檔；不拿掉主要操作、選取、錯誤與警告的必要色彩；先調一張代表畫面、保留調整前版本，動到已核准共用元件的列成決策項。
+- README：外部參考資料放 `docs/`、不放 `skills/`，Skill 維持單一檔案。
+- 使用者 2026-11-04 決定：Taste 不安裝成獨立 skill（避免跟主 Skill 搶觸發），放進 Skill repo 當參考資料；放 `docs/` 不放 `skills/…/references/`；先用在公版批 6——Dashboard 風格試稿，再用 S03 列表頁驗證延伸效果。Codex 建議的「Taste 只當參考、不當硬規則」寫進 §5 那段。
+- 背景：本對話比較 12 個設計類 skill 後選 Taste；Codex 對 Taste 數據用法的意見（樣本描述不能變門檻、衝突先列出）。
+
 ## mingchang-uiux-workflow v2.8.2 — 2026-11-03
 - §9 Safe pattern：估回傳大小那句補 use_figma 沒有 `TextEncoder`，用 `JSON.stringify(x).length × 3` 估上限（L26）。
 - §9 Overrides：「Match property keys」改成用基本名稱（`key.split('#')[0]`）對照時先排除 VARIANT——變體軸與 TEXT／BOOLEAN 屬性可以同名（L19）。
