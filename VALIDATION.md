@@ -1,3 +1,23 @@
+# 2026-11-05（v2.10.0）變更與檢查紀錄
+
+## 變更
+- mingchang-uiux-workflow：v2.9.1 → v2.10.0（批 6 Skill 候選收尾，見 CHANGELOG）。§5 新增兩段（Tabs and sections、Type and spacing），其餘全部併進既有句子；只有 §9 Finding nodes 的 W27 是新增一句。
+- 同一個 PR：README 版號、批 6 紀錄結論與第四十九節、版面萃取第 5 節註記、開工必讀現況。
+
+## 本次已執行的檢查
+- frontmatter `metadata.version`、內文標題、README 表格、CHANGELOG 皆為 2.10.0。
+- 章節編號 §0～§11 不變；§5 新段落放在 Lists and cards 與 Color 之間。
+- 草稿 23 處改動逐條用關鍵字比對，各出現 1 次（W11、W12、W13、F5、W18＋W21、W23＋W31、W26、W27、W35～W40、R1、T-a、T-b 6 處）。
+- 不進 Skill 的公版密度（Badge 24、插圖 120、header 56、表格 14／48）沒有寫成數值規則；表格寫「照專案紀錄的密度」。
+- W40 的依據：本 PR 前的 V26 寫入，`design_diff`（Stat group `11235:4347`）回 no-changes，Figwright 截圖與 use_figma 讀回主元件名稱都已換成新圖示。
+
+## 尚未驗證
+- 合併後打 tag `mingchang-uiux-workflow-v2.10.0`，用 Skill 卡片更新 claude.ai，Codex 重新安裝。
+- 未實測：新專案第一個單元照 Type and spacing 做時，字級與間距會不會跟專案客戶的既有規範衝突（衝突時以專案紀錄為準，§0）。
+- W40 只出現一次；批 7 換 X1 圖示時再確認 `design_diff` 是否也抓不到。
+
+---
+
 # 2026-11-04（v2.9.1）變更與檢查紀錄
 
 ## 變更
