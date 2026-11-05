@@ -1,10 +1,12 @@
 // 版面量測（只讀，use_figma）。2026-11-05 建立：抽樣 W／M 各 10 張，統計字級（依節點與字元量）、卡片內距與間距、卡片之間的距離。PAGE_ID 換成目標頁，ROOT 換成 Section id（空字串＝整頁）。不得加入任何寫入。
-const PAGE_ID='__PAGE__'; const ROOT='__ROOT__';
+// 2026-11-05 第九段：IDS 填畫面 id 陣列時只量這幾張（例 ["11179:4776"]），不抽樣；空陣列＝照 ROOT 抽樣。
+const PAGE_ID='__PAGE__'; const ROOT='__ROOT__'; const IDS=__IDS__;
 const page=await figma.getNodeByIdAsync(PAGE_ID); await figma.setCurrentPageAsync(page);
 figma.skipInvisibleInstanceChildren=true;
 const root= ROOT? await figma.getNodeByIdAsync(ROOT) : page;
 const cand=[];
-(function scan(n,d){ for(const c of n.children||[]){ if(c.type==='FRAME' && c.visible!==false && c.height>=560 && ((c.width>=1280&&c.width<=1920)||(c.width>=360&&c.width<=430))) cand.push(c); else if((c.type==='SECTION'||c.type==='GROUP'||(c.type==='FRAME'&&c.width>2000)) && d<3) scan(c,d+1); } })(root,0);
+if (IDS.length) { for (const id of IDS) { const f=await figma.getNodeByIdAsync(id); if (f) cand.push(f); } }
+else (function scan(n,d){ for(const c of n.children||[]){ if(c.type==='FRAME' && c.visible!==false && c.height>=560 && ((c.width>=1280&&c.width<=1920)||(c.width>=360&&c.width<=430))) cand.push(c); else if((c.type==='SECTION'||c.type==='GROUP'||(c.type==='FRAME'&&c.width>2000)) && d<3) scan(c,d+1); } })(root,0);
 const W=cand.filter(f=>f.width>=1280), M=cand.filter(f=>f.width<430);
 const pick=(a,k)=>{ if(a.length<=k) return a; const o=[]; for(let i=0;i<k;i++) o.push(a[Math.floor(i*a.length/k)]); return o; };
 const styleName=new Map(); async function sn(id){ if(!id||typeof id!=='string') return ''; if(!styleName.has(id)){ const s=await figma.getStyleByIdAsync(id); styleName.set(id,s?s.name:'?'); } return styleName.get(id); }
