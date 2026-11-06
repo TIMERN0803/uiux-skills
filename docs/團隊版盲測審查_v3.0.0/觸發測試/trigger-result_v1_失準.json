@@ -1,0 +1,171 @@
+{
+  "skill_name": "uiux-workflow",
+  "description": "UI/UX \u5be9\u67e5\u8207\u5354\u4f5c\u5de5\u4f5c\u6d41\uff1a\u898f\u5283\u3001\u8a55\u8ad6\u3001QA\u3001\u6bd4\u8f03\u3001Break Test \u6216\u5ef6\u4f38\u65e2\u6709\u6578\u4f4d\u7522\u54c1\u756b\u9762\uff08web/app/dashboard/\u8868\u55ae/\u5c0e\u89bd/RWD/\u8a2d\u8a08\u7cfb\u7d71/wireframe/prototype\uff09\u6642\u4f7f\u7528\u3002\u4f9d\u7522\u51fa\u7269\u8207\u5be9\u67e5\u4e3b\u984c\u5224\u65b7\uff0c\u4e0d\u56e0 Figma \u7b49\u5de5\u5177\u540d\u89f8\u767c\uff1b\u6d77\u5831\u3001DM\u3001Banner\u3001Logo\u3001\u63d2\u756b\u7b49\u7d14\u5e73\u9762\u8a2d\u8a08\u4e0d\u9069\u7528\u3002",
+  "results": [
+    {
+      "query": "\u9019\u662f\u6211\u5011 App \u7684\u6703\u54e1\u4e2d\u5fc3\u6539\u7248\u7a3f\uff0c\u4e09\u5f35\u756b\u9762\uff0c\u5e6b\u6211\u770b\u54ea\u88e1\u6703\u8b93\u4f7f\u7528\u8005\u5361\u4f4f",
+      "should_trigger": true,
+      "trigger_rate": 0.0,
+      "triggers": 0,
+      "runs": 3,
+      "pass": false
+    },
+    {
+      "query": "\u5f8c\u53f0\u8a02\u55ae\u5217\u8868\u7684 RWD\uff0c\u624b\u6a5f\u7248\u8981\u600e\u9ebc\u6536\u6bd4\u8f03\u597d\uff1f\u684c\u6a5f\u6709 9 \u500b\u6b04\u4f4d",
+      "should_trigger": true,
+      "trigger_rate": 0.0,
+      "triggers": 0,
+      "runs": 3,
+      "pass": false
+    },
+    {
+      "query": "\u9019\u500b\u8a3b\u518a\u8868\u55ae\u9001\u51fa\u524d\u8981\u4e0d\u8981\u5373\u6642\u9a57\u8b49\uff1fPM \u8aaa\u90fd\u53ef\u4ee5",
+      "should_trigger": true,
+      "trigger_rate": 0.0,
+      "triggers": 0,
+      "runs": 3,
+      "pass": false
+    },
+    {
+      "query": "Figma \u88e1\u9019\u500b dashboard \u4ea4\u7d66\u5de5\u7a0b\u524d\u5e6b\u6211\u505a\u4e00\u6b21 QA",
+      "should_trigger": true,
+      "trigger_rate": 0.0,
+      "triggers": 0,
+      "runs": 3,
+      "pass": false
+    },
+    {
+      "query": "\u5169\u7248\u7d50\u5e33\u6d41\u7a0b\uff0cA \u662f\u4e00\u9801\u5f0f\u3001B \u5206\u4e09\u6b65\uff0c\u54ea\u7248\u597d",
+      "should_trigger": true,
+      "trigger_rate": 0.0,
+      "triggers": 0,
+      "runs": 3,
+      "pass": false
+    },
+    {
+      "query": "\u5143\u4ef6\u5eab\u88e1\u7684 Button \u6709 12 \u500b\u8b8a\u9ad4\u53eb Variant1\uff5eVariant12\uff0c\u8981\u600e\u9ebc\u6574\u7406",
+      "should_trigger": true,
+      "trigger_rate": 0.0,
+      "triggers": 0,
+      "runs": 3,
+      "pass": false
+    },
+    {
+      "query": "\u6211\u5df2\u7d93\u505a\u597d\u684c\u6a5f\u8ddf\u624b\u6a5f\u7684\u4ee3\u8868\u756b\u9762\u4e86\uff0c\u5269\u4e0b 6 \u5f35\u8a73\u60c5\u9801\u5e6b\u6211\u7167\u8457\u5ef6\u4f38\u898f\u5247\u5217\u51fa\u4f86",
+      "should_trigger": true,
+      "trigger_rate": 0.0,
+      "triggers": 0,
+      "runs": 3,
+      "pass": false
+    },
+    {
+      "query": "\u9019\u500b\u7a7a\u72c0\u614b\u8ddf\u932f\u8aa4\u72c0\u614b\u7684\u756b\u6cd5 OK \u55ce",
+      "should_trigger": true,
+      "trigger_rate": 0.0,
+      "triggers": 0,
+      "runs": 3,
+      "pass": false
+    },
+    {
+      "query": "\u5ba2\u6236\u60f3\u52a0\u4e00\u500b\u300c\u63a8\u85a6\u597d\u53cb\u300d\u529f\u80fd\uff0c\u4f60\u89ba\u5f97\u503c\u5f97\u505a\u55ce\uff1f",
+      "should_trigger": true,
+      "trigger_rate": 0.0,
+      "triggers": 0,
+      "runs": 3,
+      "pass": false
+    },
+    {
+      "query": "\u9019\u5f35\u8a2d\u5b9a\u9801\u5982\u679c\u540d\u5b57\u8d85\u9577\u3001\u8cc7\u6599\u662f 0 \u7b46\u6703\u4e0d\u6703\u58de",
+      "should_trigger": true,
+      "trigger_rate": 0.0,
+      "triggers": 0,
+      "runs": 3,
+      "pass": false
+    },
+    {
+      "query": "\u5e6b\u6211\u770b\u9019\u5f35\u9031\u5e74\u6176\u6d77\u5831\u7684\u6392\u7248",
+      "should_trigger": false,
+      "trigger_rate": 0.0,
+      "triggers": 0,
+      "runs": 3,
+      "pass": true
+    },
+    {
+      "query": "Figma \u88e1\u9019\u4efd\u63d0\u6848\u7c21\u5831\u7684\u914d\u8272\u53ef\u4ee5\u518d\u9ad8\u7d1a\u4e00\u9ede\u55ce",
+      "should_trigger": false,
+      "trigger_rate": 0.0,
+      "triggers": 0,
+      "runs": 3,
+      "pass": true
+    },
+    {
+      "query": "\u9019\u4efd A5 DM \u7684\u6587\u6848\u5e6b\u6211\u6539\u5f97\u6d3b\u6f51\u4e00\u9ede",
+      "should_trigger": false,
+      "trigger_rate": 0.0,
+      "triggers": 0,
+      "runs": 3,
+      "pass": true
+    },
+    {
+      "query": "\u5e6b\u6211\u5beb\u4e00\u6bb5 React \u7684\u8868\u683c\u6392\u5e8f\u5143\u4ef6",
+      "should_trigger": false,
+      "trigger_rate": 0.0,
+      "triggers": 0,
+      "runs": 3,
+      "pass": true
+    },
+    {
+      "query": "\u7db2\u7ad9\u9996\u9801\u7684 Banner \u63d2\u756b\u592a\u55ae\u8abf\uff0c\u5e6b\u6211\u60f3\u4e09\u500b\u65b9\u5411",
+      "should_trigger": false,
+      "trigger_rate": 0.0,
+      "triggers": 0,
+      "runs": 3,
+      "pass": true
+    },
+    {
+      "query": "\u6211\u8981\u505a\u4f5c\u54c1\u96c6 PDF\uff0c\u5e6b\u6211\u6392\u76ee\u9304\u9801",
+      "should_trigger": false,
+      "trigger_rate": 0.0,
+      "triggers": 0,
+      "runs": 3,
+      "pass": true
+    },
+    {
+      "query": "\u9019\u5f35 IG \u8cbc\u6587\u5716\u6587\u5b57\u592a\u591a\u55ce",
+      "should_trigger": false,
+      "trigger_rate": 0.0,
+      "triggers": 0,
+      "runs": 3,
+      "pass": true
+    },
+    {
+      "query": "\u5e6b\u6211\u8a2d\u8a08\u4e00\u500b\u5496\u5561\u5e97\u7684 Logo",
+      "should_trigger": false,
+      "trigger_rate": 0.0,
+      "triggers": 0,
+      "runs": 3,
+      "pass": true
+    },
+    {
+      "query": "\u628a\u9019\u4efd\u4f7f\u7528\u8005\u8a2a\u8ac7\u9010\u5b57\u7a3f\u6574\u7406\u6210\u91cd\u9ede",
+      "should_trigger": false,
+      "trigger_rate": 0.0,
+      "triggers": 0,
+      "runs": 3,
+      "pass": true
+    },
+    {
+      "query": "Figma \u7684\u81ea\u52d5\u7248\u9762\uff08Auto Layout\uff09\u5feb\u6377\u9375\u6709\u54ea\u4e9b",
+      "should_trigger": false,
+      "trigger_rate": 0.0,
+      "triggers": 0,
+      "runs": 3,
+      "pass": true
+    }
+  ],
+  "summary": {
+    "total": 20,
+    "passed": 10,
+    "failed": 10
+  }
+}
