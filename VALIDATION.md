@@ -1,3 +1,27 @@
+# 2026-11-06（v3.0.0／mingchang-figma-tooling v1.0.0／ui-spec-reviewer v1.1.1）變更與檢查紀錄
+
+## 變更
+- mingchang-uiux-workflow：v2.10.0 → v3.0.0（收斂：拆分、去重複、移出案例說明，見 CHANGELOG 與 `docs/Skill_v3.0.0收斂紀錄.md`）。章節編號 §0～§11 不變，§9、§10 只留指向。
+- 新增 mingchang-figma-tooling v1.0.0（原 §9、§10 與散落的工具細節；收 W41、W44、RV-5）。
+- ui-spec-reviewer：v1.1.0 → v1.1.1（Figma 讀取改指向 figma-tooling）。
+- 同一個 PR：README、CHANGELOG、收斂紀錄、批 6 第四十九節與批 7 第九節的指向行、開工必讀現況。
+- 團隊版 `uiux-workflow` 依 v3.0.0 產檔交給使用者，不進 repo（V3-8）。
+
+## 本次已執行的檢查
+- 三個 skill 的 frontmatter 都能解析；`metadata.version`、內文標題、README 表格、CHANGELOG 標題一致（3.0.0／1.0.0／1.1.1）。
+- 內容沒有漏：v2.10.0 的 127 個行內程式碼字詞逐一比對新兩檔，只缺 3 個，都是刻意移出（`Vector` 案例、兩個 `docs/` 萃取路徑）；粗體小標只有 6 個改名（Connect check 拆成 5 條、Neither tool、Size limits、Usage decides、Variable scopes、Before/after）。
+- 主 Skill 沒有殘留「§9」「§10」文字參照；指向 figma-tooling 的 11 處都對得到存在的小節（§1～§4 與 Finding nodes、read-back）。
+- 收進的 3 條各出現 1 次：W41（§4 Finding nodes）、W44（§1 Background tabs）、RV-5（§4 Checkpoint）；R2「逐次記呼叫數」是留批次紀錄的候選，確認沒有寫進去。
+- 大小：主 Skill 59.4 KB → 41 KB；figma-tooling 約 20 KB。
+- 團隊版：TIMERN0803、明彰、慈濟、欣晨、萬事通、公版、Codex、Figwright、use_figma、design_diff、Opus、Sonnet、Fable、Claude Code、§8～§11、docs/、鋼藍色碼、📦、🗄 都是 0；〔規範〕16 處、〔建議〕21 處。
+
+## 尚未驗證
+- 合併後打 tag `mingchang-uiux-workflow-v3.0.0`、`mingchang-figma-tooling-v1.0.0`、`ui-spec-reviewer-v1.1.1`；claude.ai 更新主 Skill 與 ui-spec-reviewer 卡片、**新增** figma-tooling 卡片；Codex 重新安裝兩個 skill。
+- 未實測：claude.ai 兩個 skill 同時存在時，碰 Figma 的工作會不會兩個都載入（主 Skill 開頭與 §9、§10 有指向，figma-tooling 的 description 寫 use_figma／Figwright）。下個新專案第一次寫 Figma 時觀察。
+- 範本 repo 改指向 figma-tooling 的 PR 合併前，用範本開的專案仍讀主 Skill §9、§10（只剩指向，內容要再讀 figma-tooling）。
+
+---
+
 # 2026-11-05（v2.10.0）變更與檢查紀錄
 
 ## 變更

@@ -1,5 +1,25 @@
 # Changelog
 
+## mingchang-uiux-workflow v3.0.0 — 2026-11-06
+- **拆分**：§9（Figma Plugin API 陷阱）、§10（工具分流）與散在 §1／§4／§6／§7 的工具操作細節（`skipInvisibleInstanceChildren`、取節點方式、`search_nodes` 只比對圖層名、use_figma 腳本、Figwright batch 綁定、`combineAsVariants` 圓角、design_diff 時機）移到新 skill `mingchang-figma-tooling` v1.0.0。主 Skill 保留章節編號，§9、§10 只留一行指向；開頭加 Companion skill 說明；§1 版本回報補「碰 Figma 時一併回報 figma-tooling 版本」；§8、§11 改成兩個 skill 都讀、Plugin API 經驗回寫 figma-tooling（V3-1、V3-2）。
+- **去重複** 13 組：改主元件前後比對（§1 原則，其他指向）、單元結束掃描（只留 §7.5）、不符處理（§11 指向 §1）、留言、讀最少、驗收換工具（只留 §4 第 6 步）、Figwright 綁定要外部證明、清單欄位（§11 指向 §1）、逐項同意與先試一項、寫入後讀回實例、卡片背景分隔（§5 Color 併成一句）、遠端元件掃描＝0（只留 Library hygiene）。
+- **移出案例說明**：日期括號、「同家族 subagent 沒幫助」改成規則、試改畫面被複製、§5 萃取來源與證據路徑、Taste 樣本數字與衝突舉例、§7.5 Toast 案例；§9、§10 的案例數字移出後寫進 figma-tooling。案例本身留在批次紀錄與本檔舊版條目。
+- §1 Learn at the end of a phase：工具與 Plugin API 的教訓進 figma-tooling；新教訓先留批次或專案紀錄，兩個專案以上用到才寫進 Skill（2026-11-04 決定寫成規則）。
+- 使用者 2026-11-06 決定 V3-1～V3-8：拆分範圍含散落的工具細節、保留編號、候選只收 W41、W44、RV-5、範本 repo 本對話另開 PR、團隊版不附第二個 skill、寫通用版（不寫公版）、§5 照清單分規範／建議、團隊版不進 repo 只產檔。
+- 背景：`docs/Skill_v3.0.0收斂紀錄.md`（拆分對照、去重複、移出案例、候選標記與證據、團隊版範圍）。
+
+## mingchang-figma-tooling v1.0.0 — 2026-11-06
+- 新 skill：從 `mingchang-uiux-workflow` v2.10.0 的 §9、§10 與散落的工具細節拆出。§1 連線與檔案確認、§2 工具分流（含讀取成本、`search_nodes`、尺寸上限、Grid）、§3 驗證（每次寫入綁定並讀回、驗證層級、design_diff、截圖延遲與快取）、§4 Plugin API 陷阱（安全流程、覆寫、讀回、Slots、版面、找節點、數值、其他）。
+- 收進 3 個候選（兩個專案以上用到）：
+  - **W41**（§4 Finding nodes）：腳本中途換變體、換實例或圖示後，先前取得的節點與巢狀 ID 失效——先收好要改的 ID 再換，換完重新找節點。公版批 7＋慈濟、欣晨操作備忘。
+  - **W44**（§1 Background tabs，併 F5）：背景分頁的檔可能逾時，也可能不報錯地回傳寫入前的狀態；驗收前請使用者把目標檔切到前景。公版 Codex 審查＋欣晨 R3（桌面版停在修正前）。
+  - **RV-5**（§4 Checkpoint）：TXTMISMATCH 只看得到有實例的變體；新增或 clone 變體的腳本也要拿同組其他變體對照文字的屬性引用。公版 Error_Valid 36 個文字＋欣晨 64 張卡＋慈濟 List item。
+- 案例數字改成規則本身（例：「≈20KB 安全、48KB 會被退」；Bulk reads「Figwright 逐節點讀呼叫數多很多」）。
+- 背景：`docs/Skill_v3.0.0收斂紀錄.md` 第二、五節。
+
+## ui-spec-reviewer v1.1.1 — 2026-11-06
+- 「Figma 讀取方式沿用該 skill §10」改成沿用 `mingchang-figma-tooling`（§1 連線確認、§2 工具分流與讀法），配合主 Skill v3.0.0 拆分。
+
 ## mingchang-uiux-workflow v2.10.0 — 2026-11-05
 - §5 新增 **Type and spacing**（目前 Skill 沒有字級規則）：內文 16、14 只給說明／時間／標籤／輔助、12 只給 Badge 計數，表格照專案紀錄的密度；只有兩層 Bold（卡片標題 18、頁面標題 W 24／M 20），其他強調 Medium，選中狀態可 Bold、不算標題層級；區塊型 Accordion 用卡片標題樣式、頁內分頁 16、header 姓名不大於內文；W 內容區 24、區塊間 20、卡片 24／16，M 卡片 16／16、左右 16；卡片內分頁列上下 12、空狀態／錯誤 48；1440 寬最小高 900；固定寬表單欄置中、底部操作列同寬；版面容器不裁切、只有卡片裁切。依據 repo `docs/版面萃取_2026-11-05.md` 第 5 節「規則補充」（T-a）。
 - §5 新增 **Tabs and sections**：頁內分頁跟著文字寬（最小 100）＋整條 1px 底線、手機平均分配；tab 計數用實心計數標籤（選中品牌色、其他中性）；區塊型 Accordion 不要下框線；複合元件（Transfer、日曆）撐滿容器（T-b）。
