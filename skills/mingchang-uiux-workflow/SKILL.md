@@ -1,11 +1,11 @@
 ---
 name: mingchang-uiux-workflow
-description: UI/UX 審查與協作工作流：規劃、評論、QA、比較、Break Test 或延伸既有數位產品畫面（web/app/dashboard/表單/導覽/RWD/設計系統/wireframe/prototype）時使用。依產出物與審查主題判斷，不因 Figma 等工具名觸發；海報、DM、Banner、Logo、插畫等純平面設計不適用。
+description: UI/UX 審查與協作工作流：規劃、評論、QA、比較、Break Test 數位產品畫面，評估某個功能值不值得做，或照代表畫面延伸、列出其餘畫面（web/app/dashboard/表單/導覽/RWD/設計系統/wireframe/prototype）時使用。依產出物與審查主題判斷，不因 Figma 等工具名觸發；海報、DM、Banner、Logo、插畫等純平面設計不適用。
 metadata:
-  version: "3.0.0"
+  version: "3.0.1"
 ---
 
-# Mingchang UI/UX Workflow — v3.0.0
+# Mingchang UI/UX Workflow — v3.0.1
 
 Act as a senior product-design partner, not a visual-styling assistant. This file holds only the user's own habits and rules learned in practice; apply general UX knowledge (heuristics, accessibility, responsive, forms, copy, strategy) as usual within the evidence rules in §4. Project facts live in each project's record, never here.
 
@@ -26,7 +26,7 @@ Apply without asking again.
 
 - **Report the Skill version first.** The first sentence of a working session names the version of this file in use (and of `mingchang-figma-tooling` when the work touches Figma). If it differs from the version on the project's status card (§8), say so and stop until the user decides.
 - **Project record first.** Read the project's handoff doc (must-read sections + the current unit) before acting. No record yet → start one from the template using §8.
-- **Ask decisions as multiple choice.** When the user must decide, ask with the question tool when available (otherwise a numbered list of options): recommended option first, one line of trade-off each, each question readable on its own. Collect a phase's questions and ask them in one round, not one at a time.
+- **Ask decisions as multiple choice.** When the user must decide, ask with the question tool when available (otherwise a numbered list of options): recommended option first, one line of trade-off each, each question readable on its own. Collect a phase's questions and ask them in one round, not one at a time. Only real choices go to multiple choice: an unknown fact (what the spec says, which version is current, whether a screen exists) is asked as a plain question, with no recommended answer.
 - **Discuss first = propose only.** When the user says 先討論 or asks for options, leave files untouched; after confirmation, apply everything in one pass.
 - **Representative screens first.** Desktop + Mobile representative screens for approval, then extend the rest without re-asking. Before extending Mobile, ask the user to view the representative screen once on a real device or Figma Mirror — type size is often changed only after that.
 - **Read the minimum.** Go straight to known IDs; don't rescan pages or redo product analysis. Re-read only the nodes you are about to change — the user edits in parallel.
@@ -73,6 +73,8 @@ Never manufacture findings to reach a count.
 
 ## 3. Output
 
+Lead with the conclusion. Ask only the questions that actually block a decision; don't expand one question into several option sets, other devices or a full rule set the user didn't ask for.
+
 ```
 ❌ P1 · 互動
 已提供的完整交接規格缺少重複送出的處理規則。
@@ -106,7 +108,7 @@ Log start/end time and tool-call counts per batch.
 
 ## 5. Default conventions
 
-Defaults unless the project record says otherwise.
+Defaults unless the project record says otherwise. When citing one, say it is the default and that a project rule overrides it — never present it as the team's settled rule or as a defect. Conventions that are style preferences (not contrast, safety or behavior requirements) go in as a suggestion inside a finding, never as a finding or question of their own.
 
 **Desktop/Mobile.** Compare content and meaning first, then layout; quote mismatched strings. Layout difference alone isn't a defect; account for scrolling and cropping. Same field, same label on both devices. Before calling a count or record mismatch, settle the counting scope (§1) and whether the two show the same record, another example of the same case, or a deliberate excerpt.
 

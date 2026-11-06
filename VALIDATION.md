@@ -1,3 +1,21 @@
+# 2026-11-06（v3.0.1）變更與檢查紀錄
+
+## 變更
+- mingchang-uiux-workflow：v3.0.0 → v3.0.1（改進候選 A～D，見 CHANGELOG）。只改 description、§1 一句、§3 開頭一句、§5 開頭兩句；章節與其他內容不變。
+- 同一個 PR：README 版號、CHANGELOG、開工必讀現況、測試紀錄第七節。figma-tooling、ui-spec-reviewer 不動。
+
+## 本次已執行的檢查
+- frontmatter 能解析；`metadata.version`、內文標題、README 表格、CHANGELOG 標題都是 3.0.1。
+- 四處改動各出現 1 次（`git diff` 只有這四處＋版號兩行）；description 不超過 1024 字元、不含角括號。
+- 改動前後的盲測題目對照：A 對應 t1、t9、t10；B 對應 t8；C 對應整體篇幅；D 對應觸發測試沒過的 2 句。
+
+## 尚未驗證
+- 合併後打 tag `mingchang-uiux-workflow-v3.0.1`；claude.ai 更新主 Skill 卡片、Codex 重新安裝。
+- 觸發測試要在 Mac 重跑（`觸發測試/trigger_run.py`，先更新 claude.ai 主 Skill 卡片再跑，雲端沒有 CLI 帳號）；看 D 補的兩句有沒有到 ≥ 2/3、不該觸發是否維持 0/30。
+- A～C 沒有重跑盲測；下次實際審查時觀察預設慣例、選擇題與篇幅。
+
+---
+
 # 2026-11-06（v3.0.0／mingchang-figma-tooling v1.0.0／ui-spec-reviewer v1.1.1）變更與檢查紀錄
 
 ## 變更
