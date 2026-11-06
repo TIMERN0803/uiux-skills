@@ -66,7 +66,7 @@ for (const rid of ROOT_IDS) {
       }
     }
     const isFrameLike = (t==='FRAME'||t==='COMPONENT'||t==='SLOT'||t==='COMPONENT_SET');
-    if (!inInst && (inComp || t==='COMPONENT') && isFrameLike){
+    if (!inInst && (inComp || t==='COMPONENT' || t==='COMPONENT_SET') && isFrameLike){  // 2026-11-06：最外層元件組外框也檢查（Codex 複查 RV-1）
       const kind = t==='COMPONENT_SET' ? 'set' : 'node';
       if (node.layoutMode && node.layoutMode!=='NONE'){
         for (const p of SP){

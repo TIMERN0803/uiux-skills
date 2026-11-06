@@ -92,4 +92,5 @@ fileKey: bzyf0LxwyKTNvSVtd5jpcL
 - 寫完就停，告訴使用者「審查完成，請輸入 /quit 關閉，啟動檔會自動上傳」。之後由 lead 用 use_figma 抽查所有成立項與「找不到」類判斷，再請使用者決定。
 
 ## 驗收紀錄
-（lead 抽查後寫在這裡）
+- 第 1 次（2026-11-06 10:01～11:57，公司 Mac，`REVIEW_公版v1.1.0.md`）：完成，Figwright 89／150 次，中斷 2 次（10:1x 讀展示 Section Guide 群後；使用者貼續作限制後完成）。lead 用 use_figma 抽查結果與修正見 `QA_REPORT.md`「二次審查與 lead 抽查」：採用 RV-1～RV-5（`決定表.md` U1～U5），ND-5、ND-6 以第二種方法結案。
+- 規格改進（下次審查沿用）：展示 Section 不要讀 Guide 群；`get_nodes_info` 一次最多 5 個節點；空陣列要第二種方法；公版要在 Figma 前景（W44）。
