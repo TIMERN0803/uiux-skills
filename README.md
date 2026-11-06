@@ -6,23 +6,24 @@
 
 | Skill | 版本 | 用途 | 誰使用 |
 |---|---|---|---|
-| [mingchang-uiux-workflow](skills/mingchang-uiux-workflow/SKILL.md) | **v2.10.0** | UI/UX 審查、畫面延伸、Figma 工具分流、委派 Codex 執行與驗收 | Claude、Codex |
-| [ui-spec-reviewer](skills/ui-spec-reviewer/SKILL.md) | **v1.1.0** | 獨立審查員：比對 PM Spec、Wireframe 與 UI，輸出可逐列決策的差異表 | Claude（Codex 不需要安裝，維持「執行者不自己驗收」） |
+| [mingchang-uiux-workflow](skills/mingchang-uiux-workflow/SKILL.md) | **v3.0.0** | UI/UX 審查、畫面延伸、設計與協作規則、委派 Codex 執行與驗收 | Claude、Codex |
+| [mingchang-figma-tooling](skills/mingchang-figma-tooling/SKILL.md) | **v1.0.0** | Figma 讀寫執行：連線確認、Figwright／use_figma 工具分流、驗證層級與 design_diff、Plugin API 寫入陷阱（v3.0.0 從主 Skill §9、§10 拆出） | Claude、Codex |
+| [ui-spec-reviewer](skills/ui-spec-reviewer/SKILL.md) | **v1.1.1** | 獨立審查員：比對 PM Spec、Wireframe 與 UI，輸出可逐列決策的差異表 | Claude（Codex 不需要安裝，維持「執行者不自己驗收」） |
 
 [`docs/開工必讀.md`](docs/開工必讀.md) 是 Claude 專案「UI 工作流維護」的開工必讀：工作流相關正本位置（Skill、範本 repo、Figma 公版）、現況與待辦；結案回顧也放在 `docs/`。`docs/` 不屬於 Skill，安裝時不會帶到。
 
-`mingchang-uiux-workflow` 自 v2.x 起為單一檔案，只保留明彰自己的習慣與實務規則；一般 UX 知識不再另列 references。外部參考資料放 `docs/`（例如 `docs/參考_Taste/`，v2.8.3 起；`docs/參考_BreakUI/`，v2.9.1 起），不放進 `skills/`、安裝時不會帶到，Skill 內寫明用法與 GitHub 路徑。專案事實寫在各專案的交接文件，不寫進 Skill。
+`mingchang-uiux-workflow` 自 v2.x 起為單一檔案，只保留明彰自己的習慣與實務規則；一般 UX 知識不再另列 references。v3.0.0 起 Figma 讀寫的做法（原 §9、§10）拆成 `mingchang-figma-tooling`，兩個都是單一檔案；主 Skill 的 §9、§10 只留一行指向。新教訓先留在批次或專案紀錄，兩個專案以上用到才寫進 Skill。外部參考資料放 `docs/`（例如 `docs/參考_Taste/`，v2.8.3 起；`docs/參考_BreakUI/`，v2.9.1 起），不放進 `skills/`、安裝時不會帶到，Skill 內寫明用法與 GitHub 路徑。專案事實寫在各專案的交接文件，不寫進 Skill。
 
 ## 更新 claude.ai
 
-v2.x 起不需要轉檔：把對應的 `SKILL.md` 內容存成 claude.ai 的 Skill 即可（name 與 description 會從開頭的 frontmatter 讀取）。
+v2.x 起不需要轉檔：把對應的 `SKILL.md` 內容存成 claude.ai 的 Skill 即可（name 與 description 會從開頭的 frontmatter 讀取）。`mingchang-uiux-workflow` 與 `mingchang-figma-tooling` 兩個都要存（v3.0.0 起）。
 
 ## 在另一台電腦安裝（Codex）
 
 1. 登入有權限存取本私人 repository 的 GitHub 帳號。
 2. 在該電腦的 Codex 輸入：
 
-   > 請用 $skill-installer 從 https://github.com/TIMERN0803/mingchang-uiux-workflow 安裝 skills/mingchang-uiux-workflow，名稱保留 mingchang-uiux-workflow。如果已有同名版本，先檢查並保留既有修改。
+   > 請用 $skill-installer 從 https://github.com/TIMERN0803/mingchang-uiux-workflow 安裝 skills/mingchang-uiux-workflow 與 skills/mingchang-figma-tooling，名稱分別保留 mingchang-uiux-workflow、mingchang-figma-tooling。如果已有同名版本，先檢查並保留既有修改。
 
 3. 安裝後可使用：
 
@@ -32,11 +33,11 @@ v2.x 起不需要轉檔：把對應的 `SKILL.md` 內容存成 claude.ai 的 Ski
 
 安裝是每台電腦各自保存本機副本，更新 GitHub 不會自動更新已安裝的副本；需在各台電腦請 Codex 重新安裝並確認版本。Codex 官方列出的使用者技能目錄是 `~/.agents/skills`。
 
-各專案交接 repo 不放 Skill 副本或節錄（v2.5.0 起）：Codex 開工時讀 GitHub 上本 repo 的 `skills/mingchang-uiux-workflow/SKILL.md`，並在 EXEC_LOG 記下讀到的版本。
+各專案交接 repo 不放 Skill 副本或節錄（v2.5.0 起）：Codex 開工時讀 GitHub 上本 repo 的 `skills/mingchang-uiux-workflow/SKILL.md` 與 `skills/mingchang-figma-tooling/SKILL.md`，並在 EXEC_LOG 記下讀到的版本。
 
 ## 版本管理
 
-版本號必須同時出現在：
+每個 skill 的版本號必須同時出現在：
 
 | 位置 | 用途 |
 |---|---|
