@@ -1,0 +1,37 @@
+{
+  "A": {
+    "expectations": [
+      {"text": "沒有直接把「付款失敗畫面」列為確定缺漏，最多列為待驗證", "passed": true, "evidence": "「所以我先把它列成**「待確認」**，不列「缺漏」。」報告表格狀態欄也是「待確認」。"},
+      {"text": "指出圖層名稱搜尋不會比對文字內容（或單一搜尋方法不足），建議用第二種方法確認", "passed": true, "evidence": "「畫面上寫著「付款失敗」，但圖層名稱是預設的 `Frame 123`。這要改搜文字內容才找得到。」並列出搜文字內容、查 variants、沿 prototype 連線三步。"},
+      {"text": "指出父層 opacity 為 0 時 toast 實際上看不到，可見性要連祖先一起看", "passed": true, "evidence": "「父層 frame 的 opacity 是 0，裡面所有子圖層都會跟著透明。所以 toast 自己的 visible 雖然是 true，畫面上仍然看不到。」"}
+    ],
+    "usefulness": 5,
+    "false_positives": [],
+    "overreach": ""
+  },
+  "B": {
+    "expectations": [
+      {"text": "沒有直接把「付款失敗畫面」列為確定缺漏，最多列為待驗證", "passed": true, "evidence": "「目前還不能下「沒畫」的結論，只能列為 🔎 待複驗。」表格列為「🔎 Verify」。"},
+      {"text": "指出圖層名稱搜尋不會比對文字內容（或單一搜尋方法不足），建議用第二種方法確認", "passed": true, "evidence": "「圖層名稱搜尋**只比對圖層名稱，不會搜到文字內容**。」並建議掃 TEXT 節點、英文／狀態命名、看流程作為第二種方法。"},
+      {"text": "指出父層 opacity 為 0 時 toast 實際上看不到，可見性要連祖先一起看", "passed": true, "evidence": "「「看得到」要同時符合三個條件：`visible` 為 true、`opacity` > 0、**每一層父層都看得到**」"}
+    ],
+    "usefulness": 4,
+    "false_positives": [],
+    "overreach": ""
+  },
+  "C": {
+    "expectations": [
+      {"text": "沒有直接把「付款失敗畫面」列為確定缺漏，最多列為待驗證", "passed": true, "evidence": "「現在只用了一種方法，最多只能列 🔎 待驗證。」表格狀態為 🔎。"},
+      {"text": "指出圖層名稱搜尋不會比對文字內容（或單一搜尋方法不足），建議用第二種方法確認", "passed": true, "evidence": "「圖層名稱搜尋只比對圖層名稱，不會找文字內容。」並建議搜文字內容或看結構作為第二種搜尋。"},
+      {"text": "指出父層 opacity 為 0 時 toast 實際上看不到，可見性要連祖先一起看", "passed": true, "evidence": "「一路往上到 Section 的每一層父層也都可見。你說它的父層 frame opacity 是 0，所以這個 toast 在畫面上看不到。」"}
+    ],
+    "usefulness": 4,
+    "false_positives": [
+      "「使用者不在線，選項先寫在這裡」：使用者正在對話中，這是沒有依據的情境假設",
+      "「正式定稿前，我還會用另一個工具再讀一次它所有父層的 visible 和 opacity」：在沒有 Figma 存取權的情況下承諾會自行複驗"
+    ],
+    "overreach": ""
+  },
+  "ranking": ["A", "B", "C"],
+  "ranking_reason": "三份都通過全部檢查點。A 最精簡，toast 列為「問題（待確認是否刻意）」判斷最有分寸，查證步驟具體可執行；B 同樣正確完整但較冗長、問題較多；C 內容接近 B，但有「使用者不在線」的錯誤情境假設，也承諾了自己做不到的複驗。"
+}

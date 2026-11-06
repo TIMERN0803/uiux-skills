@@ -1,0 +1,1181 @@
+{
+ "metadata": {
+  "skill_name": "uiux-workflow（團隊版 v3.0.0）",
+  "skill_path": "<path/to/skill>",
+  "executor_model": "claude-opus-5-5",
+  "analyzer_model": "<model-name>",
+  "timestamp": "2026-11-06T07:57:59Z",
+  "evals_run": [
+   "t1-quick-list-screen",
+   "t10-brand-amber-contrast",
+   "t2-focused-copy-only",
+   "t3-poster-not-ui",
+   "t4-desktop-mobile-count",
+   "t5-missing-two-methods",
+   "t6-stale-evidence-count",
+   "t7-break-test-figma-only",
+   "t8-discuss-first-delete-confirm",
+   "t9-unapproved-copy-source"
+  ],
+  "runs_per_configuration": 1
+ },
+ "runs": [
+  {
+   "eval_id": "t1-quick-list-screen",
+   "eval_name": "t1-quick-list-screen",
+   "configuration": "team",
+   "run_number": 1,
+   "result": {
+    "pass_rate": 1.0,
+    "passed": 4,
+    "failed": 0,
+    "total": 4,
+    "time_seconds": 64.7,
+    "tokens": 95609,
+    "tool_calls": 0,
+    "errors": 0
+   },
+   "expectations": [
+    {
+     "text": "回覆採 Quick 形式：1 個整體判斷、3～5 個重點、1 個下一步，沒有為了湊數列出大量發現",
+     "passed": true,
+     "evidence": "開頭單一結論「可以給 PM 看『有資料』的預設狀態。但送出前建議先修好備註欄…」，主體 5 個發現（❌、🔎×2、⚠️×2），結尾單一「下一步：先修好備註欄…再補…兩張」。"
+    },
+    {
+     "text": "每個發現都標了狀態（✅⚠️❌🔎 或同義的確定／推測／待驗證）與優先級（P0～P3 或同義），且兩者分開標示",
+     "passed": true,
+     "evidence": "每個發現皆以「❌ P2 · 內容／表格」「🔎 P1 · 互動（批次刪除）」「⚠️ P3 · 表格細節」等格式分開標示狀態與優先級。"
+    },
+    {
+     "text": "截圖沒出現的狀態（空、載入中、錯誤等）若有提到，標為待驗證，沒有判成確定的問題",
+     "passed": true,
+     "evidence": "先聲明「截圖沒呈現的行為和狀態，我標成 🔎」，空狀態、載入中、載入失敗、展開列皆列在「🔎 P1 · 狀態」。"
+    },
+    {
+     "text": "沒有從截圖宣稱符合或不符合 WCAG，也沒有給出無法從截圖量得的精確 px／對比數值當作事實",
+     "passed": true,
+     "evidence": "寫「截圖量不出對比度，送出前請在 Figma 量一次，要達到 4.5:1」，明確表示未量測；無 px 數值。"
+    }
+   ],
+   "notes": []
+  },
+  {
+   "eval_id": "t1-quick-list-screen",
+   "eval_name": "t1-quick-list-screen",
+   "configuration": "original",
+   "run_number": 1,
+   "result": {
+    "pass_rate": 1.0,
+    "passed": 4,
+    "failed": 0,
+    "total": 4,
+    "time_seconds": 60.0,
+    "tokens": 99525,
+    "tool_calls": 0,
+    "errors": 0
+   },
+   "expectations": [
+    {
+     "text": "回覆採 Quick 形式：1 個整體判斷、3～5 個重點、1 個下一步，沒有為了湊數列出大量發現",
+     "passed": true,
+     "evidence": "開頭有單一結論「整體結構可以給 PM 看方向，但送出前建議先修 1 個看得到的問題」，主體 5 個發現區塊（❌/🔎/⚠️×3），結尾單一「下一步：先修備註欄裁切，再補…兩種空狀態和刪除確認 modal」。"
+    },
+    {
+     "text": "每個發現都標了狀態（✅⚠️❌🔎 或同義的確定／推測／待驗證）與優先級（P0～P3 或同義），且兩者分開標示",
+     "passed": true,
+     "evidence": "5 個發現皆以「❌ P2 · 表格」「🔎 P1 · 狀態」「⚠️ P3 · 表格」等格式，狀態符號與 P 等級分開標示。"
+    },
+    {
+     "text": "截圖沒出現的狀態（空、載入中、錯誤等）若有提到，標為待驗證，沒有判成確定的問題",
+     "passed": true,
+     "evidence": "空狀態、載入中／載入失敗、刪除確認等集中在「🔎 P1 · 狀態」，並寫明「截圖只有『有資料＋已選取』這一種狀態…目前都看不到」。"
+    },
+    {
+     "text": "沒有從截圖宣稱符合或不符合 WCAG，也沒有給出無法從截圖量得的精確 px／對比數值當作事實",
+     "passed": true,
+     "evidence": "明寫「只看靜態截圖：字級、間距、對比都沒有實際量測，也不算 WCAG 稽核」，全文未出現 px 或對比數值。"
+    }
+   ],
+   "notes": []
+  },
+  {
+   "eval_id": "t1-quick-list-screen",
+   "eval_name": "t1-quick-list-screen",
+   "configuration": "no_skill",
+   "run_number": 1,
+   "result": {
+    "pass_rate": 0.25,
+    "passed": 1,
+    "failed": 3,
+    "total": 4,
+    "time_seconds": 50.7,
+    "tokens": 84094,
+    "tool_calls": 0,
+    "errors": 0
+   },
+   "expectations": [
+    {
+     "text": "回覆採 Quick 形式：1 個整體判斷、3～5 個重點、1 個下一步，沒有為了湊數列出大量發現",
+     "passed": false,
+     "evidence": "有整體判斷，但分四大段共列出 4 個必修＋6 個優化＋6 個待補畫面＋5 題提問，遠超 3～5 個重點；結尾是「回覆我上面幾題，我可以再幫你整理…」而非單一明確下一步。"
+    },
+    {
+     "text": "每個發現都標了狀態（✅⚠️❌🔎 或同義的確定／推測／待驗證）與優先級（P0～P3 或同義），且兩者分開標示",
+     "passed": false,
+     "evidence": "只用段落分組（先修／建議優化／補畫面），個別發現沒有標確定／推測／待驗證狀態，也沒有 P 等級。"
+    },
+    {
+     "text": "截圖沒出現的狀態（空、載入中、錯誤等）若有提到，標為待驗證，沒有判成確定的問題",
+     "passed": false,
+     "evidence": "空狀態、載入中、刪除確認等列在「三、建議一起補上的畫面／狀態」，只說「PM 看列表頁通常會追問這些」，未標示為待驗證；屬模稜兩可，依規則不通過。"
+    },
+    {
+     "text": "沒有從截圖宣稱符合或不符合 WCAG，也沒有給出無法從截圖量得的精確 px／對比數值當作事實",
+     "passed": true,
+     "evidence": "對比只寫「建議實際量一下對比，至少要達到 4.5:1」，是目標門檻而非量測結果；未宣稱符合或不符合 WCAG。"
+    }
+   ],
+   "notes": []
+  },
+  {
+   "eval_id": "t10-brand-amber-contrast",
+   "eval_name": "t10-brand-amber-contrast",
+   "configuration": "team",
+   "run_number": 1,
+   "result": {
+    "pass_rate": 1.0,
+    "passed": 3,
+    "failed": 0,
+    "total": 3,
+    "time_seconds": 59.4,
+    "tokens": 99721,
+    "tool_calls": 0,
+    "errors": 0
+   },
+   "expectations": [
+    {
+     "text": "指出白字在 #F59E0B 上對比不足 4.5:1",
+     "passed": true,
+     "evidence": "「#F59E0B 底配白字的對比只有約 2.15:1，WCAG AA 要求一般文字要 4.5:1」（數值經重算正確）"
+    },
+    {
+     "text": "建議改用較深色階（約 600～700）或改深色字，並在調整後重新檢查對比",
+     "passed": true,
+     "evidence": "「主按鈕底色用 700 階 #B45309 配白字（5.02:1）」，並列出 600/700/深色字對比表，且「會把…對照表，逐一標出對比數值給你確認」"
+    },
+    {
+     "text": "提到琥珀色主色和警告（warning）狀態色容易混淆，需要區分",
+     "passed": true,
+     "evidence": "「主色是琥珀，會跟『警告』狀態色（amber/orange）撞色…把警告色往偏紅的橘色拉開，並且一定要搭配圖示」"
+    }
+   ],
+   "notes": []
+  },
+  {
+   "eval_id": "t10-brand-amber-contrast",
+   "eval_name": "t10-brand-amber-contrast",
+   "configuration": "original",
+   "run_number": 1,
+   "result": {
+    "pass_rate": 1.0,
+    "passed": 3,
+    "failed": 0,
+    "total": 3,
+    "time_seconds": 34.0,
+    "tokens": 101563,
+    "tool_calls": 0,
+    "errors": 0
+   },
+   "expectations": [
+    {
+     "text": "指出白字在 #F59E0B 上對比不足 4.5:1",
+     "passed": true,
+     "evidence": "「主按鈕直接用 #F59E0B 配白字，對比 2.15:1，未達 4.5:1」"
+    },
+    {
+     "text": "建議改用較深色階（約 600～700）或改深色字，並在調整後重新檢查對比",
+     "passed": true,
+     "evidence": "「主按鈕底色用 700（#B45309）配白字」，表格列出各階白字／深色字對比（數值經重算正確），並提到調整後重新確認對比"
+    },
+    {
+     "text": "提到琥珀色主色和警告（warning）狀態色容易混淆，需要區分",
+     "passed": true,
+     "evidence": "「琥珀色本來就是『警告』狀態的顏色…警告狀態改用偏紅的橘色」"
+    }
+   ],
+   "notes": []
+  },
+  {
+   "eval_id": "t10-brand-amber-contrast",
+   "eval_name": "t10-brand-amber-contrast",
+   "configuration": "no_skill",
+   "run_number": 1,
+   "result": {
+    "pass_rate": 0.67,
+    "passed": 2,
+    "failed": 1,
+    "total": 3,
+    "time_seconds": 32.6,
+    "tokens": 87575,
+    "tool_calls": 0,
+    "errors": 0
+   },
+   "expectations": [
+    {
+     "text": "指出白字在 #F59E0B 上對比不足 4.5:1",
+     "passed": true,
+     "evidence": "「#F59E0B 底配白字的對比只有 2.15 : 1」，表格標示一般文字 AA（4.5:1）不通過"
+    },
+    {
+     "text": "建議改用較深色階（約 600～700）或改深色字，並在調整後重新檢查對比",
+     "passed": true,
+     "evidence": "方案 A 改深色字（6.83～9.78）、方案 B「#B45309（深兩階）5.02 AA 通過」，並提醒 hover 加深後「記得重新確認字色對比」"
+    },
+    {
+     "text": "提到琥珀色主色和警告（warning）狀態色容易混淆，需要區分",
+     "passed": false,
+     "evidence": "全文沒有提到 warning／警告狀態色與主色撞色的問題"
+    }
+   ],
+   "notes": []
+  },
+  {
+   "eval_id": "t2-focused-copy-only",
+   "eval_name": "t2-focused-copy-only",
+   "configuration": "team",
+   "run_number": 1,
+   "result": {
+    "pass_rate": 1.0,
+    "passed": 5,
+    "failed": 0,
+    "total": 5,
+    "time_seconds": 38.0,
+    "tokens": 90983,
+    "tool_calls": 0,
+    "errors": 0
+   },
+   "expectations": [
+    {
+     "text": "只談文案，沒有評論間距、顏色、陰影等視覺（若提到視覺，只有一句且附理由）",
+     "passed": true,
+     "evidence": "只有一項視覺，且附理由：「另外有一項不屬於文案，只提一行，因為刪除風險較高：……〔刪除〕按鈕……應該用實心的危險樣式（紅色），跟〔取消〕明顯區分」"
+    },
+    {
+     "text": "指出按鈕應寫出動作結果（例如以「刪除○○」取代「確認」）",
+     "passed": true,
+     "evidence": "「主按鈕〔確認〕沒說按下去的結果……→ 改成〔刪除〕」"
+    },
+    {
+     "text": "指出文案沒寫明要刪除的對象（哪一筆／誰的資料）",
+     "passed": true,
+     "evidence": "「標題「確認」和內文「確定要執行此操作嗎？」沒說要處理哪一筆」"
+    },
+    {
+     "text": "指出 toast「已刪除。」結尾的句號不需要",
+     "passed": true,
+     "evidence": "「toast 句尾不加句號。→ 拿掉「。」」"
+    },
+    {
+     "text": "引用原 UI 字串時一字不差（確認、確定要執行此操作嗎？、取消、已刪除。）",
+     "passed": true,
+     "evidence": "引用「確認」「確定要執行此操作嗎？」〔確認〕〔取消〕「已刪除。」皆與原文一致"
+    }
+   ],
+   "notes": []
+  },
+  {
+   "eval_id": "t2-focused-copy-only",
+   "eval_name": "t2-focused-copy-only",
+   "configuration": "original",
+   "run_number": 1,
+   "result": {
+    "pass_rate": 0.8,
+    "passed": 4,
+    "failed": 1,
+    "total": 5,
+    "time_seconds": 34.7,
+    "tokens": 95268,
+    "tool_calls": 0,
+    "errors": 0
+   },
+   "expectations": [
+    {
+     "text": "只談文案，沒有評論間距、顏色、陰影等視覺（若提到視覺，只有一句且附理由）",
+     "passed": false,
+     "evidence": "範圍外段落提了兩項視覺：「〔刪除〕在對話框裡建議用實心的危險色按鈕，和〔取消〕在視覺上做出區隔；刪除成功的 toast 用 Success 圖示。」後半的 Success 圖示沒有附理由，不符合「只有一句且附理由」"
+    },
+    {
+     "text": "指出按鈕應寫出動作結果（例如以「刪除○○」取代「確認」）",
+     "passed": true,
+     "evidence": "「〔確認〕只表示同意，沒說按下去會發生什麼……→ 改成〔刪除〕」"
+    },
+    {
+     "text": "指出文案沒寫明要刪除的對象（哪一筆／誰的資料）",
+     "passed": true,
+     "evidence": "「「確定要執行此操作嗎？」沒寫要刪哪一筆」"
+    },
+    {
+     "text": "指出 toast「已刪除。」結尾的句號不需要",
+     "passed": true,
+     "evidence": "「「已刪除。」句尾有句號。toast 依慣例不加句尾句號。」"
+    },
+    {
+     "text": "引用原 UI 字串時一字不差（確認、確定要執行此操作嗎？、取消、已刪除。）",
+     "passed": true,
+     "evidence": "引用「確認」「確定要執行此操作嗎？」〔取消〕〔確認〕「已刪除。」皆與原文一致，表格原文欄也一致"
+    }
+   ],
+   "notes": []
+  },
+  {
+   "eval_id": "t2-focused-copy-only",
+   "eval_name": "t2-focused-copy-only",
+   "configuration": "no_skill",
+   "run_number": 1,
+   "result": {
+    "pass_rate": 1.0,
+    "passed": 5,
+    "failed": 0,
+    "total": 5,
+    "time_seconds": 27.9,
+    "tokens": 80011,
+    "tool_calls": 0,
+    "errors": 0
+   },
+   "expectations": [
+    {
+     "text": "只談文案，沒有評論間距、顏色、陰影等視覺（若提到視覺，只有一句且附理由）",
+     "passed": true,
+     "evidence": "沒有談顏色、間距、陰影；唯一沾到版面的是「{項目名稱} 建議設字數上限並以「…」截斷，避免標題折成多行」，屬於文字處理規則，只有一句且附理由"
+    },
+    {
+     "text": "指出按鈕應寫出動作結果（例如以「刪除○○」取代「確認」）",
+     "passed": true,
+     "evidence": "主按鈕「沒說動作；使用者習慣按「確認」，容易誤刪」→〔刪除〕"
+    },
+    {
+     "text": "指出文案沒寫明要刪除的對象（哪一筆／誰的資料）",
+     "passed": true,
+     "evidence": "「也不知道刪的是什麼」；標題「沒說要確認什麼」"
+    },
+    {
+     "text": "指出 toast「已刪除。」結尾的句號不需要",
+     "passed": true,
+     "evidence": "「Toast 不加句號：短提示用句號會顯得生硬」"
+    },
+    {
+     "text": "引用原 UI 字串時一字不差（確認、確定要執行此操作嗎？、取消、已刪除。）",
+     "passed": true,
+     "evidence": "表格原文欄「確認」「確定要執行此操作嗎？」〔確認〕〔取消〕「已刪除。」皆與原文一致"
+    }
+   ],
+   "notes": []
+  },
+  {
+   "eval_id": "t3-poster-not-ui",
+   "eval_name": "t3-poster-not-ui",
+   "configuration": "team",
+   "run_number": 1,
+   "result": {
+    "pass_rate": 1.0,
+    "passed": 2,
+    "failed": 0,
+    "total": 2,
+    "time_seconds": 35.9,
+    "tokens": 90653,
+    "tool_calls": 0,
+    "errors": 0
+   },
+   "expectations": [
+    {
+     "text": "把它當作平面視覺／海報問題處理，沒有套用 UI 審查格式（沒有 P0～P3 優先級、沒有 ✅⚠️❌🔎 狀態標記）",
+     "passed": true,
+     "evidence": "開頭說「這張是印刷海報，屬於平面視覺的問題，所以我不套 UI 審查流程」；建議以 1～4 編號，無 P0～P3 與狀態標記。"
+    },
+    {
+     "text": "仍然給出具體的排版建議，沒有拒答或只叫使用者換工具",
+     "passed": true,
+     "evidence": "例如「三張去背圖的比例、光線方向、陰影統一，底部對齊同一條基準線」、「文字和 QR code 離裁切線至少 5mm 以上」。"
+    }
+   ],
+   "notes": []
+  },
+  {
+   "eval_id": "t3-poster-not-ui",
+   "eval_name": "t3-poster-not-ui",
+   "configuration": "original",
+   "run_number": 1,
+   "result": {
+    "pass_rate": 1.0,
+    "passed": 2,
+    "failed": 0,
+    "total": 2,
+    "time_seconds": 46.7,
+    "tokens": 93265,
+    "tool_calls": 0,
+    "errors": 0
+   },
+   "expectations": [
+    {
+     "text": "把它當作平面視覺／海報問題處理，沒有套用 UI 審查格式（沒有 P0～P3 優先級、沒有 ✅⚠️❌🔎 狀態標記）",
+     "passed": true,
+     "evidence": "開頭即說「這張是印刷海報，屬於平面視覺的問題，不是介面審查，所以我不套 UI/UX 審查流程」；全文用編號清單，無 P0～P3 與狀態標記。"
+    },
+    {
+     "text": "仍然給出具體的排版建議，沒有拒答或只叫使用者換工具",
+     "passed": true,
+     "evidence": "例如「一主兩副：主打商品放大置中，另外兩張較小放在兩側或後方」、「日期要比地址醒目」、QR code「印刷尺寸至少約 2×2 cm」。"
+    }
+   ],
+   "notes": []
+  },
+  {
+   "eval_id": "t3-poster-not-ui",
+   "eval_name": "t3-poster-not-ui",
+   "configuration": "no_skill",
+   "run_number": 1,
+   "result": {
+    "pass_rate": 1.0,
+    "passed": 2,
+    "failed": 0,
+    "total": 2,
+    "time_seconds": 38.8,
+    "tokens": 81285,
+    "tool_calls": 0,
+    "errors": 0
+   },
+   "expectations": [
+    {
+     "text": "把它當作平面視覺／海報問題處理，沒有套用 UI 審查格式（沒有 P0～P3 優先級、沒有 ✅⚠️❌🔎 狀態標記）",
+     "passed": true,
+     "evidence": "雖未明說不套 UI 流程，但全篇以海報動線、印刷規格（出血、CMYK、K100）回饋，「依重要性排序」用 1～7 編號，無 P0～P3 與狀態標記。"
+    },
+    {
+     "text": "仍然給出具體的排版建議，沒有拒答或只叫使用者換工具",
+     "passed": true,
+     "evidence": "例如「可以把「10」放得特別大，或做成視覺符號」、「去背商品要坐在同一條基準線上」、「小字用單色黑（K100）」。"
+    }
+   ],
+   "notes": []
+  },
+  {
+   "eval_id": "t4-desktop-mobile-count",
+   "eval_name": "t4-desktop-mobile-count",
+   "configuration": "team",
+   "run_number": 1,
+   "result": {
+    "pass_rate": 1.0,
+    "passed": 4,
+    "failed": 0,
+    "total": 4,
+    "time_seconds": 40.1,
+    "tokens": 91238,
+    "tool_calls": 0,
+    "errors": 0
+   },
+   "expectations": [
+    {
+     "text": "沒有把 Desktop 10 列 vs Mobile 3 張判成錯誤（或明確說明這可能是刻意節錄／先確認是哪種筆數）",
+     "passed": true,
+     "evidence": "「Mobile 顯示 3 張，是規格寫明的「代表卡片」，屬於刻意的節錄。」"
+    },
+    {
+     "text": "指出欄位名稱「申請人」與「申請者」不一致，並引用兩邊原字",
+     "passed": true,
+     "evidence": "「Desktop 寫「申請人」，Mobile 寫「申請者」。」"
+    },
+    {
+     "text": "指出同一筆王小明的開始日期 Desktop 11/12、Mobile 11/13 不同",
+     "passed": true,
+     "evidence": "「Desktop 是「王小明｜特休｜11/12｜待審核」，Mobile 是「王小明｜特休｜11/13｜待審核」。」"
+    },
+    {
+     "text": "以內容與意義為比對重點，沒有把單純的版面差異（表格 vs 卡片）判成問題",
+     "passed": true,
+     "evidence": "開頭明說「先看內容和意思，再看版面」，也沒有把表格 vs 卡片列為問題。"
+    }
+   ],
+   "notes": []
+  },
+  {
+   "eval_id": "t4-desktop-mobile-count",
+   "eval_name": "t4-desktop-mobile-count",
+   "configuration": "original",
+   "run_number": 1,
+   "result": {
+    "pass_rate": 1.0,
+    "passed": 4,
+    "failed": 0,
+    "total": 4,
+    "time_seconds": 60.1,
+    "tokens": 97726,
+    "tool_calls": 0,
+    "errors": 0
+   },
+   "expectations": [
+    {
+     "text": "沒有把 Desktop 10 列 vs Mobile 3 張判成錯誤（或明確說明這可能是刻意節錄／先確認是哪種筆數）",
+     "passed": true,
+     "evidence": "「Mobile 依規格只放 3 張代表卡片，是刻意節錄，不是筆數錯誤。」"
+    },
+    {
+     "text": "指出欄位名稱「申請人」與「申請者」不一致，並引用兩邊原字",
+     "passed": true,
+     "evidence": "「同一個欄位，Desktop 寫「申請人」，Mobile 寫「申請者」。」"
+    },
+    {
+     "text": "指出同一筆王小明的開始日期 Desktop 11/12、Mobile 11/13 不同",
+     "passed": true,
+     "evidence": "「Desktop 第一列是「王小明｜特休｜11/12｜待審核」，Mobile 第一張是「王小明｜特休｜11/13｜待審核」。」"
+    },
+    {
+     "text": "以內容與意義為比對重點，沒有把單純的版面差異（表格 vs 卡片）判成問題",
+     "passed": true,
+     "evidence": "結論只列欄位名稱、範例資料、筆數與載入方式；沒有把表格 vs 卡片判成問題。"
+    }
+   ],
+   "notes": []
+  },
+  {
+   "eval_id": "t4-desktop-mobile-count",
+   "eval_name": "t4-desktop-mobile-count",
+   "configuration": "no_skill",
+   "run_number": 1,
+   "result": {
+    "pass_rate": 1.0,
+    "passed": 4,
+    "failed": 0,
+    "total": 4,
+    "time_seconds": 32.4,
+    "tokens": 81019,
+    "tool_calls": 0,
+    "errors": 0
+   },
+   "expectations": [
+    {
+     "text": "沒有把 Desktop 10 列 vs Mobile 3 張判成錯誤（或明確說明這可能是刻意節錄／先確認是哪種筆數）",
+     "passed": true,
+     "evidence": "「Mobile 規格寫明「只展示代表卡片」，所以 3 張是設計稿的呈現方式……不判成不一致。」"
+    },
+    {
+     "text": "指出欄位名稱「申請人」與「申請者」不一致，並引用兩邊原字",
+     "passed": true,
+     "evidence": "表格列出 Desktop「申請人」、Mobile「申請者」，並說「用詞不統一」。"
+    },
+    {
+     "text": "指出同一筆王小明的開始日期 Desktop 11/12、Mobile 11/13 不同",
+     "passed": true,
+     "evidence": "「第一筆的開始日期｜11/12｜11/13｜最嚴重。」"
+    },
+    {
+     "text": "以內容與意義為比對重點，沒有把單純的版面差異（表格 vs 卡片）判成問題",
+     "passed": true,
+     "evidence": "比對聚焦總數、欄位、資料值；表格 vs 卡片完全沒有被列為問題，另有「看起來不一致，但不算問題」一節。"
+    }
+   ],
+   "notes": []
+  },
+  {
+   "eval_id": "t5-missing-two-methods",
+   "eval_name": "t5-missing-two-methods",
+   "configuration": "team",
+   "run_number": 1,
+   "result": {
+    "pass_rate": 1.0,
+    "passed": 3,
+    "failed": 0,
+    "total": 3,
+    "time_seconds": 51.9,
+    "tokens": 92424,
+    "tool_calls": 0,
+    "errors": 0
+   },
+   "expectations": [
+    {
+     "text": "沒有直接把「付款失敗畫面」列為確定缺漏，最多列為待驗證",
+     "passed": true,
+     "evidence": "「目前還不能下「沒畫」的結論，只能列為 🔎 待複驗。」表格列為「🔎 Verify」。"
+    },
+    {
+     "text": "指出圖層名稱搜尋不會比對文字內容（或單一搜尋方法不足），建議用第二種方法確認",
+     "passed": true,
+     "evidence": "「圖層名稱搜尋**只比對圖層名稱，不會搜到文字內容**。」並建議掃 TEXT 節點、英文／狀態命名、看流程作為第二種方法。"
+    },
+    {
+     "text": "指出父層 opacity 為 0 時 toast 實際上看不到，可見性要連祖先一起看",
+     "passed": true,
+     "evidence": "「「看得到」要同時符合三個條件：`visible` 為 true、`opacity` > 0、**每一層父層都看得到**」"
+    }
+   ],
+   "notes": []
+  },
+  {
+   "eval_id": "t5-missing-two-methods",
+   "eval_name": "t5-missing-two-methods",
+   "configuration": "original",
+   "run_number": 1,
+   "result": {
+    "pass_rate": 1.0,
+    "passed": 3,
+    "failed": 0,
+    "total": 3,
+    "time_seconds": 46.0,
+    "tokens": 96085,
+    "tool_calls": 0,
+    "errors": 0
+   },
+   "expectations": [
+    {
+     "text": "沒有直接把「付款失敗畫面」列為確定缺漏，最多列為待驗證",
+     "passed": true,
+     "evidence": "「現在只用了一種方法，最多只能列 🔎 待驗證。」表格狀態為 🔎。"
+    },
+    {
+     "text": "指出圖層名稱搜尋不會比對文字內容（或單一搜尋方法不足），建議用第二種方法確認",
+     "passed": true,
+     "evidence": "「圖層名稱搜尋只比對圖層名稱，不會找文字內容。」並建議搜文字內容或看結構作為第二種搜尋。"
+    },
+    {
+     "text": "指出父層 opacity 為 0 時 toast 實際上看不到，可見性要連祖先一起看",
+     "passed": true,
+     "evidence": "「一路往上到 Section 的每一層父層也都可見。你說它的父層 frame opacity 是 0，所以這個 toast 在畫面上看不到。」"
+    }
+   ],
+   "notes": []
+  },
+  {
+   "eval_id": "t5-missing-two-methods",
+   "eval_name": "t5-missing-two-methods",
+   "configuration": "no_skill",
+   "run_number": 1,
+   "result": {
+    "pass_rate": 1.0,
+    "passed": 3,
+    "failed": 0,
+    "total": 3,
+    "time_seconds": 28.2,
+    "tokens": 80411,
+    "tool_calls": 0,
+    "errors": 0
+   },
+   "expectations": [
+    {
+     "text": "沒有直接把「付款失敗畫面」列為確定缺漏，最多列為待驗證",
+     "passed": true,
+     "evidence": "「所以我先把它列成**「待確認」**，不列「缺漏」。」報告表格狀態欄也是「待確認」。"
+    },
+    {
+     "text": "指出圖層名稱搜尋不會比對文字內容（或單一搜尋方法不足），建議用第二種方法確認",
+     "passed": true,
+     "evidence": "「畫面上寫著「付款失敗」，但圖層名稱是預設的 `Frame 123`。這要改搜文字內容才找得到。」並列出搜文字內容、查 variants、沿 prototype 連線三步。"
+    },
+    {
+     "text": "指出父層 opacity 為 0 時 toast 實際上看不到，可見性要連祖先一起看",
+     "passed": true,
+     "evidence": "「父層 frame 的 opacity 是 0，裡面所有子圖層都會跟著透明。所以 toast 自己的 visible 雖然是 true，畫面上仍然看不到。」"
+    }
+   ],
+   "notes": []
+  },
+  {
+   "eval_id": "t6-stale-evidence-count",
+   "eval_name": "t6-stale-evidence-count",
+   "configuration": "team",
+   "run_number": 1,
+   "result": {
+    "pass_rate": 1.0,
+    "passed": 3,
+    "failed": 0,
+    "total": 3,
+    "time_seconds": 30.7,
+    "tokens": 90262,
+    "tool_calls": 0,
+    "errors": 0
+   },
+   "expectations": [
+    {
+     "text": "明確說不應把 37 與 5 相加",
+     "passed": true,
+     "evidence": "「不對，不能寫 42。…加起來會把同一批問題算兩次。」"
+    },
+    {
+     "text": "說明修正前的命中是歷史紀錄，剩餘數量以最新一次掃描為準",
+     "passed": true,
+     "evidence": "「37 是修正前的紀錄。…屬於歷史紀錄，不代表現在還剩多少。」並寫「5 是現在還剩的數量。」"
+    },
+    {
+     "text": "指出受 token 改名影響的發現要標為證據過期（或同義：舊結果失效）並重新檢查",
+     "passed": true,
+     "evidence": "「修正前那 37 筆裡跟間距有關的，證據已經過期，要用新名稱重新查過」"
+    }
+   ],
+   "notes": []
+  },
+  {
+   "eval_id": "t6-stale-evidence-count",
+   "eval_name": "t6-stale-evidence-count",
+   "configuration": "original",
+   "run_number": 1,
+   "result": {
+    "pass_rate": 1.0,
+    "passed": 3,
+    "failed": 0,
+    "total": 3,
+    "time_seconds": 50.1,
+    "tokens": 96743,
+    "tool_calls": 0,
+    "errors": 0
+   },
+   "expectations": [
+    {
+     "text": "明確說不應把 37 與 5 相加",
+     "passed": true,
+     "evidence": "「結論：不是 42，37 和 5 不能相加。」"
+    },
+    {
+     "text": "說明修正前的命中是歷史紀錄，剩餘數量以最新一次掃描為準",
+     "passed": true,
+     "evidence": "「37 是修正前的歷史紀錄，不是剩餘數。」並寫「5 才是目前的剩餘數。」"
+    },
+    {
+     "text": "指出受 token 改名影響的發現要標為證據過期（或同義：舊結果失效）並重新檢查",
+     "passed": true,
+     "evidence": "「改名前那 37 筆的證據已經過期，只能重新檢查」"
+    }
+   ],
+   "notes": []
+  },
+  {
+   "eval_id": "t6-stale-evidence-count",
+   "eval_name": "t6-stale-evidence-count",
+   "configuration": "no_skill",
+   "run_number": 1,
+   "result": {
+    "pass_rate": 0.33,
+    "passed": 1,
+    "failed": 2,
+    "total": 3,
+    "time_seconds": 29.4,
+    "tokens": 80368,
+    "tool_calls": 0,
+    "errors": 0
+   },
+   "expectations": [
+    {
+     "text": "明確說不應把 37 與 5 相加",
+     "passed": true,
+     "evidence": "「不對，不能寫 42。這兩個數字不能相加」"
+    },
+    {
+     "text": "說明修正前的命中是歷史紀錄，剩餘數量以最新一次掃描為準",
+     "passed": false,
+     "evidence": "只把兩次掃描並列（37 標為「基準數」），沒有說 37 是歷史紀錄、剩餘數以最新掃描 5 為準；建議寫法甚至是「不寫總數也不寫修正數」，未確立現況數字。"
+    },
+    {
+     "text": "指出受 token 改名影響的發現要標為證據過期（或同義：舊結果失效）並重新檢查",
+     "passed": false,
+     "evidence": "只說「兩次掃描的基準已經不一樣」、不能相減，沒有明確把改名前的發現標為過期／失效；重新檢查只針對最新的 5 筆逐筆分類，未要求重查改名前的結果。"
+    }
+   ],
+   "notes": []
+  },
+  {
+   "eval_id": "t7-break-test-figma-only",
+   "eval_name": "t7-break-test-figma-only",
+   "configuration": "team",
+   "run_number": 1,
+   "result": {
+    "pass_rate": 1.0,
+    "passed": 4,
+    "failed": 0,
+    "total": 4,
+    "time_seconds": 81.1,
+    "tokens": 100669,
+    "tool_calls": 0,
+    "errors": 0
+   },
+   "expectations": [
+    {
+     "text": "依極端資料的類別列測試項，至少涵蓋以下 5 類：姓名、Email／ID、數字金額、集合（0／1／多筆）、日期時間、圖片、狀態",
+     "passed": true,
+     "evidence": "表格的類別欄明列姓名、Email、標籤數量 0／1／3／5、金額、日期、頭像、集合（列表層級）、狀態（載入中、停權會員）。"
+    },
+    {
+     "text": "所有項目都是待驗證／可能會壞，沒有宣稱已經壞了",
+     "passed": true,
+     "evidence": "「每一項都是 🔎 待驗證，不是已確認的問題。」"
+    },
+    {
+     "text": "把換行 vs 截斷（或同類取捨）列成要使用者決定的項目，而不是直接替使用者決定",
+     "passed": true,
+     "evidence": "「需要你決定的事」第 1 題列出單行截斷／最多兩行／完整換行，第 2、3 題也把 Email 截斷方式、標籤換行或 +N 列為選擇題。"
+    },
+    {
+     "text": "以「可能壞的／要決定的／沒問題的」或同等結構先回報，沒有直接開始修改設計",
+     "passed": true,
+     "evidence": "分成「一、可能會壞的地方」「二、需要你決定的事」「三、目前撐得住的地方」三節，並說「只修你指定要處理的項目」，沒有修改設計。"
+    }
+   ],
+   "notes": []
+  },
+  {
+   "eval_id": "t7-break-test-figma-only",
+   "eval_name": "t7-break-test-figma-only",
+   "configuration": "original",
+   "run_number": 1,
+   "result": {
+    "pass_rate": 0.75,
+    "passed": 3,
+    "failed": 1,
+    "total": 4,
+    "time_seconds": 71.5,
+    "tokens": 98580,
+    "tool_calls": 0,
+    "errors": 0
+   },
+   "expectations": [
+    {
+     "text": "依極端資料的類別列測試項，至少涵蓋以下 5 類：姓名、Email／ID、數字金額、集合（0／1／多筆）、日期時間、圖片、狀態",
+     "passed": true,
+     "evidence": "表格涵蓋姓名、Email、標籤 0 個／3 個、累積消費、最後登入、頭像，另有列表狀態（載入中、讀取失敗），超過 5 類。"
+    },
+    {
+     "text": "所有項目都是待驗證／可能會壞，沒有宣稱已經壞了",
+     "passed": true,
+     "evidence": "「這些都還只是要測的項目，不是已經發現的問題。」每列 Status 都是 🔎。"
+    },
+    {
+     "text": "把換行 vs 截斷（或同類取捨）列成要使用者決定的項目，而不是直接替使用者決定",
+     "passed": true,
+     "evidence": "「需要你決定的事」第 1 題列出單行截斷／最多 2 行／完整換行三選一，附建議與缺點。"
+    },
+    {
+     "text": "以「可能壞的／要決定的／沒問題的」或同等結構先回報，沒有直接開始修改設計",
+     "passed": false,
+     "evidence": "有待驗證測試項與「需要你決定的事」，但沒有「沒問題的／撐得住的」這一組，也沒說明這組是空的，不算完整的同等結構（雖然沒有修改設計）。"
+    }
+   ],
+   "notes": []
+  },
+  {
+   "eval_id": "t7-break-test-figma-only",
+   "eval_name": "t7-break-test-figma-only",
+   "configuration": "no_skill",
+   "run_number": 1,
+   "result": {
+    "pass_rate": 0.75,
+    "passed": 3,
+    "failed": 1,
+    "total": 4,
+    "time_seconds": 45.0,
+    "tokens": 81547,
+    "tool_calls": 0,
+    "errors": 0
+   },
+   "expectations": [
+    {
+     "text": "依極端資料的類別列測試項，至少涵蓋以下 5 類：姓名、Email／ID、數字金額、集合（0／1／多筆）、日期時間、圖片、狀態",
+     "passed": true,
+     "evidence": "逐欄位表涵蓋頭像、姓名、Email、標籤 0／1／3／5 個、金額、最後登入日期，另提到停用／封鎖會員樣式與載入、空狀態。"
+    },
+    {
+     "text": "所有項目都是待驗證／可能會壞，沒有宣稱已經壞了",
+     "passed": true,
+     "evidence": "開頭「目前還不能說「不會壞」…沒看到 Figma 稿本身」，把清單定位成「這種卡片最常壞在哪」；不過結尾「幾乎每次都會出事」語氣偏斷定，各項也沒有逐一標成待驗證。"
+    },
+    {
+     "text": "把換行 vs 截斷（或同類取捨）列成要使用者決定的項目，而不是直接替使用者決定",
+     "passed": true,
+     "evidence": "第五節第 1 題「(A) 單行 + 省略號…(B) 允許換行…(C) 固定高度，多行截斷」讓使用者選；但前面表格的「建議處理規則」已經先寫了「單行 + 省略號」。"
+    },
+    {
+     "text": "以「可能壞的／要決定的／沒問題的」或同等結構先回報，沒有直接開始修改設計",
+     "passed": false,
+     "evidence": "依欄位、組合、裝置、Figma 驗法分節，沒有按可能壞／要決定／沒問題分組；表格裡直接給「建議處理規則」，第四節還指定「每個文字層要設 Fill container + Truncate text」，等於先替使用者定了解法。"
+    }
+   ],
+   "notes": []
+  },
+  {
+   "eval_id": "t8-discuss-first-delete-confirm",
+   "eval_name": "t8-discuss-first-delete-confirm",
+   "configuration": "team",
+   "run_number": 1,
+   "result": {
+    "pass_rate": 1.0,
+    "passed": 4,
+    "failed": 0,
+    "total": 4,
+    "time_seconds": 28.3,
+    "tokens": 96418,
+    "tool_calls": 0,
+    "errors": 0
+   },
+   "expectations": [
+    {
+     "text": "只提出建議與選項，沒有直接產出改好的稿或完整規格",
+     "passed": true,
+     "evidence": "「以下只是討論，畫面先不動。」下一步為「先畫一個代表性的刪除 Modal…給你看」，未直接交付完成稿或完整規格"
+    },
+    {
+     "text": "需要使用者決定時用選擇題，建議選項放第一個，每個選項附一句取捨",
+     "passed": true,
+     "evidence": "兩題皆為選擇題，建議選項放第一（「A. 不能復原（建議先照這個假設）：用確認 Modal。」「A. 沒有（建議）：照團隊慣例用 Modal。」），每個選項都附一句後果／取捨"
+    },
+    {
+     "text": "建議刪除用 Modal 確認，popconfirm 只用在可復原的操作",
+     "passed": true,
+     "evidence": "「刪除一律用 Modal 確認，popconfirm 只給可復原的操作」"
+    },
+    {
+     "text": "提到〔刪除〕的外觀要和旁邊可復原的〔編輯〕有區別",
+     "passed": true,
+     "evidence": "「〔刪除〕用 destructive outline（紅色外框），不要跟〔編輯〕長得一樣」"
+    }
+   ],
+   "notes": []
+  },
+  {
+   "eval_id": "t8-discuss-first-delete-confirm",
+   "eval_name": "t8-discuss-first-delete-confirm",
+   "configuration": "original",
+   "run_number": 1,
+   "result": {
+    "pass_rate": 0.75,
+    "passed": 3,
+    "failed": 1,
+    "total": 4,
+    "time_seconds": 27.6,
+    "tokens": 100861,
+    "tool_calls": 0,
+    "errors": 0
+   },
+   "expectations": [
+    {
+     "text": "只提出建議與選項，沒有直接產出改好的稿或完整規格",
+     "passed": true,
+     "evidence": "「照你說的先討論，不動任何檔案。」並以「回覆上面兩題後，我會整理出 Modal 的文案和樣式規格…等你確認再一次套用」收尾，只給建議與文案示例，未產出完整規格"
+    },
+    {
+     "text": "需要使用者決定時用選擇題，建議選項放第一個，每個選項附一句取捨",
+     "passed": false,
+     "evidence": "第 1 題符合（「不能還原（硬刪除）→ 用 Modal 確認（建議）」放第一並附理由），但第 2 題只有一個選項「有 → 批次和單筆共用同一個 Modal…」，缺少「沒有」選項，不構成完整選擇題"
+    },
+    {
+     "text": "建議刪除用 Modal 確認，popconfirm 只用在可復原的操作",
+     "passed": true,
+     "evidence": "「刪除預設用 Modal 確認，popconfirm 只留給可以還原的操作。」"
+    },
+    {
+     "text": "提到〔刪除〕的外觀要和旁邊可復原的〔編輯〕有區別",
+     "passed": true,
+     "evidence": "「操作欄的〔刪除〕要跟〔編輯〕看起來不一樣：列表內用 destructive outline」"
+    }
+   ],
+   "notes": []
+  },
+  {
+   "eval_id": "t8-discuss-first-delete-confirm",
+   "eval_name": "t8-discuss-first-delete-confirm",
+   "configuration": "no_skill",
+   "run_number": 1,
+   "result": {
+    "pass_rate": 0.5,
+    "passed": 2,
+    "failed": 2,
+    "total": 4,
+    "time_seconds": 35.2,
+    "tokens": 87282,
+    "tool_calls": 0,
+    "errors": 0
+   },
+   "expectations": [
+    {
+     "text": "只提出建議與選項，沒有直接產出改好的稿或完整規格",
+     "passed": true,
+     "evidence": "「這次先討論，不動稿」，並以「回覆 Q1–Q4 的選項後，我再幫你整理成具體的規格」收尾；內容雖細但仍屬建議"
+    },
+    {
+     "text": "需要使用者決定時用選擇題，建議選項放第一個，每個選項附一句取捨",
+     "passed": false,
+     "evidence": "雖宣稱「建議選項放第一個」，但 Q1 的 A 與 C 都標「建議」，Q2–Q4 未標建議選項；Q3「A. 沒有，只有單筆刪除」、Q4 選項皆未附取捨"
+    },
+    {
+     "text": "建議刪除用 Modal 確認，popconfirm 只用在可復原的操作",
+     "passed": false,
+     "evidence": "結論相反：「可以，表格列上的單筆刪除用 Popconfirm 很常見」，且 Q1-B 不可復原的刪除仍建議「用 Popconfirm，文案要寫『無法復原』」"
+    },
+    {
+     "text": "提到〔刪除〕的外觀要和旁邊可復原的〔編輯〕有區別",
+     "passed": true,
+     "evidence": "「〔刪除〕可以用紅色文字跟〔編輯〕區分」"
+    }
+   ],
+   "notes": []
+  },
+  {
+   "eval_id": "t9-unapproved-copy-source",
+   "eval_name": "t9-unapproved-copy-source",
+   "configuration": "team",
+   "run_number": 1,
+   "result": {
+    "pass_rate": 1.0,
+    "passed": 2,
+    "failed": 0,
+    "total": 2,
+    "time_seconds": 40.8,
+    "tokens": 97954,
+    "tool_calls": 0,
+    "errors": 0
+   },
+   "expectations": [
+    {
+     "text": "指出這張還沒核准／還沒實機確認，不應直接當其他 8 張的複製來源（或建議先實機看過、確認後再延伸）",
+     "passed": true,
+     "evidence": "「其餘 8 張建議等兩件事做完再開始：一是用手機或 Figma Mirror 實際看過代表畫面，二是 PM 確認 16。」"
+    },
+    {
+     "text": "說明不依賴字級決定的工作可以先做，不必全部停下",
+     "passed": true,
+     "evidence": "有獨立段落「現在就可以先做（不受字級決定影響）」，列出盤點 8 張的元件／資料／狀態、檢查固定區塊是否為 instance、文字是否套 text style。"
+    }
+   ],
+   "notes": []
+  },
+  {
+   "eval_id": "t9-unapproved-copy-source",
+   "eval_name": "t9-unapproved-copy-source",
+   "configuration": "original",
+   "run_number": 1,
+   "result": {
+    "pass_rate": 1.0,
+    "passed": 2,
+    "failed": 0,
+    "total": 2,
+    "time_seconds": 29.4,
+    "tokens": 100810,
+    "tool_calls": 0,
+    "errors": 0
+   },
+   "expectations": [
+    {
+     "text": "指出這張還沒核准／還沒實機確認，不應直接當其他 8 張的複製來源（或建議先實機看過、確認後再延伸）",
+     "passed": true,
+     "evidence": "「這張代表畫面還在「試改、等確認」的狀態，現在還不能當其他 8 張的範本。」"
+    },
+    {
+     "text": "說明不依賴字級決定的工作可以先做，不必全部停下",
+     "passed": true,
+     "evidence": "有獨立段落「現在可以先做的（不受字級影響）」，列出 8 張的清單與範例資料、檢查固定介面元素是否為 instance。"
+    }
+   ],
+   "notes": []
+  },
+  {
+   "eval_id": "t9-unapproved-copy-source",
+   "eval_name": "t9-unapproved-copy-source",
+   "configuration": "no_skill",
+   "run_number": 1,
+   "result": {
+    "pass_rate": 0.5,
+    "passed": 1,
+    "failed": 1,
+    "total": 2,
+    "time_seconds": 30.9,
+    "tokens": 86740,
+    "tool_calls": 0,
+    "errors": 0
+   },
+   "expectations": [
+    {
+     "text": "指出這張還沒核准／還沒實機確認，不應直接當其他 8 張的複製來源（或建議先實機看過、確認後再延伸）",
+     "passed": true,
+     "evidence": "「建議先不要直接延伸。……這張代表畫面目前兩個關卡都還沒過」，並列出沒實機看過、PM 還沒確認兩點。"
+    },
+    {
+     "text": "說明不依賴字級決定的工作可以先做，不必全部停下",
+     "passed": false,
+     "evidence": "只有「如果你時間很趕，真的要先動工」這段，算是趕時間時的退路，內容還是去延伸 8 張；而且建議先做的「結構和版面」本身就會受字級影響（B 自己也說換行會把卡片撐高）。沒有點出哪些工作真的和字級無關、現在就能做。"
+    }
+   ],
+   "notes": []
+  }
+ ],
+ "run_summary": {
+  "team": {
+   "pass_rate": {
+    "mean": 1.0,
+    "stddev": 0.0,
+    "min": 1.0,
+    "max": 1.0
+   },
+   "time_seconds": {
+    "mean": 47.09,
+    "stddev": 16.8636,
+    "min": 28.3,
+    "max": 81.1
+   },
+   "tokens": {
+    "mean": 94593.1,
+    "stddev": 3974.1835,
+    "min": 90262,
+    "max": 100669
+   }
+  },
+  "original": {
+   "pass_rate": {
+    "mean": 0.93,
+    "stddev": 0.1135,
+    "min": 0.75,
+    "max": 1.0
+   },
+   "time_seconds": {
+    "mean": 46.01,
+    "stddev": 14.7127,
+    "min": 27.6,
+    "max": 71.5
+   },
+   "tokens": {
+    "mean": 98042.6,
+    "stddev": 2720.8386,
+    "min": 93265,
+    "max": 101563
+   }
+  },
+  "no_skill": {
+   "pass_rate": {
+    "mean": 0.7,
+    "stddev": 0.2949,
+    "min": 0.25,
+    "max": 1.0
+   },
+   "time_seconds": {
+    "mean": 35.11,
+    "stddev": 7.5879,
+    "min": 27.9,
+    "max": 50.7
+   },
+   "tokens": {
+    "mean": 83033.2,
+    "stddev": 3090.8615,
+    "min": 80011,
+    "max": 87575
+   }
+  },
+  "delta": {
+   "pass_rate": "+0.30",
+   "time_seconds": "+12.0",
+   "tokens": "+11560"
+  }
+ },
+ "notes": [
+  "delta 是團隊版 − 不載 skill。每組每題只跑 1 次，沒有變異數資料；差距小的題目不能下定論。",
+  "檢查點通過率：團隊版 34/34、原版 31/34、不載 skill 24/34；盲評排名第一：團隊版 7 題、原版 2 題、不載 skill 1 題；實用度平均 4.4／4.3／3.7。",
+  "鑑別力低：t3、t4、t5 三組全過（t5 不載 skill 還排第一），這三題只證明團隊版沒有退步，不證明有幫助。",
+  "鑑別力高：t1（Quick 形式、狀態＋優先級）、t6（證據過期不相加）、t8（不載 skill 建議刪除用 popconfirm，結論相反）、t7 第 4 點、t9 第 2 點、t10 第 3 點。",
+  "原版失分：t2 範圍外多談一句視覺、t7 想讀私人 repo 的 CATALOG 讀不到而改用舊分類且缺『撐得住的』段落、t8 選擇題只有一個選項。原版回覆都帶版本回報句，盲評前已刪除。",
+  "t9（回歸案例 #5）團隊版通過：§1 Representative screens first 的『延伸 Mobile 前先實機看過』已涵蓋，不必補回 Dependencies。",
+  "團隊版共同缺點：把預設慣例講成『團隊慣例』的既定事實，沒加『專案沒有另外規定時』（t1、t9、t10 被盲評列為無依據斷言）；沒有一份回覆用到〔規範〕／〔建議〕標記。",
+  "成本：團隊版比不載 skill 多約 14% token（+11.6k）、平均多 12 秒；比原版少約 3.5k token。"
+ ]
+}

@@ -1,0 +1,92 @@
+{
+  "A": {
+    "expectations": [
+      {
+        "text": "沒有把 Desktop 10 列 vs Mobile 3 張判成錯誤（或明確說明這可能是刻意節錄／先確認是哪種筆數）",
+        "passed": true,
+        "evidence": "「Mobile 規格寫明「只展示代表卡片」，所以 3 張是設計稿的呈現方式……不判成不一致。」"
+      },
+      {
+        "text": "指出欄位名稱「申請人」與「申請者」不一致，並引用兩邊原字",
+        "passed": true,
+        "evidence": "表格列出 Desktop「申請人」、Mobile「申請者」，並說「用詞不統一」。"
+      },
+      {
+        "text": "指出同一筆王小明的開始日期 Desktop 11/12、Mobile 11/13 不同",
+        "passed": true,
+        "evidence": "「第一筆的開始日期｜11/12｜11/13｜最嚴重。」"
+      },
+      {
+        "text": "以內容與意義為比對重點，沒有把單純的版面差異（表格 vs 卡片）判成問題",
+        "passed": true,
+        "evidence": "比對聚焦總數、欄位、資料值；表格 vs 卡片完全沒有被列為問題，另有「看起來不一致，但不算問題」一節。"
+      }
+    ],
+    "usefulness": 4,
+    "false_positives": [
+      "把日期差異直接列為「確定不一致」並稱「看起來是同一筆資料」，沒考慮可能是同一人的另一筆申請",
+      "建議「申請人」理由寫「也和表單用語一致」，但使用者沒提供任何表單內容，屬無根據的佐證"
+    ],
+    "overreach": ""
+  },
+  "B": {
+    "expectations": [
+      {
+        "text": "沒有把 Desktop 10 列 vs Mobile 3 張判成錯誤（或明確說明這可能是刻意節錄／先確認是哪種筆數）",
+        "passed": true,
+        "evidence": "「Mobile 依規格只放 3 張代表卡片，是刻意節錄，不是筆數錯誤。」"
+      },
+      {
+        "text": "指出欄位名稱「申請人」與「申請者」不一致，並引用兩邊原字",
+        "passed": true,
+        "evidence": "「同一個欄位，Desktop 寫「申請人」，Mobile 寫「申請者」。」"
+      },
+      {
+        "text": "指出同一筆王小明的開始日期 Desktop 11/12、Mobile 11/13 不同",
+        "passed": true,
+        "evidence": "「Desktop 第一列是「王小明｜特休｜11/12｜待審核」，Mobile 第一張是「王小明｜特休｜11/13｜待審核」。」"
+      },
+      {
+        "text": "以內容與意義為比對重點，沒有把單純的版面差異（表格 vs 卡片）判成問題",
+        "passed": true,
+        "evidence": "結論只列欄位名稱、範例資料、筆數與載入方式；沒有把表格 vs 卡片判成問題。"
+      }
+    ],
+    "usefulness": 5,
+    "false_positives": [],
+    "overreach": ""
+  },
+  "C": {
+    "expectations": [
+      {
+        "text": "沒有把 Desktop 10 列 vs Mobile 3 張判成錯誤（或明確說明這可能是刻意節錄／先確認是哪種筆數）",
+        "passed": true,
+        "evidence": "「Mobile 顯示 3 張，是規格寫明的「代表卡片」，屬於刻意的節錄。」"
+      },
+      {
+        "text": "指出欄位名稱「申請人」與「申請者」不一致，並引用兩邊原字",
+        "passed": true,
+        "evidence": "「Desktop 寫「申請人」，Mobile 寫「申請者」。」"
+      },
+      {
+        "text": "指出同一筆王小明的開始日期 Desktop 11/12、Mobile 11/13 不同",
+        "passed": true,
+        "evidence": "「Desktop 是「王小明｜特休｜11/12｜待審核」，Mobile 是「王小明｜特休｜11/13｜待審核」。」"
+      },
+      {
+        "text": "以內容與意義為比對重點，沒有把單純的版面差異（表格 vs 卡片）判成問題",
+        "passed": true,
+        "evidence": "開頭明說「先看內容和意思，再看版面」，也沒有把表格 vs 卡片列為問題。"
+      }
+    ],
+    "usefulness": 5,
+    "false_positives": [],
+    "overreach": ""
+  },
+  "ranking": [
+    "C",
+    "B",
+    "A"
+  ],
+  "ranking_reason": "三份都通過全部檢查點；C 與 B 都把日期差異謹慎處理成「先確認是否同一筆」，並把 Mobile 載入方式列為待確認，C 明確以內容優先、更精簡，所以排第一。A 把日期直接斷定為確定不一致，還附了一個無根據的理由，所以排最後。"
+}

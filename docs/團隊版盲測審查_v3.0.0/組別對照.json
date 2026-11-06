@@ -1,0 +1,52 @@
+{
+ "t1-quick-list-screen": {
+  "A": "original",
+  "B": "no_skill",
+  "C": "team"
+ },
+ "t2-focused-copy-only": {
+  "A": "original",
+  "B": "team",
+  "C": "no_skill"
+ },
+ "t3-poster-not-ui": {
+  "A": "original",
+  "B": "team",
+  "C": "no_skill"
+ },
+ "t4-desktop-mobile-count": {
+  "A": "no_skill",
+  "B": "original",
+  "C": "team"
+ },
+ "t5-missing-two-methods": {
+  "A": "no_skill",
+  "B": "team",
+  "C": "original"
+ },
+ "t6-stale-evidence-count": {
+  "A": "original",
+  "B": "no_skill",
+  "C": "team"
+ },
+ "t7-break-test-figma-only": {
+  "A": "original",
+  "B": "no_skill",
+  "C": "team"
+ },
+ "t8-discuss-first-delete-confirm": {
+  "A": "original",
+  "B": "team",
+  "C": "no_skill"
+ },
+ "t9-unapproved-copy-source": {
+  "A": "team",
+  "B": "no_skill",
+  "C": "original"
+ },
+ "t10-brand-amber-contrast": {
+  "A": "team",
+  "B": "original",
+  "C": "no_skill"
+ }
+}
