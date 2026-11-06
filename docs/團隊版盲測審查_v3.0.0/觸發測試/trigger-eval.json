@@ -1,0 +1,82 @@
+[
+  {
+    "query": "這是我們 App 的會員中心改版稿，三張畫面，幫我看哪裡會讓使用者卡住",
+    "should_trigger": true
+  },
+  {
+    "query": "後台訂單列表的 RWD，手機版要怎麼收比較好？桌機有 9 個欄位",
+    "should_trigger": true
+  },
+  {
+    "query": "這個註冊表單送出前要不要即時驗證？PM 說都可以",
+    "should_trigger": true
+  },
+  {
+    "query": "Figma 裡這個 dashboard 交給工程前幫我做一次 QA",
+    "should_trigger": true
+  },
+  {
+    "query": "兩版結帳流程，A 是一頁式、B 分三步，哪版好",
+    "should_trigger": true
+  },
+  {
+    "query": "元件庫裡的 Button 有 12 個變體叫 Variant1～Variant12，要怎麼整理",
+    "should_trigger": true
+  },
+  {
+    "query": "我已經做好桌機跟手機的代表畫面了，剩下 6 張詳情頁幫我照著延伸規則列出來",
+    "should_trigger": true
+  },
+  {
+    "query": "這個空狀態跟錯誤狀態的畫法 OK 嗎",
+    "should_trigger": true
+  },
+  {
+    "query": "客戶想加一個「推薦好友」功能，你覺得值得做嗎？",
+    "should_trigger": true
+  },
+  {
+    "query": "這張設定頁如果名字超長、資料是 0 筆會不會壞",
+    "should_trigger": true
+  },
+  {
+    "query": "幫我看這張週年慶海報的排版",
+    "should_trigger": false
+  },
+  {
+    "query": "Figma 裡這份提案簡報的配色可以再高級一點嗎",
+    "should_trigger": false
+  },
+  {
+    "query": "網站首頁的 Banner 插畫太單調，幫我想三個方向",
+    "should_trigger": false
+  },
+  {
+    "query": "幫我設計一個咖啡店的 Logo",
+    "should_trigger": false
+  },
+  {
+    "query": "這份 A5 DM 的文案幫我改得活潑一點",
+    "should_trigger": false
+  },
+  {
+    "query": "幫我寫一段 React 的表格排序元件",
+    "should_trigger": false
+  },
+  {
+    "query": "我要做作品集 PDF，幫我排目錄頁",
+    "should_trigger": false
+  },
+  {
+    "query": "這張 IG 貼文圖文字太多嗎",
+    "should_trigger": false
+  },
+  {
+    "query": "把這份使用者訪談逐字稿整理成重點",
+    "should_trigger": false
+  },
+  {
+    "query": "Figma 的自動版面（Auto Layout）快捷鍵有哪些",
+    "should_trigger": false
+  }
+]

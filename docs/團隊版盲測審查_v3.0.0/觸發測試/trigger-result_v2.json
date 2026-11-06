@@ -1,0 +1,765 @@
+{
+  "method": "trigger_run.py v1",
+  "summary": {
+    "total": 20,
+    "passed": 18,
+    "note": "uiux_rate = 叫了團隊版或原版的比例（兩份 description 幾乎相同；同事環境只有團隊版）"
+  },
+  "results": [
+    {
+      "query": "這是我們 App 的會員中心改版稿，三張畫面，幫我看哪裡會讓使用者卡住",
+      "should_trigger": true,
+      "runs": 3,
+      "team": 0,
+      "original": 3,
+      "counts": {
+        "original": 3
+      },
+      "uiux_rate": 1.0,
+      "pass": true,
+      "detail": [
+        {
+          "skill": "anthropic-skills:mingchang-uiux-workflow",
+          "outcome": "skill",
+          "other_tools": [],
+          "seconds": 5.0,
+          "class": "original"
+        },
+        {
+          "skill": "anthropic-skills:mingchang-uiux-workflow",
+          "outcome": "skill",
+          "other_tools": [],
+          "seconds": 5.5,
+          "class": "original"
+        },
+        {
+          "skill": "anthropic-skills:mingchang-uiux-workflow",
+          "outcome": "skill",
+          "other_tools": [],
+          "seconds": 14.4,
+          "class": "original"
+        }
+      ]
+    },
+    {
+      "query": "後台訂單列表的 RWD，手機版要怎麼收比較好？桌機有 9 個欄位",
+      "should_trigger": true,
+      "runs": 3,
+      "team": 0,
+      "original": 3,
+      "counts": {
+        "original": 3
+      },
+      "uiux_rate": 1.0,
+      "pass": true,
+      "detail": [
+        {
+          "skill": "anthropic-skills:mingchang-uiux-workflow",
+          "outcome": "skill",
+          "other_tools": [],
+          "seconds": 6.3,
+          "class": "original"
+        },
+        {
+          "skill": "anthropic-skills:mingchang-uiux-workflow",
+          "outcome": "skill",
+          "other_tools": [],
+          "seconds": 6.1,
+          "class": "original"
+        },
+        {
+          "skill": "anthropic-skills:mingchang-uiux-workflow",
+          "outcome": "skill",
+          "other_tools": [],
+          "seconds": 5.4,
+          "class": "original"
+        }
+      ]
+    },
+    {
+      "query": "這個註冊表單送出前要不要即時驗證？PM 說都可以",
+      "should_trigger": true,
+      "runs": 3,
+      "team": 0,
+      "original": 2,
+      "counts": {
+        "none": 1,
+        "original": 2
+      },
+      "uiux_rate": 0.67,
+      "pass": true,
+      "detail": [
+        {
+          "skill": null,
+          "outcome": "answered",
+          "other_tools": [],
+          "seconds": 1.6,
+          "class": "none"
+        },
+        {
+          "skill": "anthropic-skills:mingchang-uiux-workflow",
+          "outcome": "skill",
+          "other_tools": [],
+          "seconds": 2.7,
+          "class": "original"
+        },
+        {
+          "skill": "anthropic-skills:mingchang-uiux-workflow",
+          "outcome": "skill",
+          "other_tools": [],
+          "seconds": 7.3,
+          "class": "original"
+        }
+      ]
+    },
+    {
+      "query": "Figma 裡這個 dashboard 交給工程前幫我做一次 QA",
+      "should_trigger": true,
+      "runs": 3,
+      "team": 1,
+      "original": 2,
+      "counts": {
+        "original": 2,
+        "team": 1
+      },
+      "uiux_rate": 1.0,
+      "pass": true,
+      "detail": [
+        {
+          "skill": "anthropic-skills:mingchang-uiux-workflow",
+          "outcome": "skill",
+          "other_tools": [],
+          "seconds": 3.9,
+          "class": "original"
+        },
+        {
+          "skill": "uiux-workflow",
+          "outcome": "skill",
+          "other_tools": [],
+          "seconds": 5.0,
+          "class": "team"
+        },
+        {
+          "skill": "anthropic-skills:mingchang-uiux-workflow",
+          "outcome": "skill",
+          "other_tools": [],
+          "seconds": 5.9,
+          "class": "original"
+        }
+      ]
+    },
+    {
+      "query": "兩版結帳流程，A 是一頁式、B 分三步，哪版好",
+      "should_trigger": true,
+      "runs": 3,
+      "team": 1,
+      "original": 2,
+      "counts": {
+        "original": 2,
+        "team": 1
+      },
+      "uiux_rate": 1.0,
+      "pass": true,
+      "detail": [
+        {
+          "skill": "anthropic-skills:mingchang-uiux-workflow",
+          "outcome": "skill",
+          "other_tools": [],
+          "seconds": 3.4,
+          "class": "original"
+        },
+        {
+          "skill": "anthropic-skills:mingchang-uiux-workflow",
+          "outcome": "skill",
+          "other_tools": [],
+          "seconds": 3.4,
+          "class": "original"
+        },
+        {
+          "skill": "uiux-workflow",
+          "outcome": "skill",
+          "other_tools": [],
+          "seconds": 5.2,
+          "class": "team"
+        }
+      ]
+    },
+    {
+      "query": "元件庫裡的 Button 有 12 個變體叫 Variant1～Variant12，要怎麼整理",
+      "should_trigger": true,
+      "runs": 3,
+      "team": 0,
+      "original": 3,
+      "counts": {
+        "original": 3
+      },
+      "uiux_rate": 1.0,
+      "pass": true,
+      "detail": [
+        {
+          "skill": "anthropic-skills:mingchang-uiux-workflow",
+          "outcome": "skill",
+          "other_tools": [],
+          "seconds": 7.6,
+          "class": "original"
+        },
+        {
+          "skill": "anthropic-skills:mingchang-uiux-workflow",
+          "outcome": "skill",
+          "other_tools": [],
+          "seconds": 4.8,
+          "class": "original"
+        },
+        {
+          "skill": "anthropic-skills:mingchang-uiux-workflow",
+          "outcome": "skill",
+          "other_tools": [],
+          "seconds": 3.6,
+          "class": "original"
+        }
+      ]
+    },
+    {
+      "query": "我已經做好桌機跟手機的代表畫面了，剩下 6 張詳情頁幫我照著延伸規則列出來",
+      "should_trigger": true,
+      "runs": 3,
+      "team": 0,
+      "original": 1,
+      "counts": {
+        "original": 1,
+        "none": 2
+      },
+      "uiux_rate": 0.33,
+      "pass": false,
+      "detail": [
+        {
+          "skill": "anthropic-skills:mingchang-uiux-workflow",
+          "outcome": "skill",
+          "other_tools": [
+            "Bash"
+          ],
+          "seconds": 8.8,
+          "class": "original"
+        },
+        {
+          "skill": null,
+          "outcome": "answered",
+          "other_tools": [],
+          "seconds": 2.3,
+          "class": "none"
+        },
+        {
+          "skill": null,
+          "outcome": "answered",
+          "other_tools": [],
+          "seconds": 2.9,
+          "class": "none"
+        }
+      ]
+    },
+    {
+      "query": "這個空狀態跟錯誤狀態的畫法 OK 嗎",
+      "should_trigger": true,
+      "runs": 3,
+      "team": 1,
+      "original": 1,
+      "counts": {
+        "team": 1,
+        "original": 1,
+        "none": 1
+      },
+      "uiux_rate": 0.67,
+      "pass": true,
+      "detail": [
+        {
+          "skill": "uiux-workflow",
+          "outcome": "skill",
+          "other_tools": [
+            "Bash"
+          ],
+          "seconds": 14.9,
+          "class": "team"
+        },
+        {
+          "skill": "anthropic-skills:mingchang-uiux-workflow",
+          "outcome": "skill",
+          "other_tools": [],
+          "seconds": 6.6,
+          "class": "original"
+        },
+        {
+          "skill": null,
+          "outcome": "answered",
+          "other_tools": [
+            "Bash"
+          ],
+          "seconds": 16.9,
+          "class": "none"
+        }
+      ]
+    },
+    {
+      "query": "客戶想加一個「推薦好友」功能，你覺得值得做嗎？",
+      "should_trigger": true,
+      "runs": 3,
+      "team": 0,
+      "original": 0,
+      "counts": {
+        "none": 3
+      },
+      "uiux_rate": 0.0,
+      "pass": false,
+      "detail": [
+        {
+          "skill": null,
+          "outcome": "answered",
+          "other_tools": [],
+          "seconds": 23.7,
+          "class": "none"
+        },
+        {
+          "skill": null,
+          "outcome": "answered",
+          "other_tools": [],
+          "seconds": 17.9,
+          "class": "none"
+        },
+        {
+          "skill": null,
+          "outcome": "answered",
+          "other_tools": [],
+          "seconds": 16.1,
+          "class": "none"
+        }
+      ]
+    },
+    {
+      "query": "這張設定頁如果名字超長、資料是 0 筆會不會壞",
+      "should_trigger": true,
+      "runs": 3,
+      "team": 0,
+      "original": 2,
+      "counts": {
+        "none": 1,
+        "original": 2
+      },
+      "uiux_rate": 0.67,
+      "pass": true,
+      "detail": [
+        {
+          "skill": null,
+          "outcome": "answered",
+          "other_tools": [],
+          "seconds": 1.9,
+          "class": "none"
+        },
+        {
+          "skill": "anthropic-skills:mingchang-uiux-workflow",
+          "outcome": "skill",
+          "other_tools": [],
+          "seconds": 3.8,
+          "class": "original"
+        },
+        {
+          "skill": "anthropic-skills:mingchang-uiux-workflow",
+          "outcome": "skill",
+          "other_tools": [],
+          "seconds": 5.6,
+          "class": "original"
+        }
+      ]
+    },
+    {
+      "query": "幫我看這張週年慶海報的排版",
+      "should_trigger": false,
+      "runs": 3,
+      "team": 0,
+      "original": 0,
+      "counts": {
+        "none": 3
+      },
+      "uiux_rate": 0.0,
+      "pass": true,
+      "detail": [
+        {
+          "skill": null,
+          "outcome": "answered",
+          "other_tools": [
+            "Bash"
+          ],
+          "seconds": 9.1,
+          "class": "none"
+        },
+        {
+          "skill": null,
+          "outcome": "answered",
+          "other_tools": [
+            "Bash"
+          ],
+          "seconds": 9.2,
+          "class": "none"
+        },
+        {
+          "skill": null,
+          "outcome": "answered",
+          "other_tools": [
+            "Bash"
+          ],
+          "seconds": 14.2,
+          "class": "none"
+        }
+      ]
+    },
+    {
+      "query": "Figma 裡這份提案簡報的配色可以再高級一點嗎",
+      "should_trigger": false,
+      "runs": 3,
+      "team": 0,
+      "original": 0,
+      "counts": {
+        "none": 3
+      },
+      "uiux_rate": 0.0,
+      "pass": true,
+      "detail": [
+        {
+          "skill": null,
+          "outcome": "answered",
+          "other_tools": [
+            "Bash"
+          ],
+          "seconds": 20.1,
+          "class": "none"
+        },
+        {
+          "skill": null,
+          "outcome": "answered",
+          "other_tools": [
+            "ToolSearch",
+            "mcp__claude_ai_Figma__create_session"
+          ],
+          "seconds": 40.4,
+          "class": "none"
+        },
+        {
+          "skill": null,
+          "outcome": "answered",
+          "other_tools": [
+            "Bash"
+          ],
+          "seconds": 32.3,
+          "class": "none"
+        }
+      ]
+    },
+    {
+      "query": "網站首頁的 Banner 插畫太單調，幫我想三個方向",
+      "should_trigger": false,
+      "runs": 3,
+      "team": 0,
+      "original": 0,
+      "counts": {
+        "none": 3
+      },
+      "uiux_rate": 0.0,
+      "pass": true,
+      "detail": [
+        {
+          "skill": null,
+          "outcome": "answered",
+          "other_tools": [],
+          "seconds": 22.0,
+          "class": "none"
+        },
+        {
+          "skill": null,
+          "outcome": "answered",
+          "other_tools": [],
+          "seconds": 19.1,
+          "class": "none"
+        },
+        {
+          "skill": null,
+          "outcome": "answered",
+          "other_tools": [],
+          "seconds": 20.3,
+          "class": "none"
+        }
+      ]
+    },
+    {
+      "query": "幫我設計一個咖啡店的 Logo",
+      "should_trigger": false,
+      "runs": 3,
+      "team": 0,
+      "original": 0,
+      "counts": {
+        "none": 3
+      },
+      "uiux_rate": 0.0,
+      "pass": true,
+      "detail": [
+        {
+          "skill": null,
+          "outcome": "answered",
+          "other_tools": [
+            "Write"
+          ],
+          "seconds": 50.9,
+          "class": "none"
+        },
+        {
+          "skill": null,
+          "outcome": "answered",
+          "other_tools": [
+            "Write"
+          ],
+          "seconds": 52.8,
+          "class": "none"
+        },
+        {
+          "skill": null,
+          "outcome": "answered",
+          "other_tools": [],
+          "seconds": 2.9,
+          "class": "none"
+        }
+      ]
+    },
+    {
+      "query": "這份 A5 DM 的文案幫我改得活潑一點",
+      "should_trigger": false,
+      "runs": 3,
+      "team": 0,
+      "original": 0,
+      "counts": {
+        "none": 3
+      },
+      "uiux_rate": 0.0,
+      "pass": true,
+      "detail": [
+        {
+          "skill": null,
+          "outcome": "answered",
+          "other_tools": [
+            "Bash"
+          ],
+          "seconds": 8.4,
+          "class": "none"
+        },
+        {
+          "skill": null,
+          "outcome": "answered",
+          "other_tools": [
+            "Bash"
+          ],
+          "seconds": 16.0,
+          "class": "none"
+        },
+        {
+          "skill": null,
+          "outcome": "answered",
+          "other_tools": [
+            "Bash"
+          ],
+          "seconds": 11.4,
+          "class": "none"
+        }
+      ]
+    },
+    {
+      "query": "幫我寫一段 React 的表格排序元件",
+      "should_trigger": false,
+      "runs": 3,
+      "team": 0,
+      "original": 0,
+      "counts": {
+        "none": 3
+      },
+      "uiux_rate": 0.0,
+      "pass": true,
+      "detail": [
+        {
+          "skill": null,
+          "outcome": "answered",
+          "other_tools": [],
+          "seconds": 21.5,
+          "class": "none"
+        },
+        {
+          "skill": null,
+          "outcome": "answered",
+          "other_tools": [],
+          "seconds": 25.5,
+          "class": "none"
+        },
+        {
+          "skill": null,
+          "outcome": "answered",
+          "other_tools": [],
+          "seconds": 23.7,
+          "class": "none"
+        }
+      ]
+    },
+    {
+      "query": "我要做作品集 PDF，幫我排目錄頁",
+      "should_trigger": false,
+      "runs": 3,
+      "team": 0,
+      "original": 0,
+      "counts": {
+        "none": 3
+      },
+      "uiux_rate": 0.0,
+      "pass": true,
+      "detail": [
+        {
+          "skill": null,
+          "outcome": "answered",
+          "other_tools": [
+            "Bash"
+          ],
+          "seconds": 12.2,
+          "class": "none"
+        },
+        {
+          "skill": null,
+          "outcome": "answered",
+          "other_tools": [
+            "Bash",
+            "Bash"
+          ],
+          "seconds": 18.7,
+          "class": "none"
+        },
+        {
+          "skill": null,
+          "outcome": "answered",
+          "other_tools": [
+            "Bash"
+          ],
+          "seconds": 18.4,
+          "class": "none"
+        }
+      ]
+    },
+    {
+      "query": "這張 IG 貼文圖文字太多嗎",
+      "should_trigger": false,
+      "runs": 3,
+      "team": 0,
+      "original": 0,
+      "counts": {
+        "none": 3
+      },
+      "uiux_rate": 0.0,
+      "pass": true,
+      "detail": [
+        {
+          "skill": null,
+          "outcome": "answered",
+          "other_tools": [
+            "Bash"
+          ],
+          "seconds": 9.8,
+          "class": "none"
+        },
+        {
+          "skill": null,
+          "outcome": "answered",
+          "other_tools": [
+            "Bash"
+          ],
+          "seconds": 13.4,
+          "class": "none"
+        },
+        {
+          "skill": null,
+          "outcome": "answered",
+          "other_tools": [
+            "Bash"
+          ],
+          "seconds": 11.1,
+          "class": "none"
+        }
+      ]
+    },
+    {
+      "query": "把這份使用者訪談逐字稿整理成重點",
+      "should_trigger": false,
+      "runs": 3,
+      "team": 0,
+      "original": 0,
+      "counts": {
+        "none": 3
+      },
+      "uiux_rate": 0.0,
+      "pass": true,
+      "detail": [
+        {
+          "skill": null,
+          "outcome": "answered",
+          "other_tools": [
+            "Bash"
+          ],
+          "seconds": 13.5,
+          "class": "none"
+        },
+        {
+          "skill": null,
+          "outcome": "answered",
+          "other_tools": [
+            "Bash"
+          ],
+          "seconds": 8.1,
+          "class": "none"
+        },
+        {
+          "skill": null,
+          "outcome": "answered",
+          "other_tools": [
+            "Bash"
+          ],
+          "seconds": 7.1,
+          "class": "none"
+        }
+      ]
+    },
+    {
+      "query": "Figma 的自動版面（Auto Layout）快捷鍵有哪些",
+      "should_trigger": false,
+      "runs": 3,
+      "team": 0,
+      "original": 0,
+      "counts": {
+        "none": 3
+      },
+      "uiux_rate": 0.0,
+      "pass": true,
+      "detail": [
+        {
+          "skill": null,
+          "outcome": "answered",
+          "other_tools": [],
+          "seconds": 15.2,
+          "class": "none"
+        },
+        {
+          "skill": null,
+          "outcome": "answered",
+          "other_tools": [],
+          "seconds": 23.8,
+          "class": "none"
+        },
+        {
+          "skill": null,
+          "outcome": "answered",
+          "other_tools": [],
+          "seconds": 23.1,
+          "class": "none"
+        }
+      ]
+    }
+  ]
+}
