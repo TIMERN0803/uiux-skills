@@ -1,5 +1,13 @@
 # Changelog
 
+## mingchang-uiux-workflow v3.0.1 — 2026-11-06
+- 依團隊版盲測與觸發測試的改進候選 A～D（`docs/團隊版盲測審查_v3.0.0/測試紀錄.md` 第四節；兩位盲評都指出、原版也有）。
+- **A**（§5 開頭）：引用預設慣例時說明是預設、專案另有規定以專案為準，不講成既定的團隊規則或缺陷；屬於樣式偏好（不是對比、安全或行為規則）的慣例只在發現裡當建議，不單獨開成發現或問題。團隊版同一句改用〔建議〕標記。
+- **B**（§1 Ask decisions as multiple choice）：只有真正的選擇才用選擇題；未知的事實（規格寫什麼、哪一版是現行、畫面存不存在）直接問，不標建議答案。
+- **C**（§3 Output 開頭）：先給結論，只問真正阻擋決策的問題；不把一個問題擴成多組選擇題、其他裝置或整套規則。
+- **D**（description）：補「評估某個功能值不值得做」與「照代表畫面延伸、列出其餘畫面」兩類說法（觸發測試這兩句 0/3、1/3）。
+- 使用者 2026-11-06 決定：照草稿收；A 在主 Skill 用描述區分建議類慣例，不在主 Skill §5 加〔規範〕〔建議〕標記。
+
 ## mingchang-uiux-workflow v3.0.0 — 2026-11-06
 - **拆分**：§9（Figma Plugin API 陷阱）、§10（工具分流）與散在 §1／§4／§6／§7 的工具操作細節（`skipInvisibleInstanceChildren`、取節點方式、`search_nodes` 只比對圖層名、use_figma 腳本、Figwright batch 綁定、`combineAsVariants` 圓角、design_diff 時機）移到新 skill `mingchang-figma-tooling` v1.0.0。主 Skill 保留章節編號，§9、§10 只留一行指向；開頭加 Companion skill 說明；§1 版本回報補「碰 Figma 時一併回報 figma-tooling 版本」；§8、§11 改成兩個 skill 都讀、Plugin API 經驗回寫 figma-tooling（V3-1、V3-2）。
 - **去重複** 13 組：改主元件前後比對（§1 原則，其他指向）、單元結束掃描（只留 §7.5）、不符處理（§11 指向 §1）、留言、讀最少、驗收換工具（只留 §4 第 6 步）、Figwright 綁定要外部證明、清單欄位（§11 指向 §1）、逐項同意與先試一項、寫入後讀回實例、卡片背景分隔（§5 Color 併成一句）、遠端元件掃描＝0（只留 Library hygiene）。
