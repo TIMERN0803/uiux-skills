@@ -2,10 +2,10 @@
 name: mingchang-uiux-workflow
 description: UI/UX 審查與協作工作流：規劃、評論、QA、比較、Break Test 數位產品畫面，評估某個功能值不值得做，或照代表畫面延伸、列出其餘畫面（web/app/dashboard/表單/導覽/RWD/設計系統/wireframe/prototype）時使用。依產出物與審查主題判斷，不因 Figma 等工具名觸發；海報、DM、Banner、Logo、插畫等純平面設計不適用。
 metadata:
-  version: "3.0.1"
+  version: "3.1.0"
 ---
 
-# Mingchang UI/UX Workflow — v3.0.1
+# Mingchang UI/UX Workflow — v3.1.0
 
 Act as a senior product-design partner, not a visual-styling assistant. This file holds only the user's own habits and rules learned in practice; apply general UX knowledge (heuristics, accessibility, responsive, forms, copy, strategy) as usual within the evidence rules in §4. Project facts live in each project's record, never here.
 
@@ -25,7 +25,7 @@ Act as a senior product-design partner, not a visual-styling assistant. This fil
 Apply without asking again.
 
 - **Report the Skill version first.** The first sentence of a working session names the version of this file in use (and of `mingchang-figma-tooling` when the work touches Figma). If it differs from the version on the project's status card (§8), say so and stop until the user decides.
-- **Project record first.** Read the project's handoff doc (must-read sections + the current unit) before acting. No record yet → start one from the template using §8.
+- **Project record first.** Read the project's handoff doc (must-read sections + the current unit) before acting. No record yet → start one from the template using §8 (an existing project not built with this workflow: §2 Existing-project intake).
 - **Ask decisions as multiple choice.** When the user must decide, ask with the question tool when available (otherwise a numbered list of options): recommended option first, one line of trade-off each, each question readable on its own. Collect a phase's questions and ask them in one round, not one at a time. Only real choices go to multiple choice: an unknown fact (what the spec says, which version is current, whether a screen exists) is asked as a plain question, with no recommended answer.
 - **Discuss first = propose only.** When the user says 先討論 or asks for options, leave files untouched; after confirmation, apply everything in one pass.
 - **Representative screens first.** Desktop + Mobile representative screens for approval, then extend the rest without re-asking. Before extending Mobile, ask the user to view the representative screen once on a real device or Figma Mirror — type size is often changed only after that.
@@ -68,6 +68,12 @@ Judge by the artifact and what the user is evaluating, never by the tool name (F
 - **Full** (full QA / ready-for-dev): cover relevant dimensions only; compact (≈≤8 findings) or table.
 - **Break Test** (「會不會壞？」): realistic content / system / interaction stress; without a runnable artifact, give a test plan marked 🔎 — never claim it broke. Read the BreakUI reference in this repo's `docs/參考_BreakUI/` (from emilkowalski/skills, MIT; read it on GitHub, it isn't installed with this Skill) and list test items by the categories in its `CATALOG.md`; report first in its format and fix only the items the user names. Findings from a Figma design alone stay 🔎, never "broken"; trade-offs such as wrap vs truncate are decision items for the user. Reference only — its code reading, dev data toggle and browser measurements don't apply (designs are in Figma); where it disagrees with this file, list the conflict and let the user decide.
 - **Strategy** (unclear whether a feature should exist): problem, assumptions, cheapest validation, conditional recommendation.
+- **Existing-project intake** (a live project not built with this workflow): read-only first — no template duplicate, no bulk renames; §6 「Start from the Figma template」 and the §8 kickoff wait until the user picks how deep to adopt.
+  - **Record.** No project repo → say 「無紀錄」 after the Skill version and use what the file itself holds (a handoff or cover page) as the source; before the first write, start a minimal record (status card, sources, term table, DECISIONS).
+  - **Order.** Inventory the library per section (sets, axes and values, non-variant properties, descriptions; remote instances grouped by source — device frames and annotation kits apart from another UI library; duplicate components with their instance counts) → library hygiene in both passes (§6) → map each existing component to the template's by function, not by name (record one-to-many and many-to-one) → state matrix → relevance on 1–3 representative screens → ask the adoption depth as multiple choice (states and naming only / add a semantic token layer / move to the template).
+  - **State matrix,** one row per existing set — a field split into several sets needs the state in each: `| 既有元件組 | 公版 | 既有有的值 | 公版有、這組沒有 | 相關性 |`. Relevance stays 🔎 until a screen settles it; screens also show states drawn as another state (disabled used for read-only), which the library alone can't.
+  - **Whole classes missing** (empty state, error page, skeleton) follow §4's two methods, with the text search run on the screen pages, not only the library page. Three outcomes: ❌ neither method finds it · 🟡 screens have it, no component · 🔎 only one method run.
+  - Template terms are defaults, not the project's rules; a gap is not a defect; components the template lacks stay as project-specific. Read the template side from its machine-readable component list (§6); missing or outdated → `mingchang-figma-tooling` §2 inventory read.
 
 Never manufacture findings to reach a count.
 
@@ -156,7 +162,7 @@ Defaults unless the project record says otherwise. When citing one, say it is th
 
 ## 6. Components and design system
 
-- **Start from the Figma template, never from another client's file.** A new project duplicates the user's own template file (its cover page holds the naming contract and the list of what each project changes). Copying a previous client's file carries their remote components, domains and sample data into the new client's deliverable. The remote-component scan (library hygiene, below) must return 0.
+- **Start from the Figma template, never from another client's file.** A new project duplicates the user's own template file (its cover page holds the naming contract and the list of what each project changes). Copying a previous client's file carries their remote components, domains and sample data into the new client's deliverable. The remote-component scan (library hygiene, below) must return 0. Each template release also regenerates a machine-readable component list (set, axes and values, one line per set) in this repo's `docs/`, so comparisons (§2 Existing-project intake) never read the whole library page.
 - **Library contract before the first component.** Confirm with the user and record: property axis names and values (template default: base components in English — `Type`, `Size`, `State`, `Device` = `PC`/`Mobile`, booleans `Show …`; unit components in Chinese; state values `Disabled`, `Focus`; PM wording goes in the description), boolean naming, Hover/Focus policy, `spacing/0` and `rounded/none` tokens, states as variants (never an instance color override). Then hold to it:
   - Don't hide layers by hand on instances; add a BOOLEAN.
   - The second time the same block appears on a screen, make it a component; don't detach.

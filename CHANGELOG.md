@@ -1,5 +1,17 @@
 # Changelog
 
+## mingchang-uiux-workflow v3.1.0 — 2026-11-11
+- 收既有專案導入練習的候選（兩個既有專案都遇到：`docs/既有專案導入練習_2026-11-11.md`、`docs/既有專案導入練習2_2026-11-11.md`；使用者 2026-11-11 決定 5 條全收）。
+- **§2 新增 Existing-project intake 模式**：只讀起手、不 Duplicate 公版、不批次改名，§6 公版起手與 §8 開案等使用者選導入深度；沒有 repo 時記「無紀錄」、用檔案內交接頁當來源，寫入前先建最小紀錄；順序（分區盤點含遠端元件來源分類與重複元件實例數 → 衛生兩輪 → 功能對應 → 狀態矩陣 → 代表畫面判斷相關性 → 導入深度選擇題）；**狀態矩陣**表格欄位（候選「狀態檢查清單」）；整類缺少的文字搜尋要含畫面頁、三種判定。
+- **§6 Start from the Figma template**：公版每次升版時一併產生機器可讀元件清單（候選「公版機器可讀清單」）。
+- **§1 Project record first**：沒有紀錄時，既有專案改走 §2 Existing-project intake。
+- description 不變（避免觸發測試結果失效）。
+
+## mingchang-figma-tooling v1.1.0 — 2026-11-11
+- **§1 新增 Accounts**（候選「跨帳號讀公版」）：use_figma 只有一個帳號，另一帳號的檔連讀都回「沒有編輯權限」；那個檔走 Figwright、另一個走 use_figma，免中途切換；開工先 `list_files`，綁定可能停在不相干的檔（練習 2 的 N1）。
+- **§2 新增 Library inventory through Figwright**（候選「公版機器可讀清單」的讀法）：不用 `get_local_components` 讀整區，改 minimal depth 1 列元件組＋只對要比的組讀 property API。
+- **§4 Finding nodes**（候選「手動隱藏的判斷條件」）：手動隱藏＝實例內、沒有 `componentPropertyReferences.visible`、主元件對應圖層可見；兩次練習都驗證過（第二次 0 誤報）。
+
 ## mingchang-uiux-workflow v3.0.1 — 2026-11-06
 - 依團隊版盲測與觸發測試的改進候選 A～D（`docs/團隊版盲測審查_v3.0.0/測試紀錄.md` 第四節；兩位盲評都指出、原版也有）。
 - **A**（§5 開頭）：引用預設慣例時說明是預設、專案另有規定以專案為準，不講成既定的團隊規則或缺陷；屬於樣式偏好（不是對比、安全或行為規則）的慣例只在發現裡當建議，不單獨開成發現或問題。團隊版同一句改用〔建議〕標記。
