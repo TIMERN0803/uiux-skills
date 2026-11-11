@@ -1,0 +1,2 @@
+skill_v3/skill/SKILL.md
+inputs/T1_list_screen.png

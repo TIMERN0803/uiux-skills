@@ -1,0 +1,2 @@
+skill_v4/skill/SKILL.md
+skill_v4/skill/references/design-conventions.md

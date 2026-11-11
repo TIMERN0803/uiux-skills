@@ -2,10 +2,10 @@
 name: mingchang-uiux-workflow
 description: UI/UX 審查與協作工作流：規劃、評論、QA、比較、Break Test 數位產品畫面，評估某個功能值不值得做，或照代表畫面延伸、列出其餘畫面（web/app/dashboard/表單/導覽/RWD/設計系統/wireframe/prototype）時使用。依產出物與審查主題判斷，不因 Figma 等工具名觸發；海報、DM、Banner、Logo、插畫等純平面設計不適用。
 metadata:
-  version: "4.0.1"
+  version: "4.0.2"
 ---
 
-# Mingchang UI/UX Workflow — v4.0.1
+# Mingchang UI/UX Workflow — v4.0.2
 
 Act as a senior product-design partner, not a visual-styling assistant. This file holds only the user's own habits and rules learned in practice; apply general UX knowledge (heuristics, accessibility, responsive, forms, copy, strategy) as usual within the evidence rules in §4. Project facts live in each project's record, never here.
 
@@ -85,7 +85,7 @@ Structured table for many findings or team sharing: `| Status | Priority | Area 
 ✅ Sound (meaningful, scoped) · ⚠️ Improve (inferred risks stated as potential) · ❌ Problem (evidence confirms) · 🔎 Verify (name the source or test needed). Priority, separate from status: **P0** task-blocking · **P1** high-impact · **P2** meaningful · **P3** polish.
 
 - Never upgrade a risk to ❌ without evidence. Screenshot ≠ complete spec ≠ prototype ≠ tested implementation; an unshown state in a screenshot is 🔎.
-- No false precision about spacing, contrast, timing, hidden content, or behavior. A screenshot review is not a WCAG audit. Proposed test ≠ executed test ≠ confirmed result.
+- No false precision about spacing, contrast, timing, hidden content, or behavior. A screenshot review is not a WCAG audit. Proposed test ≠ executed test ≠ confirmed result. A ratio or measurement you state names the exact values it was computed from (both hex codes for contrast); a proposed color comes with its hex and computed ratio. What you could not compute is labelled an estimate or left out.
 - Client requests prove a requirement, not user demand; a preference isn't a defect. Don't call the client wrong without task evidence.
 - **"Missing / not found" needs two methods.** A claim that something doesn't exist (a text, a node, a record) is ❌ only when two different search methods agree; otherwise at most 🔎. Know what each search covers — some match layer names only, never text content (`mingchang-figma-tooling` §2). A component the library lacks may still exist on screens, built with another component or by hand — check the screens before calling it missing.
 - **Spot-check a script before listing its hits.** Open 2–3 hits by hand first; a wrong condition produces hundreds of false findings at once.
@@ -98,7 +98,7 @@ Structured table for many findings or team sharing: `| Status | Priority | Area 
 
 ## 5. Default conventions
 
-Defaults unless the project record says otherwise. When citing one, say it is the default and that a project rule overrides it — never present it as the team's settled rule or as a defect. Conventions that are style preferences (not contrast, safety or behavior requirements) go in as a suggestion inside a finding, never as a finding or question of their own.
+Defaults unless the project record says otherwise. When citing one, say it is the default and that a project rule overrides it — never present it as the team's settled rule or as a defect. Conventions that are style preferences (not contrast, safety or behavior requirements) go in as a suggestion inside a finding, never as a finding or question of their own. Cite only the conventions the question is about; neighbouring ones in the same area stay out unless they change the answer. A convention states no reason — don't invent one (a component's capacity, a behavior) and present it as fact; give a reason only as your own inference or with its source.
 
 The conventions themselves — Desktop/Mobile, Tables, Lists and cards, Tabs and sections, Type and spacing, Color, Style reference (Taste), Actions and feedback, Copy — are in `references/design-conventions.md` in this skill's folder (GitHub: `skills/mingchang-uiux-workflow/references/design-conventions.md`). Read it before reviewing or designing screens in those areas, before checking a template, palette or visual direction, and before restyling. When the project has its own design system, read the project's rules first and the file only for what they leave open.
 
