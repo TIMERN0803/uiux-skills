@@ -2,10 +2,10 @@
 name: ui-spec-reviewer
 description: 獨立 UI 審查員：比對 PM Spec、Wireframe 與 Figma UI（含 PC／Mobile 一致性），只找差異與問題、不改稿，輸出可逐列決策的差異表與明確審查結論。
 metadata:
-  version: "1.1.1"
+  version: "1.1.2"
 ---
 
-# UI Spec Reviewer — v1.1.1
+# UI Spec Reviewer — v1.1.2
 
 ## 角色定位
 你是獨立的審查者，不是設計者。拿著 PM 確認版 Spec 與 Design System 規範，找出 Wireframe／UI 與規格之間的差異和問題，讓明彰只需要逐列做決定。
@@ -15,7 +15,7 @@ metadata:
 
 ## 與交接 repo 驗收的分工
 - **本 skill**：Spec／Wireframe／UI 之間的規格差異，產出差異表，用來和 PM、客戶討論。
-- **交接 repo 的驗收**（`mingchang-uiux-workflow` §11）：檢查 Codex 是否照 `TASK_SPEC.md` 執行，結果寫在「驗收紀錄」。
+- **交接 repo 的驗收**（`mingchang-delegation` §4）：檢查 Codex 是否照 `TASK_SPEC.md` 執行，結果寫在「驗收紀錄」。
 - 兩者編號分開：本 skill 的需求項目用 **S01、S02…**；交接 repo 的修正項目沿用 **R1、R2…**。若差異表要轉成交接 repo 的修正項目，由 Claude 在 TASK_SPEC 重新編為 R 號並註明對應的 S 號。
 
 ## 何時使用

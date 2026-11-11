@@ -1,5 +1,19 @@
 # Changelog
 
+## mingchang-uiux-workflow v4.0.0 — 2026-11-11
+- **拆分**（依工作流第三方評估報告 https://claude.ai/artifact/TW6futVgRWc1Krh4yq7UxL 的建議，使用者 2026-11-11 決定現在拆）：主 Skill 只留設計判斷與對話協作規則，約 11,200 → 6,500 tokens（字元數 43,222 → 25,136）。
+  - §1 的 Where the work runs、One lead per phase、Model split（含 Route by work type、Verify premises、Decision table → list、Fixed parameters）、§4 QA flow 六步、§8 Project record、§11 Delegating to Codex → 新 skill `mingchang-delegation` v1.0.0（§1～§4），原文搬移，只改章節指向。
+  - §5 Default conventions 的各小節（Desktop/Mobile、Tables、Lists and cards、Tabs and sections、Type and spacing、Color、Style reference、Actions and feedback、Copy）→ `references/設計慣例.md`；§5 開頭「預設、不講成既定規則、樣式偏好只當建議」那段留在 SKILL.md，並加上讀取時機。
+  - 章節編號不變：§4 QA flow、§8、§11 只留一行指向；§1 留一行「拆工作照 `mingchang-delegation` §1」。
+- 開頭 Companion 段補 `mingchang-delegation` 與參考檔；§1 版本回報補「派工或跑交付前 QA 時一併回報 delegation 版本」；§1 Project record first、§2 Existing-project intake 的開案指向改到 `mingchang-delegation` §3；§1 Learn at the end 補「派工與 QA 流程的教訓回寫 delegation」。
+- description 不變（避免觸發測試結果失效）。
+
+## mingchang-delegation v1.0.0 — 2026-11-11
+- 新 skill：從主 Skill v3.1.0 拆出（見上）。§1 Splitting the work、§2 QA flow、§3 Project record (new project)、§4 Delegating execution to Codex。指向主 Skill 的地方寫「main §n」。
+
+## ui-spec-reviewer v1.1.2 — 2026-11-11
+- 「交接 repo 的驗收」指向從主 Skill §11 改成 `mingchang-delegation` §4。
+
 ## mingchang-uiux-workflow v3.1.0 — 2026-11-11
 - 收既有專案導入練習的候選（兩個既有專案都遇到：`docs/既有專案導入練習_2026-11-11.md` 兩輪、`docs/既有專案導入練習2_2026-11-11.md`；使用者 2026-11-11 決定全收：候選 1～5，以及第一份筆記第二輪新增、第二個專案也遇到的 6、7）。
 - **§2 新增 Existing-project intake 模式**：只讀起手、不 Duplicate 公版、不批次改名，§6 公版起手與 §8 開案等使用者選導入深度；沒有 repo 時記「無紀錄」，寫入前先建最小紀錄；順序（分區盤點含遠端元件來源分類與重複元件實例數 → 衛生兩輪 → 功能對應 → 狀態矩陣 → 代表畫面判斷相關性 → 導入深度選擇題）；**狀態矩陣**表格欄位（候選「狀態檢查清單」）；整類缺少的文字搜尋要含畫面頁。

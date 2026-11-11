@@ -1,3 +1,25 @@
+# 2026-11-11（v4.0.0／mingchang-delegation v1.0.0／ui-spec-reviewer v1.1.2）變更與檢查紀錄
+
+## 變更
+- mingchang-uiux-workflow：v3.1.0 → v4.0.0（拆分，見 CHANGELOG）。description 不變。
+- mingchang-delegation：新 skill v1.0.0。
+- ui-spec-reviewer：v1.1.1 → v1.1.2（一個指向）。figma-tooling 不動（它指向主 Skill 的只有 §1 留言規則，仍在主 Skill）。
+- 同一個 PR：README、CHANGELOG、開工必讀現況。評估報告在 https://claude.ai/artifact/TW6futVgRWc1Krh4yq7UxL（Claude Docs，不進 repo）。範本 repo 的指向另開 PR。
+
+## 本次已執行的檢查
+- **內容 0 遺失**：v3.1.0 原文切成 508 段，逐段到新三個檔（主 Skill、delegation、參考檔）比對（忽略章節指向）；找不到的 7 段都是刻意改寫（標題版號、Companion 段、版本回報、Learn at the end、「the disagreement rule above」改成指向 main §1）。
+- **章節指向**：三個檔所有 § 引用逐一核對。改了 `(§4 QA flow)`、`(§11)`、`(§8)` 等 9 處；參考檔的 counting scope 指向 delegation §1、restyle 指向 SKILL.md §1。
+- frontmatter 能解析；`metadata.version`、內文標題、README、CHANGELOG 一致（4.0.0／1.0.0／1.1.2）；兩個 description 都是 188 字元、不含角括號。
+- 大小：主 Skill 154 行、約 6,500 tokens；delegation 68 行、約 3,100 tokens；參考檔約 2,600 tokens（中文字 1 字約 1 token、其他 4 字元約 1 token 估算）。
+
+## 尚未驗證
+- 合併後打 tag `mingchang-uiux-workflow-v4.0.0`、`mingchang-delegation-v1.0.0`、`ui-spec-reviewer-v1.1.2`；claude.ai：主 Skill 改用 zip 上傳整個資料夾、新增 delegation 卡片、更新 ui-spec-reviewer；Codex 重新安裝三個 skill，確認標題版號。
+- **§5 移到參考檔後的審查品質沒有重跑盲測**：t1、t8（刪除用 Modal）、t10（琥珀主色對比）原本靠 §5 判對，要確認 Claude 會照 §5 的讀取時機去讀參考檔。建議重跑這三題。
+- **delegation 沒有觸發測試**：主 Skill 開頭與 §1、§4、§8、§11 都寫了「讀 delegation」，不只靠 description；新公司第一次開案或派工時觀察有沒有載入。
+- 團隊版下次重產時，§5 內容要從參考檔取。
+
+---
+
 # 2026-11-11（v3.1.0／mingchang-figma-tooling v1.1.0）變更與檢查紀錄
 
 ## 變更
