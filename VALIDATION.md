@@ -1,13 +1,14 @@
 # 2026-11-11（v3.1.0／mingchang-figma-tooling v1.1.0）變更與檢查紀錄
 
 ## 變更
-- mingchang-uiux-workflow：v3.0.1 → v3.1.0（§2 新模式 Existing-project intake、§6 一句、§1 一句，見 CHANGELOG）。description 不變。
+- mingchang-uiux-workflow：v3.0.1 → v3.1.0（§2 新模式 Existing-project intake、§1 一句、§4 一句、§6 一句，見 CHANGELOG）。description 不變。
 - mingchang-figma-tooling：v1.0.0 → v1.1.0（§1 Accounts、§2 Library inventory、§4 Finding nodes 一句）。
 - 同一個 PR：README 版號、CHANGELOG、開工必讀現況與待辦 7、新增 `docs/既有專案導入練習2_2026-11-11.md`。ui-spec-reviewer 不動。
 
 ## 本次已執行的檢查
 - 兩個 skill 的 frontmatter 能解析；`metadata.version`、內文標題、README 表格、CHANGELOG 標題一致（3.1.0／1.1.0）。
-- 5 個候選各對到一處：導入模式（主 §2）、手動隱藏條件（tooling §4）、跨帳號（tooling §1）、機器可讀清單（主 §6＋tooling §2 讀法）、狀態檢查清單（主 §2 狀態矩陣）。
+- 7 個候選各對到一處：導入模式（主 §2）、手動隱藏條件（tooling §4）、跨帳號（tooling §1）、機器可讀清單（主 §6＋tooling §2 讀法）、狀態檢查清單（主 §2 狀態矩陣）、先讀檔內交接頁（主 §1＋§2 Record）、缺少分三層（主 §4＋§2 Whole classes missing）。
+- 本分支疊在 #70（`practice-note-round2`）之上；#70 先合併，本 PR 只剩自己的改動。
 - 新加段落不含客戶名、file key、節點 ID。
 - 主 Skill 的 §1、§6、§8 與新模式不衝突：§1 沒有紀錄時指向 §2；§6 公版起手與 §8 開案在導入模式下延後。
 
