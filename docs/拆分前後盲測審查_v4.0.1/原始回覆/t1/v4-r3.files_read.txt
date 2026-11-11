@@ -1,0 +1,3 @@
+skill_v4/skill/SKILL.md
+inputs/T1_list_screen.png
+skill_v4/skill/references/design-conventions.md

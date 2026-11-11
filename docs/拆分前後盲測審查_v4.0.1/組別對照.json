@@ -1,0 +1,26 @@
+{
+ "t1-quick-list-screen": {
+  "A": "v4-r2",
+  "B": "v4-r3",
+  "C": "v3-r3",
+  "D": "v3-r2",
+  "E": "v3-r1",
+  "F": "v4-r1"
+ },
+ "t8-discuss-first-delete-confirm": {
+  "A": "v4-r1",
+  "B": "v3-r3",
+  "C": "v4-r3",
+  "D": "v4-r2",
+  "E": "v3-r1",
+  "F": "v3-r2"
+ },
+ "t10-brand-amber-contrast": {
+  "A": "v3-r1",
+  "B": "v4-r2",
+  "C": "v3-r3",
+  "D": "v4-r1",
+  "E": "v4-r3",
+  "F": "v3-r2"
+ }
+}
