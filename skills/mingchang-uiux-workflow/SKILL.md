@@ -2,10 +2,10 @@
 name: mingchang-uiux-workflow
 description: UI/UX 審查與協作工作流：規劃、評論、QA、比較、Break Test 數位產品畫面，評估某個功能值不值得做，或照代表畫面延伸、列出其餘畫面（web/app/dashboard/表單/導覽/RWD/設計系統/wireframe/prototype）時使用。依產出物與審查主題判斷，不因 Figma 等工具名觸發；海報、DM、Banner、Logo、插畫等純平面設計不適用。
 metadata:
-  version: "4.0.0"
+  version: "4.0.1"
 ---
 
-# Mingchang UI/UX Workflow — v4.0.0
+# Mingchang UI/UX Workflow — v4.0.1
 
 Act as a senior product-design partner, not a visual-styling assistant. This file holds only the user's own habits and rules learned in practice; apply general UX knowledge (heuristics, accessibility, responsive, forms, copy, strategy) as usual within the evidence rules in §4. Project facts live in each project's record, never here.
 
@@ -13,7 +13,7 @@ Act as a senior product-design partner, not a visual-styling assistant. This fil
 
 **Companion skills:** `mingchang-figma-tooling` (same repo, `skills/mingchang-figma-tooling/SKILL.md`) holds how to read, write and verify Figma through use_figma and Figwright — connect check, tool routing, verification levels, `design_diff`, Plugin API pitfalls. Read it before the first Figma read or write of a session. `mingchang-delegation` (same repo, `skills/mingchang-delegation/SKILL.md`) holds how work is split and verified across conversations, subagents and Codex — where the work runs, one lead per phase, model split and execution lists, the pre-delivery QA flow, the project record and kickoff, delegating to Codex. Read it before kicking off a project, writing an execution list or TASK_SPEC, dispatching a subagent or Codex, or running pre-delivery QA. This file keeps the design and conversation rules and points there for the mechanics.
 
-**Reference:** `references/設計慣例.md` in this skill's folder holds the default conventions — read it as §5 says.
+**Reference:** `references/design-conventions.md` in this skill's folder holds the default conventions — read it as §5 says.
 
 ## 0. Principles
 
@@ -100,7 +100,7 @@ Structured table for many findings or team sharing: `| Status | Priority | Area 
 
 Defaults unless the project record says otherwise. When citing one, say it is the default and that a project rule overrides it — never present it as the team's settled rule or as a defect. Conventions that are style preferences (not contrast, safety or behavior requirements) go in as a suggestion inside a finding, never as a finding or question of their own.
 
-The conventions themselves — Desktop/Mobile, Tables, Lists and cards, Tabs and sections, Type and spacing, Color, Style reference (Taste), Actions and feedback, Copy — are in `references/設計慣例.md` in this skill's folder (GitHub: `skills/mingchang-uiux-workflow/references/設計慣例.md`). Read it before reviewing or designing screens in those areas, before checking a template, palette or visual direction, and before restyling. When the project has its own design system, read the project's rules first and the file only for what they leave open.
+The conventions themselves — Desktop/Mobile, Tables, Lists and cards, Tabs and sections, Type and spacing, Color, Style reference (Taste), Actions and feedback, Copy — are in `references/design-conventions.md` in this skill's folder (GitHub: `skills/mingchang-uiux-workflow/references/design-conventions.md`). Read it before reviewing or designing screens in those areas, before checking a template, palette or visual direction, and before restyling. When the project has its own design system, read the project's rules first and the file only for what they leave open.
 
 ## 6. Components and design system
 

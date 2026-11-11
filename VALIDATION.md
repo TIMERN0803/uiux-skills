@@ -1,3 +1,18 @@
+# 2026-11-11（v4.0.1）變更與檢查紀錄
+
+## 變更
+- mingchang-uiux-workflow：v4.0.0 → v4.0.1（參考檔改英文檔名，見 CHANGELOG）。description 與規則內容不變。
+
+## 本次已執行的檢查
+- `git mv` 改名，參考檔內容逐字不變；SKILL.md 兩處路徑都改到；repo 內除了 CHANGELOG／VALIDATION 舊條目，沒有剩下舊檔名。
+- 版本號三處一致（metadata、標題、README）。
+
+## 尚未驗證
+- 合併後打 tag `mingchang-uiux-workflow-v4.0.1`。
+- claude.ai 用 zip 上傳 v4.0.1，確認列表只剩一個 mingchang-uiux-workflow。
+
+---
+
 # 2026-11-11（mingchang-delegation v1.0.1）變更與檢查紀錄
 
 ## 變更
