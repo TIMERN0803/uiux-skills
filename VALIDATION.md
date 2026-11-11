@@ -1,3 +1,19 @@
+# 2026-11-11（mingchang-delegation v1.1.0）變更與檢查紀錄
+
+## 變更
+- mingchang-delegation：v1.0.1 → v1.1.0（§2 新增 Design review，見 CHANGELOG）。其他 skill 不動。description 不變。
+
+## 本次已執行的檢查
+- 依據兩個專案的證據：password-reset 測試（`design-workspace`）、過去專案單元回放（答案卷由獨立 agent 封存、lead 合併時未看、另一 agent 計分）。去識別紀錄在 `docs/設計評審試行_2026-11-11.md`。
+- 與 §1「Second review still goes to a different model family」不衝突：新段落寫明它不是 QA 的二次審查。
+- 版本號三處一致（metadata、標題、README）、CHANGELOG 已加。
+
+## 尚未驗證
+- 合併後打 tag `mingchang-delegation-v1.1.0`；claude.ai 的 delegation 卡片更新為 v1.1.0。
+- 第一個進行中的真實專案實際使用（回放測不到時程成本與使用者處理評審結果的負擔）。
+
+---
+
 # 2026-11-11（v4.0.2）變更與檢查紀錄
 
 ## 變更
