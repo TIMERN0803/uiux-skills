@@ -2,10 +2,10 @@
 name: mingchang-delegation
 description: 專案開案、派工與交付 QA：開新專案（建交接 repo、開案檢查、交接文件）、把 Figma 工作拆給子代理或 Codex（執行清單、TASK_SPEC）、決定 lead 與分工、跑交付前 QA 或驗收 Codex 的執行結果時使用。設計判斷與審查規則照 mingchang-uiux-workflow，Figma 讀寫做法照 mingchang-figma-tooling。
 metadata:
-  version: "1.0.1"
+  version: "1.1.0"
 ---
 
-# Mingchang Delegation — v1.0.1
+# Mingchang Delegation — v1.1.0
 
 How the user's UI/UX work is split, handed off and verified across conversations, subagents and Codex. Moved out of `mingchang-uiux-workflow` v3.1.0 (§1 Where the work runs, One lead per phase, Model split; §4 QA flow; §8; §11) in its v4.0.0. That file's rules apply here unchanged — evidence and priority (its §4), the disagreement rule (its §1 「When the spec, the current state and the rules disagree」), the library contract (its §6) — and `mingchang-figma-tooling` holds the Figma mechanics. Below, a bare §n points inside this file; 「main §n」 points to `mingchang-uiux-workflow`.
 
@@ -27,6 +27,14 @@ How the user's UI/UX work is split, handed off and verified across conversations
   - **Fixed parameters** (fileKey, page, section) go in a copy-paste code block; executors copy them, never retype.
 
 ## 2. QA flow
+
+**Design review** (during design — not a QA step and not the second review below). Two read-only reviewers with a clean context, run as Claude Code subagents (definitions in the template repo's `.claude/agents/`):
+- **Who:** `ux-reviewer` every time; `devils-advocate` only when the unit touches accounts, permissions, money, personal data or multi-user editing, or at the requirements review. In two projects UX found most accepted issues; the devil's advocate's unique finds were security, permission and edge-case issues.
+- **When:** after requirements are confirmed (requirements and unit details only), and after the representative screens, before extending (with screenshots). Optional once more after extension.
+- **Brief:** the same brief to both — files and task only, never the discussion or the lead's view. Reviewers can't open Figma: the lead saves the screens as screenshots first, and the brief requires reading every one and reporting how many were read; a partial read is noted in the merge.
+- **Output in two parts:** a main table of P0–P2, at most 15 items; P3 and speculative business questions go to an appendix for the PM, not into the decision table.
+- **Merge:** the lead merges into `tasks/<單元>/設計評審_<日期>.md`, spot-checks claims against Figma before listing them (reviewers misread screenshots), and asks the user to decide (main §1); adopted items go to `DECISIONS.md`.
+- Same-family reviewers are acceptable here because this challenges the design before it is settled; pre-delivery QA still takes its second review from a different family (§1 Where the work runs).
 
 **QA flow** (pre-delivery checks; each step uses a different checker from the one before):
 1. **Script check:** read-only scripts, one per Section, returning counts and node IDs (`mingchang-figma-tooling` §2).
