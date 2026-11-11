@@ -6,7 +6,7 @@
 
 | Skill | 版本 | 用途 | 誰使用 |
 |---|---|---|---|
-| [mingchang-uiux-workflow](skills/mingchang-uiux-workflow/SKILL.md) | **v4.0.1** | UI/UX 審查、畫面延伸、設計與對話協作規則；預設設計慣例在 [`references/design-conventions.md`](skills/mingchang-uiux-workflow/references/design-conventions.md)，需要時才讀 | Claude、Codex |
+| [mingchang-uiux-workflow](skills/mingchang-uiux-workflow/SKILL.md) | **v4.0.2** | UI/UX 審查、畫面延伸、設計與對話協作規則；預設設計慣例在 [`references/design-conventions.md`](skills/mingchang-uiux-workflow/references/design-conventions.md)，需要時才讀 | Claude、Codex |
 | [mingchang-delegation](skills/mingchang-delegation/SKILL.md) | **v1.0.1** | 開案與交接紀錄、lead 與分工、執行清單、交付前 QA 六步、委派 Codex 與驗收（v4.0.0 從主 Skill §1、§4、§8、§11 拆出） | Claude |
 | [mingchang-figma-tooling](skills/mingchang-figma-tooling/SKILL.md) | **v1.1.0** | Figma 讀寫執行：連線確認、Figwright／use_figma 工具分流、驗證層級與 design_diff、Plugin API 寫入陷阱（v3.0.0 從主 Skill §9、§10 拆出） | Claude、Codex |
 | [ui-spec-reviewer](skills/ui-spec-reviewer/SKILL.md) | **v1.1.2** | 獨立審查員：比對 PM Spec、Wireframe 與 UI，輸出可逐列決策的差異表 | Claude（Codex 不需要安裝，維持「執行者不自己驗收」） |

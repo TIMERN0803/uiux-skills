@@ -1,5 +1,13 @@
 # Changelog
 
+## mingchang-uiux-workflow v4.0.2 — 2026-11-11
+- 依拆分前後盲測（`docs/拆分前後盲測審查_v4.0.1/測試紀錄.md`）兩版共同的改進候選 E～G，使用者 2026-11-11 決定現在修：
+  - **§5（E）**：只引用問題相關的慣例，同一區塊的鄰近慣例不要順手搬進來，除非會改變答案（t8 回覆把手機圖示、提示句號等慣例帶進刪除確認的討論，4～5/6）。
+  - **§5（F）**：慣例本身不附理由，不要自己編理由（元件容量、行為）說成事實；要給理由就標明是推論或附來源（t8 六份都說 popconfirm「放不下」說明，Ant Design 5 的 Popconfirm 可以放第二行說明）。
+  - **§4（G）**：寫出的比值或量測要附算的數值（對比寫兩個色碼）；提出的新色碼附色碼與算過的對比；沒算的標成估計或不寫（t10 兩份沒給色碼就報近黑字對比，一份算錯）。
+- 題庫 T8 檢查點 2 改判法（待查事實直接問算通過），T8、T10 各加一個檢查點對應 E～G。
+- description 不變。
+
 ## mingchang-uiux-workflow v4.0.1 — 2026-11-11
 - 參考檔改英文檔名：`references/設計慣例.md` → `references/design-conventions.md`，內容不變。claude.ai 上傳 zip 時回「Zip file contains path with invalid characters」，中文路徑不能用。SKILL.md 兩處路徑、README、開工必讀同步改。
 - 舊版紀錄（v4.0.0 條目、VALIDATION）裡的舊檔名不改。

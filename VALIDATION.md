@@ -1,3 +1,19 @@
+# 2026-11-11（v4.0.2）變更與檢查紀錄
+
+## 變更
+- mingchang-uiux-workflow：v4.0.1 → v4.0.2（§4 加一句、§5 加兩句，見 CHANGELOG）。description、參考檔不動。其他 skill 不動。
+
+## 本次已執行的檢查
+- 版本號三處一致（metadata、標題、README）。
+- 三句都是加在既有段落後面，沒有刪改原句；`git diff` 只動 SKILL.md 的 4 行。
+
+## 尚未驗證
+- 合併後打 tag `mingchang-uiux-workflow-v4.0.2`。
+- claude.ai 用 zip 上傳 v4.0.2（含 references），Codex 重新安裝。
+- 下次盲測用題庫 T8 新檢查點 5、T10 新檢查點 4 確認 E～G 是否改善（這次沒有重跑）。
+
+---
+
 # 2026-11-11（v4.0.1）變更與檢查紀錄
 
 ## 變更
