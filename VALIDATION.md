@@ -1,3 +1,17 @@
+# 2026-11-11（mingchang-delegation v1.0.1）變更與檢查紀錄
+
+## 變更
+- mingchang-delegation：v1.0.0 → v1.0.1（§4 Contract 一句的指向，見 CHANGELOG）。主 Skill 參考檔兩處指向（版號不變）。其他 skill 不動。
+
+## 本次已執行的檢查
+- 拆分時搬移的句子裡，再找一次「this Skill／this file／above／below」這類相對指向：delegation 只有這一處（已修）；主 Skill 剩下的「this file」都還是指主 Skill；參考檔 Style reference 段有兩處，改成「SKILL.md 或 this file」。
+- 版本號三處一致（metadata、標題、README）、CHANGELOG 已加。
+
+## 尚未驗證
+- 合併後打 tag `mingchang-delegation-v1.0.1`；claude.ai 的 delegation 卡片以 v1.0.1 建立。
+
+---
+
 # 2026-11-11（v4.0.0／mingchang-delegation v1.0.0／ui-spec-reviewer v1.1.2）變更與檢查紀錄
 
 ## 變更

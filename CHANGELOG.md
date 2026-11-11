@@ -1,5 +1,9 @@
 # Changelog
 
+## mingchang-delegation v1.0.1 — 2026-11-11
+- §4 Contract：「Codex reads this Skill」改成「Codex reads `mingchang-uiux-workflow`」。原句在主 Skill 時 this Skill 指主 Skill，v4.0.0 搬進 delegation 後指向變了（Codex 執行時讀的是主 Skill 與 figma-tooling，不需要 delegation）。上傳 claude.ai 前重讀時發現。
+- 同一個 PR：主 Skill 的 `references/設計慣例.md` Style reference 段兩處「this file」補上 SKILL.md（原本指整個主 Skill，搬到參考檔後只剩慣例本身）。主 Skill 版號不變（參考檔不帶版號）。
+
 ## mingchang-uiux-workflow v4.0.0 — 2026-11-11
 - **拆分**（依工作流第三方評估報告 https://claude.ai/artifact/TW6futVgRWc1Krh4yq7UxL 的建議，使用者 2026-11-11 決定現在拆）：主 Skill 只留設計判斷與對話協作規則，約 11,200 → 6,500 tokens（字元數 43,222 → 25,136）。
   - §1 的 Where the work runs、One lead per phase、Model split（含 Route by work type、Verify premises、Decision table → list、Fixed parameters）、§4 QA flow 六步、§8 Project record、§11 Delegating to Codex → 新 skill `mingchang-delegation` v1.0.0（§1～§4），原文搬移，只改章節指向。
