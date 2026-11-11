@@ -1,5 +1,9 @@
 # Changelog
 
+## mingchang-uiux-workflow v4.0.1 — 2026-11-11
+- 參考檔改英文檔名：`references/設計慣例.md` → `references/design-conventions.md`，內容不變。claude.ai 上傳 zip 時回「Zip file contains path with invalid characters」，中文路徑不能用。SKILL.md 兩處路徑、README、開工必讀同步改。
+- 舊版紀錄（v4.0.0 條目、VALIDATION）裡的舊檔名不改。
+
 ## mingchang-delegation v1.0.1 — 2026-11-11
 - §4 Contract：「Codex reads this Skill」改成「Codex reads `mingchang-uiux-workflow`」。原句在主 Skill 時 this Skill 指主 Skill，v4.0.0 搬進 delegation 後指向變了（Codex 執行時讀的是主 Skill 與 figma-tooling，不需要 delegation）。上傳 claude.ai 前重讀時發現。
 - 同一個 PR：主 Skill 的 `references/設計慣例.md` Style reference 段兩處「this file」補上 SKILL.md（原本指整個主 Skill，搬到參考檔後只剩慣例本身）。主 Skill 版號不變（參考檔不帶版號）。
