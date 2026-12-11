@@ -7,7 +7,8 @@
 | Skill | 版本 | 用途 | 誰使用 |
 |---|---|---|---|
 | [mingchang-uiux-workflow](skills/mingchang-uiux-workflow/SKILL.md) | **v4.0.2** | UI/UX 審查、畫面延伸、設計與對話協作規則；預設設計慣例在 [`references/design-conventions.md`](skills/mingchang-uiux-workflow/references/design-conventions.md)，需要時才讀 | Claude、Codex |
-| [mingchang-delegation](skills/mingchang-delegation/SKILL.md) | **v1.1.0** | 開案與交接紀錄、lead 與分工、執行清單、交付前 QA 六步、委派 Codex 與驗收（v4.0.0 從主 Skill §1、§4、§8、§11 拆出） | Claude |
+| [mingchang-delegation](skills/mingchang-delegation/SKILL.md) | **v2.0.0** | 派工與交付 QA：寫 TASK 規格交給 Antigravity（或其他 AI）實作、Claude 審查、元件 PR 與 prototype 驗收、分工與 lead、開案紀錄；公司 repo 裡公司 skill 與規範優先（v2.0.0 起全文繁中、不再寫 Figma／Codex） | Claude |
+| [mingchang-legacy-research](skills/mingchang-legacy-research/SKILL.md) | **v0.1.2** | 既有系統研究：改版前研究舊系統、整理 As-Is、列疑問、提出 To-Be 候選交給有權責的人決定；只放方法，不放公司資料 | Claude |
 | [mingchang-figma-tooling](skills/mingchang-figma-tooling/SKILL.md) | **v1.1.0** | Figma 讀寫執行：連線確認、Figwright／use_figma 工具分流、驗證層級與 design_diff、Plugin API 寫入陷阱（v3.0.0 從主 Skill §9、§10 拆出） | Claude、Codex |
 | [ui-spec-reviewer](skills/ui-spec-reviewer/SKILL.md) | **v1.1.2** | 獨立審查員：比對 PM Spec、Wireframe 與 UI，輸出可逐列決策的差異表 | Claude（Codex 不需要安裝，維持「執行者不自己驗收」） |
 
@@ -17,7 +18,7 @@
 
 ## 更新 claude.ai
 
-`mingchang-figma-tooling`、`mingchang-delegation`、`ui-spec-reviewer` 照舊：把 `SKILL.md` 內容存成 claude.ai 的 Skill（name 與 description 會從開頭的 frontmatter 讀取）。`mingchang-uiux-workflow` v4.0.0 起多了 `references/` 資料夾，改成把整個 `skills/mingchang-uiux-workflow/` 資料夾壓成 zip 上傳，參考檔才會一起帶到。主 Skill、figma-tooling、delegation 三個都要存（v4.0.0 起）。
+`mingchang-figma-tooling`、`mingchang-delegation`、`ui-spec-reviewer` 照舊：把 `SKILL.md` 內容存成 claude.ai 的 Skill（name 與 description 會從開頭的 frontmatter 讀取）。`mingchang-uiux-workflow` v4.0.0 起多了 `references/` 資料夾，改成把整個 `skills/mingchang-uiux-workflow/` 資料夾壓成 zip 上傳，參考檔才會一起帶到。主 Skill、figma-tooling、delegation 三個都要存（v4.0.0 起）。`mingchang-legacy-research` 跟 delegation 一樣存 `SKILL.md` 內容（2026-12-11 起）。
 
 ## 在另一台電腦安裝（Codex）
 

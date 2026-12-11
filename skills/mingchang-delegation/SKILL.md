@@ -1,75 +1,99 @@
 ---
 name: mingchang-delegation
-description: 專案開案、派工與交付 QA：開新專案（建交接 repo、開案檢查、交接文件）、把 Figma 工作拆給子代理或 Codex（執行清單、TASK_SPEC）、決定 lead 與分工、跑交付前 QA 或驗收 Codex 的執行結果時使用。設計判斷與審查規則照 mingchang-uiux-workflow，Figma 讀寫做法照 mingchang-figma-tooling。
+description: 派工與交付 QA：把元件需求或 prototype 寫成 TASK 規格交給 Antigravity（或其他 AI）實作、由 Claude 審查實作結果、元件 PR 或 prototype 交付前驗收、決定分工與 lead、開新專案的紀錄時使用。設計判斷與審查規則照 mingchang-uiux-workflow；在公司 repo 工作時，公司 skill 與規範優先。
 metadata:
-  version: "1.1.0"
+  version: "2.0.0"
 ---
 
-# Mingchang Delegation — v1.1.0
+# Mingchang Delegation — v2.0.0
 
-How the user's UI/UX work is split, handed off and verified across conversations, subagents and Codex. Moved out of `mingchang-uiux-workflow` v3.1.0 (§1 Where the work runs, One lead per phase, Model split; §4 QA flow; §8; §11) in its v4.0.0. That file's rules apply here unchanged — evidence and priority (its §4), the disagreement rule (its §1 「When the spec, the current state and the rules disagree」), the library contract (its §6) — and `mingchang-figma-tooling` holds the Figma mechanics. Below, a bare §n points inside this file; 「main §n」 points to `mingchang-uiux-workflow`.
+把工作拆成「寫 TASK 規格 → AI 實作 → Claude 審查 → 使用者用決策卡決定 → 記錄 → 驗收」，讓實作和審查由不同的人或模型負責，使用者只做決定。`mingchang-uiux-workflow` 的規則照樣適用：證據與優先序（其 §4）、規格與現況不一致時的處理（其 §1 「When the spec, the current state and the rules disagree」）、元件庫契約（其 §6）。下文的 §n 指本檔；「main §n」指 `mingchang-uiux-workflow`。
 
-**Canonical copy:** GitHub `TIMERN0803/mingchang-uiux-workflow` (`skills/mingchang-delegation/SKILL.md`). claude.ai is saved from it; the version appears in `metadata.version`, this title, CHANGELOG and the git tag, all four the same. Project repos hold no copy or excerpt.
+**Canonical copy:** GitHub `TIMERN0803/mingchang-uiux-workflow`（`skills/mingchang-delegation/SKILL.md`）。claude.ai 版本由它存入；`metadata.version`、本標題、CHANGELOG、git tag 四者版本一致。專案 repo 不放副本或摘錄。
 
-## 1. Splitting the work
+**用語：** 「prototype」指用 AI 搭配公司 Storybook 元件產出的 HTML 或其他可操作形式，不是 Figma prototype。「實作者」預設是 Antigravity；「審查者」預設是 Claude。
 
-- **Where the work runs.** Design discussion and representative screens: Claude app. Execution lists and QA: Claude Code, with subagents for checking and execution so the user doesn't relay prompts between threads; independent sections can run in parallel. Second review still goes to a different model family (§2 QA flow), never a same-family subagent.
-- **One lead per phase.** One conversation is the lead for each phase; only it writes decisions, reports, rule docs and the record. Other conversations and subagents write only their own files (REVIEW, EXEC_LOG) or hand conclusions to the lead. Parallel executors split by Section and each list names the Sections not to touch. Changing lead: the old lead commits, pushes and writes one handover line; the new lead pulls first. Two conversations got different answers from the user → the lead stops and asks.
-- **Model split.** Opus (or Fable) plans and verifies: reads the current state, makes the judgment calls, and writes what to execute as an execution list in the project repo (`tasks/<任務>/執行清單_<執行者>.md`); it also writes Codex's TASK_SPEC, and verifies after execution (§2 QA flow step 6). Sonnet (a subagent, or a new conversation) only follows the execution list, never continuing the planning thread. Each list item gives node ID, how to get the node, current value, target value, and how to read it back; anything that needs the user's answer first is marked 「沒回覆就不做」; if the current state doesn't match the list, that item goes back to Opus under main §1 「When the spec, the current state and the rules disagree」. Codex takes only settled-rule, high-volume batches (§4).
-  - **Route by work type.** New-scenario screens built by restructuring a base (adding rows, hiding blocks, adding a card, new data) → Opus does them directly. Sonnet and Codex take extensions of an approved representative screen and settled-rule batches. If a delegated item stops twice for missing premises, Opus finishes it directly instead of another relay.
-  - **Verify premises before handing off.** Before writing the list, Opus reads every base node it relies on — structure, sample data, real layer names, whether an instance is nested — and writes only premises it checked. Point to node IDs, not names (unnamed frames can't be found by name). State explicitly which structural edits the copy may take (duplicate a row, hide a block, switch a top-level instance's state). Components or variants Opus created or changed for the list are checked on one screen instance first (`mingchang-figma-tooling` §4 read-back). Every item also states:
-    - **How to get the node.** Say how to reach each node — children of hidden layers inside instances can't be fetched by ID (`mingchang-figma-tooling` §4 Finding nodes).
-    - **Counting scope** for any number: which pages and sections, whether Archive and copy sections count. For record counts shown on screens, which count is meant (total, loaded, shown as sample, valid, per group; cancelled included or not); a count label is not always the visible row count.
-    - **Dependencies.** Whether the source screen is approved — a trial edit still awaiting the user is never a copy source for other screens. Which items wait on an open decision (「沒回覆就不做」). Which main components or variables the item touches that another list also touches: Sections sharing a master are not independent, so the shared master gets one owner and the other list leaves it alone. When a base changes after dispatch, which items must be re-checked.
-    - **Append or replace** for any text field (descriptions, notes); for replace, quote the old text and say which information must survive.
-    - Before handing over, run one read-only script that checks every item's premises (node exists, current value matches); hand over only when all pass.
-  - **Decision table → list, 0 missing.** The decision table has 負責人／清單編號 columns. After splitting into lists, the lead checks each adopted row maps to a list item; dispatch only at 0 missing.
-  - **Fixed parameters** (fileKey, page, section) go in a copy-paste code block; executors copy them, never retype.
+## 0. 原則
 
-## 2. QA flow
+- **公司規範優先。** 在公司 repo 或公司專案工作時，公司的 skill（例如 `/ds-add-component`、`/proto-to-storybook`）、元件規格文件（例如 `COMPONENTS.md`）、PR 範本與 CI 設定優先於本檔。本檔只管它們沒管到的部分：怎麼拆工、怎麼寫 TASK、怎麼審查、怎麼驗收和記錄。兩者衝突時照公司的做，在紀錄註明差異。
+- **不杜撰。** 檢查指令、檔名、規範條文都以 repo 內實際存在的內容為準（`package.json` scripts、CI 設定、規格文件）。找不到就問使用者或列為待確認，不自己編。
+- **公司資料不出公司。** 含公司資料的 TASK、審查紀錄、決策紀錄只放在公司允許的位置（本機或公司 Bitbucket／Jira），不放個人 GitHub、雲端或本 skill。
+- **實作和審查分開，使用者做決定。** 實作者不自己驗收；審查者不默默改掉問題；需要判斷的事交給使用者用決策卡（選擇題，main §1）決定。
 
-**Design review** (during design — not a QA step and not the second review below). Two read-only reviewers with a clean context, run as Claude Code subagents (definitions in the template repo's `.claude/agents/`):
-- **Who:** `ux-reviewer` every time; `devils-advocate` only when the unit touches accounts, permissions, money, personal data or multi-user editing, or at the requirements review. In two projects UX found most accepted issues; the devil's advocate's unique finds were security, permission and edge-case issues.
-- **When:** after requirements are confirmed (requirements and unit details only), and after the representative screens, before extending (with screenshots). Optional once more after extension.
-- **Brief:** the same brief to both — files and task only, never the discussion or the lead's view. Reviewers can't open Figma: the lead saves the screens as screenshots first, and the brief requires reading every one and reporting how many were read; a partial read is noted in the merge.
-- **Output in two parts:** a main table of P0–P2, at most 15 items; P3 and speculative business questions go to an appendix for the PM, not into the decision table.
-- **Merge:** the lead merges into `tasks/<單元>/設計評審_<日期>.md`, spot-checks claims against Figma before listing them (reviewers misread screenshots), and asks the user to decide (main §1); adopted items go to `DECISIONS.md`.
-- Same-family reviewers are acceptable here because this challenges the design before it is settled; pre-delivery QA still takes its second review from a different family (§1 Where the work runs).
+## 1. 分工
 
-**QA flow** (pre-delivery checks; each step uses a different checker from the one before):
-1. **Script check:** read-only scripts, one per Section, returning counts and node IDs (`mingchang-figma-tooling` §2).
-2. **Second review by a different model family** (Codex read-only, or a model not below the checker's level), given the relevant decision and unit-detail excerpts; saved as `REVIEW_<批>.md`, never edited into the report.
-3. **Lead spot-check with a different tool:** every A/B finding and every "missing / not found" claim.
-4. **Only then ask the user to decide** (multiple choice, main §1).
-5. **Fix.**
-6. **Verify with a different tool than the writer used** — the lead's own fixes included.
-Log start/end time and tool-call counts per batch.
+- **一個階段一個 lead。** 每個階段只有一個對話是 lead，只有它寫決策、報告、規格與紀錄。其他對話和子代理只寫自己的檔案（REVIEW、實作回報）或把結論交給 lead。平行的實作者依檔案或元件切分，每份 TASK 寫明不能碰的範圍；共用的檔案（例如同一個 token 檔、共用元件）只給一個負責人。換 lead 時，舊 lead 寫一行交接，新 lead 先讀紀錄。兩個對話從使用者得到不同答案時，lead 停下來問。
+- **誰做什麼。**
+  - Claude（Opus／Fable 等級）：讀現況、做判斷、寫 TASK、審查、驗收。子代理只做唯讀檢查或照清單執行，不接續規劃。
+  - Antigravity：照 TASK 實作，回報變更與檢查結果。
+  - 使用者：決定、做最終確認、發 PR。
+  - 預設不讓 Claude 直接改實作。驗收時發現的小問題，退回實作者，或由使用者決定是否讓 Claude 直接改；Claude 改的部分一樣要重跑自動檢查，並記在驗收紀錄。
+- **依工作類型分流。** 需要判斷、新情境、規格條件很多的工作，先由 Claude 和使用者把判斷做完，再寫 TASK。規則已定、重複多處的修改才整批交出去。同一項連續兩次因為前提不足退回，就停下來重寫規格或改由使用者決定，不再轉手第三次。
+- **交出前先確認前提。** 寫 TASK 前，讀過它依賴的每個檔案、元件、story 與規格段落，只寫自己確認過的前提；指出檔案路徑與元件名稱，不只寫描述。另外寫明：
+  - **依賴：** 依據的決策是否已經確認（試做中、使用者還沒同意的成果不能當其他項的範本）；哪些項目要等待決定（標「沒回覆就不做」）；和其他 TASK 共用的檔案由誰負責。
+  - **追加或取代：** 文件或說明文字是追加還是取代；取代時引用舊文字，寫明哪些資訊要保留。
+  - **數量範圍：** 任何數字都寫明計算範圍（哪些元件、哪些狀態、是否含已棄用的）。
+- **決策表 → TASK，0 遺漏。** 決策表有 負責人／TASK 編號 欄。拆成 TASK 後，lead 逐列確認每個採用的決策都對應到 TASK 的某一項，0 遺漏才派工。
+- **固定參數放 code block。** 路徑、分支名稱、指令放在可複製的 code block，實作者複製，不重打。
 
-## 3. Project record (new project)
+## 2. 交付前 QA 流程
 
-**The project's git repo is the only canonical record**, created from the template repo `TIMERN0803/codex-handoff-template` (if the template is unavailable, say so and ask before copying another project's repo). The Claude Project holds just one pointer file (`開工必讀_repo位置.md`: repo location and how to start). Memory keeps pointers only (repo, Figma key, current phase), never rules. Execution lists, QA scopes, reports and reviews live in `tasks/`; Claude Docs is only for human-facing summaries.
+每一步的檢查者都和前一步不同：
 
-**Kickoff:** create the repo from the template, run its first-setup script, fill the status card, and tick every item of `docs/開案檢查清單.md` before building the first component (sources and priority, term table, breakpoints, mobile dialogs and validation timing, implementation-dependent blocks, copy sections, Figma from the template, library contract, token completeness, remote-component scan = 0, roles and single lead, connect check, QA rhythm, usage budget).
+1. **自動檢查：** 跑 repo 實際設定的檢查指令並保留輸出。公司 Storybook repo 常見的項目（以實際設定為準）：型別檢查（vue-tsc 0 error）、Storybook 開啟後 console 0 error、a11y 外掛無新違規、單元與元件測試（Vitest）、E2E（Playwright）、視覺回歸（Chromatic）。不要只採信實作者的回報，自己重跑或請使用者貼輸出。
+2. **Claude 審查：** 依 §4 「審查」的做法，對照 TASK 與規格文件審 diff，寫成 `REVIEW_<批>.md`，不改進報告本文。
+3. **畫面與手動檢查：** 在 Storybook 或 prototype 實際操作：每個狀態都看得到、鍵盤操作、焦點、標籤與讀屏文字。a11y 外掛只能抓規則型問題，語意與鍵盤要人看。
+4. **使用者用決策卡決定**（main §1）。
+5. **修正。**
+6. **再驗：** 只驗上一輪的修正有沒有到位，並重跑步驟 1；不在再驗時找新問題，新發現另列下一批。Claude 自己改的部分也一樣。
 
-Three documents, user's language, facts only:
-- `docs/交接.md` — rules and current state, target ≤ 25k characters. Opens with a status card of ≤ 15 lines: 更新、階段與 lead、進度、下一步、待決定數、Skill 版本、Figma 頁面、工具狀態、repo 最後 push、閱讀順序. Body:
-  1. 專案與來源（產品、角色、Figma file／頁面 ID、需求來源）＋判斷優先序＋用語表
-  2. 本專案的工作方式差異（只寫和本檔不同或專案特有的）
-  3. 已確認的設計規則（尺寸、色彩語意、特有樣式）
-  4. 待確認（待 PM 以 comment 註記／待使用者）
-  5. 本檔案特有的操作備忘 — general Plugin API and tool lessons go to `mingchang-figma-tooling` (main §1 Learn at the end of a phase), not into the record.
-- `docs/索引.md` — component index (用途｜節點｜重點), variables, unit status (section, representative screen IDs, scenarios, sample data); read on demand. Unit details also live in the repo so Codex and reviewers can read them.
-- `DECISIONS.md` — one line per decision with scope and date; newest first within each category; superseded lines move to a 「歷史」 section at the end. It overrides other documents when they conflict.
+每批記開始與結束時間、來回輪數。
 
-QA reports follow 結論 → 總表 → 各節 → 待辦 with a coverage line at the top; at closing, open items move to the handoff doc and the report is marked 封存.
+**元件 PR 驗收清單**（依公司規範補齊，以公司清單為準）：
+- 規格文件（例如 `COMPONENTS.md`）有對應條目，實作與條目一致；新增或修改元件照公司 skill（例如 `/ds-add-component`）的步驟。
+- 沒有寫死色值或尺寸，全部用 token（例如 `tokens.css` 的變數）或既有的 Tailwind 設定。
+- 每個狀態與變體都有 story；互動狀態（hover、focus、disabled、loading、error 等，依規格）都看得到。
+- 步驟 1 的自動檢查全過，或差異已由使用者決定接受。
+- 只改了 TASK 範圍內的檔案；沒有新增依賴（除非 TASK 寫明已同意）；沒有略過或停用測試。
+- PR 描述照公司範本；寫明依據（Jira 單、規格段落、決策）與驗證方式。
 
-## 4. Delegating execution to Codex
+**Prototype 驗收清單：**
+- 只用公司 Storybook 已有的元件與 token；缺的元件列成元件需求，不在 prototype 裡另做一套。
+- 流程對得上 Jira 需求與已決定的 To-Be；還沒決定的部分標成候選，不當成定案。
+- 主要情境、空狀態、錯誤、載入都有呈現（依需求範圍）。
+- 開啟後 console 0 error；若要轉成 story，照公司 skill（例如 `/proto-to-storybook`）。
 
-The user also runs Codex CLI (ChatGPT plan) with Figwright on the same Mac. Claude plans and verifies; Codex executes. Delegate only where it pays off.
+## 3. 專案紀錄
 
-- **Route per task and state the route in the inventory list** (直接做／交給 Codex／拆分), for the user to confirm. Do it directly when there are judgment questions, new scenarios or layout changes, or the spec would need many conditions. Delegate when the rule is settled and one change repeats across many nodes (≈10+), or the user wants it to run while away. Mixed → split: Claude keeps the judgment parts, Codex gets the mechanical batch. Claude can't see the user's remaining usage; when the user says usage is tight, lean toward Codex. A small, judgment-heavy unit is faster done directly: the spec, relays and fix rounds cost more than execution saves.
-- **Contract** (the project's git repo, from the template — §3): `AGENTS.md` (role, reading order, rules), `docs/` and `DECISIONS.md` (the canonical record), `tasks/<task>/TASK_SPEC.md`, `EXEC_LOG.md`. Codex reads `mingchang-uiux-workflow` and `mingchang-figma-tooling` from the GitHub canonical files and logs the versions it read; the project repo keeps no copy or excerpt. Claude alone maintains AGENTS, docs and specs; Codex writes only EXEC_LOG. Claude puts the next instruction in `NEXT_PROMPT.md` (emptied when nothing is pending) and the user double-clicks a `.command` launcher instead of typing. Codex can't see Claude Projects, memory or past chats. Tools named in TASK_SPEC override AGENTS defaults; every spec says so explicitly, so the executor doesn't fall back to the AGENTS default tool.
-- **Spec:** per item give the fields §1 Model split lists (node ID, how to get it, current state, target, how to read it back), plus the basis and an out-of-scope list. Every TASK_SPEC also fills: tools for this task (overriding AGENTS), the trial item run before the batch, the tool used for verification, a parameter cheat-sheet for those tools, and the decision and unit-detail excerpts the task depends on (Codex can't read the Claude Project). Desktop and Mobile in separate columns — titles, backgrounds and token choices often differ. Name a reference screen for new layouts. Split into stages and stop after the representative change.
-- **Codex as reviewer** (§2 QA flow step 2): read-only, given the report plus the decision and unit-detail excerpts; writes `REVIEW_<批>.md` only.
-- **Judgment calls are reported, not absorbed.** When a spec value conflicts with a rule or the reference, Codex follows main §1 「When the spec, the current state and the rules disagree」 like any executor.
-- **Verify independently:** screenshot the changed screens next to the reference, re-read bindings of new layers with the other tool (§2 QA flow step 6; `mingchang-figma-tooling` §2: Figwright binding needs outside proof), check nothing outside scope and no docs changed; don't accept EXEC_LOG at face value. Write results under the spec's 驗收紀錄; each fix round gets numbered items. Small fixes found during verification that a few use_figma script calls can complete: Claude fixes them directly and logs them in 驗收紀錄 instead of opening another Codex round.
+- **公司專案：** 紀錄放公司允許的位置（本機 repo、公司 Bitbucket、Jira），不從個人 template 建 repo、不推個人 GitHub。專案已有 Decision Log、CHANGELOG、PROJECT-STATUS 之類的檔案就用它的，不另建一套。
+- **個人專案：** 可以從 template repo `TIMERN0803/codex-handoff-template` 建（拿不到就說，先問再複製其他專案）。
+- 不論哪種，紀錄至少要有：
+  - **狀態卡**（≤ 15 行）：更新日期、階段與 lead、進度、下一步、待決定數、Skill 版本、閱讀順序。
+  - **決策紀錄**：一個決定一行，寫範圍與日期；新的在前；被取代的移到最後的「歷史」。和其他文件衝突時以它為準。
+  - **任務資料夾**：`tasks/<任務>/` 放 TASK、實作回報、REVIEW、驗收紀錄。
+- QA 報告順序：結論 → 總表 → 各節 → 待辦，最上面寫涵蓋範圍。結案時，未完成項目移到狀態卡或交接文件，報告標「封存」。
+- Memory 只放指標（紀錄位置、目前階段），不放規則或公司內容。
+
+## 4. 交給 Antigravity 實作與 Claude 審查
+
+**TASK 規格**（`tasks/<任務>/TASK.md`），每份都寫：
+1. **目標與依據：** 一兩句說要做什麼；依據的 Jira 單、規格段落、決策編號。
+2. **範圍：** 要改的檔案與元件；**不做**的事（非目標）。
+3. **界線：**
+   - 一定做：照公司 skill 的步驟、用 token、每個狀態寫 story、完成後跑驗證指令。
+   - 先問：新增依賴、改共用檔案、改規格文件、範圍外的修改。
+   - 不做：寫死色值或尺寸、略過或停用測試、改範圍外檔案、把公司資料放到公司以外的地方。
+4. **驗收標準：** 每條可檢查、一條一個行為，並寫用什麼檢查（指令、story、手動步驟）。沒有檢查方式的就改寫，或移到非目標。
+5. **驗證指令：** 從 repo 實際設定複製，放 code block。
+6. **分段：** 先做一個代表項（例如一個狀態或一個元件），停下來等審查，通過再做其餘。
+7. **待決定項：** 標「沒回覆就不做」。
+8. **回報格式：** 改了哪些檔案、每條驗收標準的結果（逐條對照，列出沒達成的）、指令輸出、畫面截圖或錄影（Antigravity 的 walkthrough 或 browser recording 可用）。
+
+**判斷要回報，不自己吸收。** 規格和規則或現況衝突時，實作者停下來回報，照 main §1 處理。
+
+**審查**（Claude，寫成 `REVIEW_<批>.md`）：
+- 只審這次的 diff 與直接相關的程式，不要求新功能、新依賴或新測試架構。
+- 每個問題寫 檔案:行號、問題、原因、建議修法。分三級：**必修**（違反規格、公司紅線或驗收標準，擋交付）、**應修**（會造成問題，預設擋交付，使用者可決定放行）、**建議**（不擋）。
+- 說「缺少」或「沒用到」之前，先搜尋確認；說違反規範前，引用規範原文出處。只是風格偏好的不列。
+- 結論寫：可交付／修正後可交付／不可交付，附一句理由。只有必修與應修影響結論。
+- 驗收結果寫在 TASK 的「驗收紀錄」，每輪修正逐項編號。
