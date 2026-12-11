@@ -1,3 +1,21 @@
+# 2026-12-11（mingchang-delegation v2.0.0＋mingchang-legacy-research v0.1.2）變更與檢查紀錄
+
+## 變更
+- mingchang-delegation：v1.1.0 → v2.0.0；新增 mingchang-legacy-research v0.1.2（見 CHANGELOG）。兩份都是把 claude.ai 上已存的版本同步回正本。其他 skill 不動（mingchang-uiux-workflow 與 claude.ai 版本逐字相同）。
+
+## 本次已執行的檢查
+- 兩份 SKILL.md 的內文（frontmatter 以下）與 claude.ai 同步下來的版本逐字相同（`diff` 無差異）；frontmatter 照 repo 慣例補 `metadata.version`，YAML 可解析。
+- 版本號三處一致（metadata、標題、README）、CHANGELOG 已加。
+- 不含公司或客戶資料：只有方法與一般工具名（Jira、Bitbucket、Storybook），沒有公司名、專案名或內部資料。
+
+## 尚未驗證
+- 合併後打 tag `mingchang-delegation-v2.0.0`、`mingchang-legacy-research-v0.1.2`。
+- claude.ai 不用重存（內文已相同）；之後改 skill 一律先改 repo。
+- mingchang-uiux-workflow §11 標題仍寫 Codex，另開 PR 修。
+- legacy-research 自動觸發尚未測。
+
+---
+
 # 2026-11-11（mingchang-delegation v1.1.0）變更與檢查紀錄
 
 ## 變更

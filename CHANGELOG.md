@@ -1,5 +1,17 @@
 # Changelog
 
+## mingchang-legacy-research v0.1.2 — 2026-12-11
+- 新 skill，同步 claude.ai 上已存的 v0.1.2（內文逐字照 claude.ai 版本，只補 `metadata.version`）。v0.1.0、v0.1.1 只存在 claude.ai，沒有進 repo。
+- 內容：研究既有系統，As-Is 與 To-Be 分開記錄；來源標記 M 手冊、U 實機、O 待釐清、H 推測或候選，公司 AI 與同事的回答寫來源＋日期；只放方法，公司資料不進本 skill 或個人 repo。
+- 測試（虛構盤點系統，有／無 skill 各 3 題）效果明顯；自動觸發尚未測。
+
+## mingchang-delegation v2.0.0 — 2026-12-11
+- 同步 claude.ai 上已存的 v2.0.0（內文逐字照 claude.ai 版本，只補 `metadata.version`）。
+- **重大改版**：全文改繁中；拿掉 Figma 與 Codex 的派工內容，改成「寫 TASK 規格 → Antigravity（或其他 AI）實作 → Claude 審查 → 使用者用決策卡決定 → 記錄 → 驗收」；新增元件 PR 與 prototype（AI＋公司 Storybook 元件產出的 HTML 等，不是 Figma prototype）的驗收清單；在公司 repo 工作時公司 skill 與規範優先；公司專案紀錄放公司允許的位置，不從個人 template 建 repo。
+- §1～§4 編號保留，主 Skill 的指向仍對得上（§4 改為 Antigravity）。主 Skill §11 標題仍寫 Codex，另一個 PR 處理。
+- description 改寫（觸發情境改成 TASK 規格、Antigravity、元件 PR、prototype 驗收）。
+- 虛構 Badge 測試：有 skill 不編造檢查指令、分級審查、prototype 不走 Figma；無 skill 建議先做 Figma 低保真並誤用公司的 prototype skill。
+
 ## mingchang-delegation v1.1.0 — 2026-11-11
 - **§2 新增 Design review**（設計評審，QA 之前、設計期間；不是 QA 第 2 步的二次審查）：`ux-reviewer` 每次都跑，`devils-advocate` 只在帳號、權限、金流、個資、多人編輯的單元或需求評審時跑；時機（需求確認後、代表畫面完成後延伸前）；同一份派工單、不附討論；截圖逐張看並回報張數；輸出分兩段（主表 P0–P2 最多 15 項，P3 與推測性業務問題放附錄）；lead 合併前對照 Figma 抽查；同家族評審在這裡可以，交付前 QA 仍照 §1 用不同家族。
 - 依據兩個專案（使用者 2026-11-11 決定收）：password-reset 測試專案兩輪（抓到 16、19 項 lead 沒想到的問題）；過去專案單元的回放驗證（設計輪需求規則類 5/5 命中，整體命中 60%（部分算半 66%）、0 誤報；UX 獨有命中 6、DA 0）。紀錄見 `docs/設計評審試行_2026-11-11.md`。
