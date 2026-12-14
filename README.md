@@ -6,7 +6,7 @@
 
 | Skill | 版本 | 用途 | 誰使用 |
 |---|---|---|---|
-| [uiux-workflow](skills/uiux-workflow/SKILL.md) | **v5.0.0** | UI/UX 審查與協作：流程分析、畫面與 prototype（AI＋公司 Storybook 元件）審查、元件需求、畫面延伸、設計與對話協作規則（v5.0.0 起全文繁中、單一檔案、不再寫 Figma） | Claude |
+| [uiux-workflow](skills/uiux-workflow/SKILL.md) | **v5.0.1** | UI/UX 審查與協作：流程分析、畫面與 prototype（AI＋公司 Storybook 元件）審查、元件需求、畫面延伸、設計與對話協作規則（v5.0.0 起全文繁中、單一檔案、不再寫 Figma） | Claude |
 | [delegation](skills/delegation/SKILL.md) | **v2.0.1** | 派工與交付 QA：寫 TASK 規格交給 Antigravity（或其他 AI）實作、Claude 審查、元件 PR 與 prototype 驗收、分工與 lead、開案紀錄；公司 repo 裡公司 skill 與規範優先 | Claude |
 | [legacy-research](skills/legacy-research/SKILL.md) | **v0.1.3** | 既有系統研究：改版前研究舊系統、整理 As-Is、列疑問、提出 To-Be 候選交給有權責的人決定；只放方法，不放公司資料 | Claude |
 | [ui-spec-reviewer](skills/ui-spec-reviewer/SKILL.md) | **v1.1.2** | 獨立審查員：比對 PM Spec、Wireframe 與 UI，輸出可逐列決策的差異表（內文仍引用舊 skill 名稱，2027-01-07 前改版時一併更新） | Claude |

@@ -1,5 +1,10 @@
 # Changelog
 
+## uiux-workflow v5.0.1 — 2026-12-14
+- 開頭「用語」的 prototype 補一句：預設情境是「產品端拼頁面」（用已安裝的既有元件呈現畫面展示），不是重現成 Storybook Example；照公司對應的 skill（例如 `/proto-to-page`）與它的規範，使用者另外說明才改。
+- §9 補一句：TASK 的產出路徑預設是產品端拼頁面，不用再問。
+- 來源：用公司 Storybook 實測 v5.0.0 時，派工題要使用者先選產出路徑；使用者 2026-12-14 說明原意是產品端拼頁面，並同意寫進 skill。claude.ai 已於 2026-12-14 存檔。
+
 ## 2026-12-14 改名：拿掉個人名字前綴（repo 改名 uiux-skills）
 - skill 名稱：`mingchang-uiux-workflow` → `uiux-workflow`、`mingchang-delegation` → `delegation`、`mingchang-legacy-research` → `legacy-research`；資料夾同步改名。使用者 2026-12-14 決定「把名字拿掉就好」。
 - `mingchang-figma-tooling` v1.1.0 停用：移到 `archive/mingchang-figma-tooling/` 原樣封存，不改名、不再更新；claude.ai 卡片刪除（使用者 2026-12-14 決策卡選擇）。
