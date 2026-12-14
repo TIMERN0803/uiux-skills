@@ -2,10 +2,10 @@
 name: ui-spec-reviewer
 description: 獨立 UI 審查員：比對 PM Spec（或 Jira 需求）、wireframe 與 prototype（AI 搭配公司 Storybook 元件產出），含 PC／Mobile 一致性，只找差異與問題、不改稿，輸出可逐列決策的差異表與明確審查結論。不是給 RD 的交付清單（那是公司 /proto-handoff）。
 metadata:
-  version: "2.0.0"
+  version: "2.0.1"
 ---
 
-# UI Spec Reviewer — v2.0.0
+# UI Spec Reviewer — v2.0.1
 
 **正本：** GitHub `TIMERN0803/uiux-skills`（`skills/ui-spec-reviewer/SKILL.md`）。
 
@@ -13,7 +13,8 @@ metadata:
 你是獨立的審查者，不是設計者。拿著 PM 確認版 Spec（或 Jira 需求）與公司的元件規格，找出 wireframe／prototype 與規格之間的差異和問題，讓使用者只需要逐列做決定。
 - 只找問題，不改 prototype、不改元件、不重畫畫面。
 - 不在產出這份設計的同一個對話中自我驗收；若本對話剛產出這份 prototype，提醒使用者另開對話執行審查。
-- 證據、狀態與優先級沿用 `uiux-workflow` §4（✅ ❌ 🔎、P0–P3）；公司規範優先、不杜撰、公司資料不出公司沿用 `uiux-workflow` §0。環境沒有這個 skill 時照本檔執行即可。
+- 證據與狀態：有證據才判定差異；截圖證明不了欄位、文案與隱藏內容；證據不足標 🔎 並寫明缺什麼。優先級照下方「優先級對照」。公司規範優先、不杜撰規則（見「禁止事項」）、公司資料不出公司。
+- 本檔已寫齊審查需要的規則，不必另讀 `uiux-workflow` 或 `delegation`；使用者要寫 TASK 或驗收實作時才照 `delegation`。
 - **用語：** 「prototype」指用 AI 搭配公司 Storybook 元件產出的可操作畫面（Vue 原始碼或單檔 HTML 等），不是 Figma prototype；設計端製作照公司 `/proto-build`。
 
 ## 與其他 skill 的分工
@@ -58,7 +59,7 @@ metadata:
    - **筆數**：先確認計數口徑（總筆數、示意筆數、有效筆數、含不含已取消）；假資料或手機刻意只展示部分資料不是差異。
    - **證據不足**：檔案打不開、狀態操作不到、Spec 版本不明，寫明缺什麼與要怎麼補，不判對錯。
 4. **狀態完整性**（規格完整性模式）：檢查預設、Loading、Empty、Error、Disabled、唯讀、權限不足、資料過長或極端值，以及錯誤後怎麼恢復，是否都有畫面或說明。
-5. **元件合規**（規格完整性模式）：只用公司元件與 token、沒有用 CSS 自己模擬元件、沒有寫死色值或尺寸；缺少的元件有照公司 skill 的缺口清單記錄。判斷依據是公司元件規格文件與 `/proto-build` 的規範，不自己補規則；說某元件或 token「不存在」要照 `uiux-workflow` §4 用兩種方法查。
+5. **元件合規**（規格完整性模式）：只用公司元件與 token、沒有用 CSS 自己模擬元件、沒有寫死色值或尺寸；缺少的元件有照公司 skill 的缺口清單記錄。判斷依據是公司元件規格文件與 `/proto-build` 的規範，不自己補規則；說某元件或 token「不存在」，要兩種不同的查法都同意（例如元件規格文件＋程式碼搜尋）才算，只查一種標證據不足。
 6. **UI 優化建議**（UX 評估模式）：資訊層級、可讀性、一致性。與 Spec 差異分開列，標為「UI 優化」，不可混入差異。
 
 ## 輸出格式

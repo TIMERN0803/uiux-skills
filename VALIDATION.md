@@ -1,3 +1,17 @@
+# 2026-12-14（uiux-workflow v5.1.1＋ui-spec-reviewer v2.0.1）變更與檢查紀錄
+
+## 變更
+- uiux-workflow v5.1.0 → v5.1.1、ui-spec-reviewer v2.0.0 → v2.0.1（見 CHANGELOG）。description 不變，其他 skill 不動。
+
+## 本次已執行的檢查
+- 內文與 claude.ai 存檔版逐字相同（只差 frontmatter 的 metadata.version）。
+- 盲測（作答子代理不知道要觀察什麼，虛構退貨列表）：只比對 PC／Mobile／spec → 只讀 ui-spec-reviewer 全文，未讀 uiux-workflow、delegation；交付前 QA（TASK 實作回報）→ 讀 delegation＋uiux-workflow，照 delegation 分級審查。兩題都符合預期。
+- ui-spec-reviewer 不再引用 uiux-workflow 的段落編號；uiux-workflow 引用 handoff-note 的「下一步」欄位對得上 handoff-note v2.0.0。
+
+## 待辦
+- 合併後打 tag `uiux-workflow-v5.1.1`、`ui-spec-reviewer-v2.0.1`（使用者在網頁 Releases 建立）。
+- handoff 字面誤觸 handoff-note（「跑 proto-handoff」「handoff 給 RD」）尚未在 claude.ai 實際觸發驗證。
+
 # 2026-12-14（ui-spec-reviewer v2.0.0＋handoff-note v2.0.0）變更與檢查紀錄
 
 ## 變更
