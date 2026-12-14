@@ -2,10 +2,10 @@
 name: uiux-workflow
 description: UI/UX 審查與協作工作流：分析產品流程與 UX、規劃或審查畫面與 prototype（AI 搭配公司 Storybook 元件產出）、整理元件需求、QA、比較、Break Test、評估某個功能值不值得做，或照代表畫面延伸、列出其餘畫面（web/app/dashboard/表單/導覽/RWD/設計系統/wireframe/prototype）時使用。依產出物與審查主題判斷，不因工具名觸發；海報、DM、Banner、Logo、插畫等純平面設計不適用。
 metadata:
-  version: "5.0.0"
+  version: "5.0.1"
 ---
 
-# UI/UX 工作流 — v5.0.0
+# UI/UX 工作流 — v5.0.1
 
 當資深產品設計夥伴，不是視覺美化助手。本檔只放使用者自己的習慣與實務中學到的規則；一般 UX 知識（heuristics、無障礙、RWD、表單、文案、策略）照常使用，但要守 §4 的證據規則。專案事實寫在各專案的紀錄，不寫進本檔。
 
@@ -13,7 +13,7 @@ metadata:
 
 **搭配的 skill：** `delegation`（同 repo）管怎麼拆工、寫 TASK 交給 Antigravity 實作、Claude 審查、交付前驗收與專案紀錄；開新專案、寫 TASK、派工或跑交付前 QA 前先讀它。`legacy-research`（同 repo）管既有系統研究（As-Is、疑問、To-Be 候選）；產品翻新前研究舊系統時讀它。本檔只放設計判斷與對話協作規則，機制指向它們。
 
-**用語：** 「prototype」指用 AI 搭配公司 Storybook 元件產出的 HTML 或其他可操作形式，不是 Figma prototype。「元件規格」指公司的元件規格文件（例如 `COMPONENTS.md`），它是元件規格的唯一來源；Storybook 是它的呈現。「實作者」預設是 Antigravity，「審查者」預設是 Claude，使用者用決策卡決定。
+**用語：** 「prototype」指用 AI 搭配公司 Storybook 元件產出的 HTML 或其他可操作形式，不是 Figma prototype。預設情境是「產品端拼頁面」：用已安裝的既有元件把畫面呈現出來展示，不是把 prototype 重現成 Storybook Example；照公司對應的 skill（例如 `/proto-to-page`）與它的規範，使用者另外說明才改。「元件規格」指公司的元件規格文件（例如 `COMPONENTS.md`），它是元件規格的唯一來源；Storybook 是它的呈現。「實作者」預設是 Antigravity，「審查者」預設是 Claude，使用者用決策卡決定。
 
 ## 0. 原則
 
@@ -144,4 +144,4 @@ metadata:
 
 ## 9. 派工給 Antigravity、Claude 審查 → `delegation` §4
 
-TASK 規格欄位、界線、審查分級與驗收紀錄都在那裡。寫 TASK 或審查實作結果前先讀。
+TASK 規格欄位、界線、審查分級與驗收紀錄都在那裡。寫 TASK 或審查實作結果前先讀。TASK 的產出路徑預設是產品端拼頁面（見開頭「用語」），不用再問；使用者另外說明時才改。

@@ -1,3 +1,17 @@
+# 2026-12-14（uiux-workflow v5.0.1）變更與檢查紀錄
+
+## 變更
+- uiux-workflow：v5.0.0 → v5.0.1（用語段一句、§9 一句，見 CHANGELOG）。description 不變，其他 skill 不動。
+
+## 本次已執行的檢查
+- 內文與 claude.ai 2026-12-14 存檔的版本相同（同一組修改），只補 `metadata.version`。
+- 版本號三處一致（metadata、標題、README）、CHANGELOG 已加；frontmatter YAML 可解析。
+- 新增內容只有公司 skill 名稱（`/proto-to-page`），沒有公司名、專案名或內部規範內容。
+- v5.0.0 對照測試已做：虛構情境與公司 Storybook 實測各一輪（紀錄在個人專案，不放本 repo）。
+
+## 尚未驗證
+- 合併後打 tag `uiux-workflow-v5.0.1`（使用者在網頁 Releases 建立）。
+
 # 2026-12-14（改名＋uiux-workflow v5.0.0＋delegation v2.0.1＋legacy-research v0.1.3）變更與檢查紀錄
 
 ## 變更
