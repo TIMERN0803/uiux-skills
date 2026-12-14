@@ -1,5 +1,14 @@
 # Changelog
 
+## uiux-workflow v5.1.1＋ui-spec-reviewer v2.0.1 — 2026-12-14
+- 來源：5 個 skill 通盤測試（虛構情境）。只要求比對 spec 時，會串讀 ui-spec-reviewer → uiux-workflow → delegation，約 60–65% 用不到；「只審查卻讀 delegation」第 2 次出現。收尾規則照字面可要求多份重疊內容（開場指令＝handoff-note 的「下一步」）。修正稿經 Antigravity 獨立審查後調整。
+- uiux-workflow：
+  - 「搭配的 skill」：依產出決定要不要讀 delegation（開新專案、寫 TASK、派工、寫 REVIEW 檔、跑元件 PR 或 prototype 驗收清單時讀；只比對 spec、UX 審查、元件對照或報版本時不讀；分不出先問）。已讀過的 skill 內容還在對話裡就不重讀。
+  - §1 先報 Skill 版本：只報本對話實際讀過的 skill，不為了報版本另讀。
+  - §1 一個對話一個單元：收尾用 handoff-note 產一份交接（它的「下一步」就是開場指令）；有使用者修正或重工時在待辦加一行「[P3] 候選教訓」；收尾或換對話不等於單元或階段結束。
+- ui-spec-reviewer：把原本指向 uiux-workflow §0、§4 的兩處（證據與狀態、「不存在」要兩種查法）寫進本檔；明寫不必另讀 uiux-workflow 或 delegation，寫 TASK 或驗收實作時才照 delegation。
+- description 不變。
+
 ## ui-spec-reviewer v2.0.0＋handoff-note v2.0.0 — 2026-12-14
 - **重大改版**，配合新工作模式（AI＋公司 Storybook 元件做 prototype、很少用 Figma；Antigravity 實作、Claude 審查、使用者用決策卡決定），與 uiux-workflow v5.1.0、delegation v2.1.0 一致。
 - ui-spec-reviewer：
