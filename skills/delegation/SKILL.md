@@ -2,20 +2,20 @@
 name: delegation
 description: 派工與交付 QA：把元件需求或 prototype 寫成 TASK 規格交給 Antigravity（或其他 AI）實作、由 Claude 審查實作結果、元件 PR 或 prototype 交付前驗收、決定分工與 lead、開新專案的紀錄時使用。設計判斷與審查規則照 uiux-workflow；在公司 repo 工作時，公司 skill 與規範優先。
 metadata:
-  version: "2.0.1"
+  version: "2.1.0"
 ---
 
-# 派工與交付 QA — v2.0.1
+# 派工與交付 QA — v2.1.0
 
 把工作拆成「寫 TASK 規格 → AI 實作 → Claude 審查 → 使用者用決策卡決定 → 記錄 → 驗收」，讓實作和審查由不同的人或模型負責，使用者只做決定。`uiux-workflow` 的規則照樣適用：證據與優先序（其 §4）、規格與現況不一致時的處理（其 §1 「規格、現況與規則不一致時」）、元件與設計系統（其 §6）。下文的 §n 指本檔；「main §n」指 `uiux-workflow`。
 
 **Canonical copy:** GitHub `TIMERN0803/uiux-skills`（`skills/delegation/SKILL.md`）。claude.ai 版本由它存入；`metadata.version`、本標題、CHANGELOG、git tag 四者版本一致。專案 repo 不放副本或摘錄。
 
-**用語：** 「prototype」指用 AI 搭配公司 Storybook 元件產出的 HTML 或其他可操作形式，不是 Figma prototype。「實作者」預設是 Antigravity；「審查者」預設是 Claude。
+**用語：** 「prototype」指用 AI 搭配公司 Storybook 元件產出的 HTML 或其他可操作形式，不是 Figma prototype；預設情境同 `uiux-workflow` 開頭「用語」（設計端 prototype，照 `/proto-build`）。「實作者」預設是 Antigravity；「審查者」預設是 Claude。
 
 ## 0. 原則
 
-- **公司規範優先。** 在公司 repo 或公司專案工作時，公司的 skill（例如 `/ds-add-component`、`/proto-to-storybook`）、元件規格文件（例如 `COMPONENTS.md`）、PR 範本與 CI 設定優先於本檔。本檔只管它們沒管到的部分：怎麼拆工、怎麼寫 TASK、怎麼審查、怎麼驗收和記錄。兩者衝突時照公司的做，在紀錄註明差異。
+- **公司規範優先。** 在公司 repo 或公司專案工作時，公司的 skill（例如 `/proto-build`、`/proto-handoff`、`/ds-add-component`）、元件規格文件（例如 `COMPONENTS.md`）、PR 範本與 CI 設定優先於本檔。本檔只管它們沒管到的部分：怎麼拆工、怎麼寫 TASK、怎麼審查、怎麼驗收和記錄。兩者衝突時照公司的做，在紀錄註明差異。
 - **不杜撰。** 檢查指令、檔名、規範條文都以 repo 內實際存在的內容為準（`package.json` scripts、CI 設定、規格文件）。找不到就問使用者或列為待確認，不自己編。
 - **公司資料不出公司。** 含公司資料的 TASK、審查紀錄、決策紀錄只放在公司允許的位置（本機或公司 Bitbucket／Jira），不放個人 GitHub、雲端或本 skill。
 - **實作和審查分開，使用者做決定。** 實作者不自己驗收；審查者不默默改掉問題；需要判斷的事交給使用者用決策卡（選擇題，main §1）決定。
@@ -50,18 +50,19 @@ metadata:
 每批記開始與結束時間、來回輪數。
 
 **元件 PR 驗收清單**（依公司規範補齊，以公司清單為準）：
-- 規格文件（例如 `COMPONENTS.md`）有對應條目，實作與條目一致；新增或修改元件照公司 skill（例如 `/ds-add-component`）的步驟。
+- 照公司 skill `/ds-add-component` 的流程逐步核對：接線、story、元件規格文件（例如 `COMPONENTS.md`）條目都照它的順序完成，實作與條目一致（更新規格文件才算交付）；它的驗證 gate 全過。順序與 gate 內容以該 skill 為準，本檔不抄。
 - 沒有寫死色值或尺寸，全部用 token（例如 `tokens.css` 的變數）或既有的 Tailwind 設定。
 - 每個狀態與變體都有 story；互動狀態（hover、focus、disabled、loading、error 等，依規格）都看得到。
 - 步驟 1 的自動檢查全過，或差異已由使用者決定接受。
 - 只改了 TASK 範圍內的檔案；沒有新增依賴（除非 TASK 寫明已同意）；沒有略過或停用測試。
 - PR 描述照公司範本；寫明依據（Jira 單、規格段落、決策）與驗證方式。
 
-**Prototype 驗收清單：**
-- 只用公司 Storybook 已有的元件與 token；缺的元件列成元件需求，不在 prototype 裡另做一套。
+**Prototype 驗收清單**（設計端 prototype；公司 skill 為準，本檔只補它沒管到的）：
+- 照 `/proto-build` 的 Definition of Done 逐項核對，保留核對結果。
+- 缺的元件照公司 skill 的缺口清單記錄，不在 prototype 裡另做一套；需要新元件時再寫元件需求。
 - 流程對得上 Jira 需求與已決定的 To-Be；還沒決定的部分標成候選，不當成定案。
-- 主要情境、空狀態、錯誤、載入都有呈現（依需求範圍）。
-- 開啟後 console 0 error；若要轉成 story，照公司 skill（例如 `/proto-to-storybook`）。
+- 定稿交付時，交付清單照 `/proto-handoff`。
+- `/proto-to-page`（RD 做產品頁面）與 `/proto-to-storybook`（DS 團隊做 Example）的驗證 gate 不拿來驗設計端 prototype；使用者另外說明時才改。
 
 ## 3. 專案紀錄
 
