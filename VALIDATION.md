@@ -1,3 +1,19 @@
+# 2026-12-14（ui-spec-reviewer v2.0.0＋handoff-note v2.0.0）變更與檢查紀錄
+
+## 變更
+- ui-spec-reviewer v1.1.2 → v2.0.0；handoff-note v1.0.0（只在 claude.ai）→ v2.0.0，首次放進 repo（見 CHANGELOG）。其他 skill 不動。
+
+## 本次已執行的檢查
+- 改版前 claude.ai 版本與 repo 相同（ui-spec-reviewer 只差標題行）；handoff-note 以 claude.ai v1.0.0 為底改寫。
+- 兩個 SKILL.md 搜尋 `mingchang`、`Codex`、`Figwright`、`明彰`：0 筆；`Figma` 只剩「不是 Figma prototype」用語說明。
+- 引用的公司 skill（`/proto-build`、`/proto-handoff`）在公司 repo 實際存在（使用者本機唯讀核對，內容未複製）；只寫指向與分工，不抄公司內文。
+- 引用 `uiux-workflow` §0、§4，`delegation` §3、§4 都對得上目前版本的段落。
+- 版本號三處一致（metadata、標題、README）、CHANGELOG 已加；frontmatter YAML 可解析。
+
+## 尚未驗證
+- claude.ai 存檔後確認標題版號；合併後打 tag `ui-spec-reviewer-v2.0.0`、`handoff-note-v2.0.0`（使用者在網頁 Releases 建立）。
+- 尚未做有／無 skill 對照測試與觸發測試（特別是「handoff」一詞在公司情境會不會誤觸發 handoff-note）。
+
 # 2026-12-14（uiux-workflow v5.1.0＋delegation v2.1.0）變更與檢查紀錄
 
 ## 變更

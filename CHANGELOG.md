@@ -1,5 +1,21 @@
 # Changelog
 
+## ui-spec-reviewer v2.0.0＋handoff-note v2.0.0 — 2026-12-14
+- **重大改版**，配合新工作模式（AI＋公司 Storybook 元件做 prototype、很少用 Figma；Antigravity 實作、Claude 審查、使用者用決策卡決定），與 uiux-workflow v5.1.0、delegation v2.1.0 一致。
+- ui-spec-reviewer：
+  - 比對對象從「Figma UI」改成 prototype（原始碼優先，其次打包 HTML）；wireframe 或其他設計稿改成任何形式的選填輸入。
+  - 新增「與其他 skill 的分工」表：本 skill 是 prototype 對 Spec 的差異表（S 編號）；設計端製作照公司 `/proto-build`、定稿後給 RD 的交付清單照公司 `/proto-handoff`、TASK 驗收照 `delegation` §4。已有交付清單時可當輸入，S 號不和公司編號混用。
+  - 讀取步驟改成先讀原始碼、再實際操作看隱藏內容；截圖證明不了隱藏內容。
+  - 步驟 5「Design System 合規」（Text Style、detach instance 等 Figma 項目）改成「元件合規」：只用公司元件與 token、不用 CSS 模擬、缺口照公司缺口清單；依據公司元件規格與 `/proto-build`。
+  - 拿掉舊 skill 名稱（`mingchang-uiux-workflow`、`mingchang-figma-tooling`、`mingchang-delegation`）、Codex、交接 repo 與 R 號；「明彰」改「使用者」；P0 的「金融資訊」改一般說法；待確認問題的回答者加 PL／SA／RD；禁止事項加「公司資料不出公司」。
+  - description 改寫（prototype、Jira 需求、和 `/proto-handoff` 的區別）。
+- handoff-note（首次進 repo；之前只存在 claude.ai，v1.0.0）：
+  - 情境改成流程分析、prototype、元件需求、派工或審查的對話交接；明寫給 RD 的交付清單照公司 `/proto-handoff`、專案狀態卡照 `delegation` §3，本 skill 不取代。
+  - 「工具與環境狀態」的 Figwright／Figma／Codex 改成 repo／分支／PR、prototype 位置、派工（TASK 與 Antigravity 進度）、skill 版本。
+  - **拿掉 Notion 工作台同步**（使用者 2026-12-14 決策卡選擇「整段拿掉」）；只輸出文字，不建卡片。
+  - 新增：公司專案的交接文字不寫進個人雲端；「明彰」改「使用者」；保留既有編號（審查 S 號、公司清單編號、TASK 修正項目）。
+  - description 改寫（拿掉 Notion、加上和 `/proto-handoff` 的區別）。
+
 ## uiux-workflow v5.1.0＋delegation v2.1.0 — 2026-12-14
 - 來源：使用者本機的公司 design system repo 實際有 8 個公司 skill（先前只讀過 PRD 描述的 6 個）。其中設計端做 prototype 的是 `/proto-build`、交付清單是 `/proto-handoff`；`/proto-to-page` 是 RD 把 prototype 做成產品頁面、`/proto-to-storybook` 是 DS 團隊做 Example。本檔只寫指向，不抄公司內容。
 - uiux-workflow：
