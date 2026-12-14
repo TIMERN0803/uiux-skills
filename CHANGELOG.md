@@ -1,5 +1,19 @@
 # Changelog
 
+## uiux-workflow v5.1.0＋delegation v2.1.0 — 2026-12-14
+- 來源：使用者本機的公司 design system repo 實際有 8 個公司 skill（先前只讀過 PRD 描述的 6 個）。其中設計端做 prototype 的是 `/proto-build`、交付清單是 `/proto-handoff`；`/proto-to-page` 是 RD 把 prototype 做成產品頁面、`/proto-to-storybook` 是 DS 團隊做 Example。本檔只寫指向，不抄公司內容。
+- uiux-workflow：
+  - 開頭「用語」：v5.0.1 寫的「產品端拼頁面、照 `/proto-to-page`」改成「設計端做討論用的可操作畫面、照 `/proto-build`，定稿交付清單照 `/proto-handoff`」，並說明另外兩個是 RD／DS 團隊的情境。
+  - §0 公司 skill 例子改成 `/proto-build`、`/proto-handoff`、`/ds-add-component`。
+  - §2 對照既有元件庫：先讀公司 prototype 製作規範與元件規格文件（位置以公司 skill 為準）再對照 Storybook；在公司做 prototype 時缺口照公司 skill 的缺口清單記錄（用既有元件組出來的也照它記），三層只用來標示類別。
+  - §7 QA：設計端 prototype 另照 `/proto-build` 的 Definition of Done。
+  - §9：TASK 產出預設改成設計端 prototype（照 `/proto-build`）。
+- delegation：
+  - 用語補「預設情境同 uiux-workflow」；§0 公司 skill 例子同上。
+  - §2 元件 PR 驗收：照 `/ds-add-component` 的流程逐步核對接線、story、元件規格條目與驗證 gate，以該 skill 為準。
+  - §2 Prototype 驗收：改成照 `/proto-build` 的 Definition of Done 核對、缺口照公司清單、交付清單照 `/proto-handoff`；RD 與 DS 團隊 skill 的 gate 不拿來驗設計端 prototype。
+- description 不變。
+
 ## uiux-workflow v5.0.1 — 2026-12-14
 - 開頭「用語」的 prototype 補一句：預設情境是「產品端拼頁面」（用已安裝的既有元件呈現畫面展示），不是重現成 Storybook Example；照公司對應的 skill（例如 `/proto-to-page`）與它的規範，使用者另外說明才改。
 - §9 補一句：TASK 的產出路徑預設是產品端拼頁面，不用再問。

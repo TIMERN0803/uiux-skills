@@ -1,3 +1,18 @@
+# 2026-12-14（uiux-workflow v5.1.0＋delegation v2.1.0）變更與檢查紀錄
+
+## 變更
+- uiux-workflow v5.0.1 → v5.1.0、delegation v2.0.1 → v2.1.0（見 CHANGELOG）。description 不變，其他 skill 不動。
+
+## 本次已執行的檢查
+- 內文與這次提給 claude.ai 的修改相同（同一組替換），只補 `metadata.version`。
+- 版本號三處一致（metadata、標題、README）、CHANGELOG 已加。
+- 新增內容只有公司 skill 名稱與「照它的 Definition of Done／gate」這類指向，沒有公司名、專案名或公司規範內文。
+- 引用的公司 skill 名稱都在公司 repo 實際存在（使用者本機唯讀核對，內容未複製）。
+
+## 尚未驗證
+- claude.ai 存檔後確認標題版號；合併後打 tag `uiux-workflow-v5.1.0`、`delegation-v2.1.0`（使用者在網頁 Releases 建立）。
+- 尚未做有／無 skill 對照測試。
+
 # 2026-12-14（uiux-workflow v5.0.1）變更與檢查紀錄
 
 ## 變更
