@@ -1,11 +1,11 @@
 ---
-name: mingchang-legacy-research
+name: legacy-research
 description: 既有系統研究：產品翻新或改版前（例如桌機或 C++ 系統改成 Web），研究舊系統、整理 As-Is、釐清疑問、提出 To-Be 候選並交給有權責的人決定時使用。只提供方法。
 metadata:
-  version: "0.1.2"
+  version: "0.1.3"
 ---
 
-# 既有系統研究 — v0.1.2
+# 既有系統研究 — v0.1.3
 
 研究一套正在使用的舊系統，把「現在怎麼運作」和「之後要怎麼改」分開記錄，讓每個改版提案都看得出根據，也讓有權責的人能逐項決定。
 

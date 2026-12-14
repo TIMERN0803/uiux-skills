@@ -1,3 +1,22 @@
+# 2026-12-14（改名＋uiux-workflow v5.0.0＋delegation v2.0.1＋legacy-research v0.1.3）變更與檢查紀錄
+
+## 變更
+- 三個 skill 拿掉 `mingchang-` 前綴；figma-tooling 封存；uiux-workflow 改版 v5.0.0（見 CHANGELOG）。ui-spec-reviewer 不動（內文舊名稱留到 2027-01-07 前改版時更新）。
+
+## 本次已執行的檢查
+- `skills/` 內三個 SKILL.md 搜尋 `mingchang`、`Codex`、`figma`：0 筆（`Figma prototype` 用語說明除外）。
+- delegation 引用主 Skill 的 §1（決策卡、規格與現況不一致）、§4（證據）、§6（元件與設計系統）都對得上 v5.0.0 的段落；主 Skill 指向 delegation §1–§4、legacy-research 都存在。
+- 版本號三處一致（metadata、標題、README）、CHANGELOG 已加；frontmatter YAML 可解析。
+- 不含公司或客戶資料：只有一般工具名（Jira、Storybook、Antigravity、`COMPONENTS.md`、`tokens.css`）與公司 skill 名稱，沒有公司名、專案名或內部規範內容。
+
+## 尚未驗證
+- 合併後：使用者在 Settings 把 repo 改名為 `uiux-skills`；打 tag `uiux-workflow-v5.0.0`、`delegation-v2.0.1`、`legacy-research-v0.1.3`。
+- claude.ai：用新名稱存三個 skill，刪除 `mingchang-uiux-workflow`、`mingchang-delegation`、`mingchang-legacy-research`、`mingchang-figma-tooling` 四張卡片；存檔後確認標題版號。
+- uiux-workflow v5.0.0 尚未做有／無 skill 對照測試與自動觸發測試。
+- ui-spec-reviewer、handoff-note 仍引用舊名稱。
+
+---
+
 # 2026-12-11（mingchang-delegation v2.0.0＋mingchang-legacy-research v0.1.2）變更與檢查紀錄
 
 ## 變更

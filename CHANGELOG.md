@@ -1,5 +1,32 @@
 # Changelog
 
+## 2026-12-14 改名：拿掉個人名字前綴（repo 改名 uiux-skills）
+- skill 名稱：`mingchang-uiux-workflow` → `uiux-workflow`、`mingchang-delegation` → `delegation`、`mingchang-legacy-research` → `legacy-research`；資料夾同步改名。使用者 2026-12-14 決定「把名字拿掉就好」。
+- `mingchang-figma-tooling` v1.1.0 停用：移到 `archive/mingchang-figma-tooling/` 原樣封存，不改名、不再更新；claude.ai 卡片刪除（使用者 2026-12-14 決策卡選擇）。
+- repo `TIMERN0803/mingchang-uiux-workflow` → `TIMERN0803/uiux-skills`（使用者 2026-12-14 決策卡選擇，合併後由使用者在 Settings 改名）。各 skill 的正本位置改寫新名稱。
+- README 改寫：版本表、改名說明、claude.ai 更新方式；移除 Codex 安裝說明（不再使用 Codex）。舊版 CHANGELOG／VALIDATION 條目與 `docs/` 裡的舊名稱不改。
+
+## uiux-workflow v5.0.0 — 2026-12-14
+- **重大改版**，配合新工作模式（AI＋公司 Storybook 元件做 prototype、很少用 Figma；Antigravity 實作、Claude 審查、使用者用決策卡決定），與 `delegation` v2.0.0 一致：
+  - 全文改繁中；name 改 `uiux-workflow`，標題改「UI/UX 工作流」。
+  - §0 新增：公司規範優先、不杜撰、公司資料不出公司（同 delegation §0）。開頭新增用語（prototype、元件規格、實作者、審查者）。
+  - 拿掉 Figma 專屬內容：§1 Figma 留言、📦 Archive 頁、Figma Mirror；§4 「Visible」與覆寫判斷；§6 Figma 公版起手、元件庫契約、slot、側邊色條、圖示尺寸、元件庫衛生兩輪；§7.5 掃描未綁定值與固定框架檢查；§9 Plugin API、§10 工具分流（指向 figma-tooling 的部分全刪）。
+  - §1 改寫成 Storybook 情境：共用元件從源頭改（走元件需求）、改 prop 預設值會擴散、批次修改共用元件／token／story 要逐項同意、給 PM／工程的備註放公司習慣的位置、舊版照紀錄留存。
+  - §2 新增「流程分析」「既有系統改版（指向 legacy-research）」「對照既有元件庫（缺少分三層）」；原 Existing-project intake（Figma 版）移除；Break Test 可以在可執行的 prototype／Storybook 實測，實測確認才標 ❌。
+  - §4 「不存在」兩種方法改成元件規格＋程式碼、Storybook＋程式碼；補「Storybook 有 story 不代表產品裡的用法正確」。
+  - §5 預設慣例：行為與文案慣例（Desktop／Mobile、表格、清單與卡片、操作與回饋、文案）併回 SKILL.md；視覺數值照公司 token 與元件規格；`references/design-conventions.md` 移到 `archive/`。Taste 參考的用法移除。
+  - §6 改成「元件規格是唯一來源、先找再做、缺的寫成元件需求（欄位）、變體 vs props、token、狀態要齊」。
+  - §7 畫面延伸改成 prototype 版本；QA 加「只用公司元件與 token、console 0 error、鍵盤與焦點」。
+  - §8 指向 `delegation` §3；原 §11「Delegating execution to Codex」改成 §9「派工給 Antigravity、Claude 審查」指向 `delegation` §4。原 §9、§10 刪除，編號重排。
+  - description 改寫：加入流程分析、prototype（AI＋Storybook）、元件需求。
+- 測試：尚未做有／無 skill 對照與觸發測試。
+
+## delegation v2.0.1 — 2026-12-14
+- 改名（原 `mingchang-delegation`），標題改「派工與交付 QA」；內文的 `mingchang-uiux-workflow` 改 `uiux-workflow`，引用主 Skill §1 的段名改成繁中「規格、現況與規則不一致時」，§6 改稱「元件與設計系統」；正本位置改 `TIMERN0803/uiux-skills`。規則不變。
+
+## legacy-research v0.1.3 — 2026-12-14
+- 改名（原 `mingchang-legacy-research`），內文不變。
+
 ## mingchang-legacy-research v0.1.2 — 2026-12-11
 - 新 skill，同步 claude.ai 上已存的 v0.1.2（內文逐字照 claude.ai 版本，只補 `metadata.version`）。v0.1.0、v0.1.1 只存在 claude.ai，沒有進 repo。
 - 內容：研究既有系統，As-Is 與 To-Be 分開記錄；來源標記 M 手冊、U 實機、O 待釐清、H 推測或候選，公司 AI 與同事的回答寫來源＋日期；只放方法，公司資料不進本 skill 或個人 repo。

@@ -1,15 +1,15 @@
 ---
-name: mingchang-delegation
-description: 派工與交付 QA：把元件需求或 prototype 寫成 TASK 規格交給 Antigravity（或其他 AI）實作、由 Claude 審查實作結果、元件 PR 或 prototype 交付前驗收、決定分工與 lead、開新專案的紀錄時使用。設計判斷與審查規則照 mingchang-uiux-workflow；在公司 repo 工作時，公司 skill 與規範優先。
+name: delegation
+description: 派工與交付 QA：把元件需求或 prototype 寫成 TASK 規格交給 Antigravity（或其他 AI）實作、由 Claude 審查實作結果、元件 PR 或 prototype 交付前驗收、決定分工與 lead、開新專案的紀錄時使用。設計判斷與審查規則照 uiux-workflow；在公司 repo 工作時，公司 skill 與規範優先。
 metadata:
-  version: "2.0.0"
+  version: "2.0.1"
 ---
 
-# Mingchang Delegation — v2.0.0
+# 派工與交付 QA — v2.0.1
 
-把工作拆成「寫 TASK 規格 → AI 實作 → Claude 審查 → 使用者用決策卡決定 → 記錄 → 驗收」，讓實作和審查由不同的人或模型負責，使用者只做決定。`mingchang-uiux-workflow` 的規則照樣適用：證據與優先序（其 §4）、規格與現況不一致時的處理（其 §1 「When the spec, the current state and the rules disagree」）、元件庫契約（其 §6）。下文的 §n 指本檔；「main §n」指 `mingchang-uiux-workflow`。
+把工作拆成「寫 TASK 規格 → AI 實作 → Claude 審查 → 使用者用決策卡決定 → 記錄 → 驗收」，讓實作和審查由不同的人或模型負責，使用者只做決定。`uiux-workflow` 的規則照樣適用：證據與優先序（其 §4）、規格與現況不一致時的處理（其 §1 「規格、現況與規則不一致時」）、元件與設計系統（其 §6）。下文的 §n 指本檔；「main §n」指 `uiux-workflow`。
 
-**Canonical copy:** GitHub `TIMERN0803/mingchang-uiux-workflow`（`skills/mingchang-delegation/SKILL.md`）。claude.ai 版本由它存入；`metadata.version`、本標題、CHANGELOG、git tag 四者版本一致。專案 repo 不放副本或摘錄。
+**Canonical copy:** GitHub `TIMERN0803/uiux-skills`（`skills/delegation/SKILL.md`）。claude.ai 版本由它存入；`metadata.version`、本標題、CHANGELOG、git tag 四者版本一致。專案 repo 不放副本或摘錄。
 
 **用語：** 「prototype」指用 AI 搭配公司 Storybook 元件產出的 HTML 或其他可操作形式，不是 Figma prototype。「實作者」預設是 Antigravity；「審查者」預設是 Claude。
 
