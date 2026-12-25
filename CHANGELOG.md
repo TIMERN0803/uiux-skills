@@ -1,5 +1,16 @@
 # Changelog
 
+## uiux-workflow v5.2.0＋delegation v2.1.1 — 2026-12-25
+- 來源：用影片〈新一代 Skills 的 4 個設計原則〉（Brian 的產品設計手帳，2026-12-09）對照 5 個 skill，Claude 與 Codex（gpt-6.3-astra，唯讀）各自獨立審查，使用者同意後修改。拆成多個檔案的建議這次不採用。
+- uiux-workflow：
+  - §2 完整、流程分析、Break Test 與 §6 元件需求各補「完成條件」。
+  - §2 新增「完成與停下要分開」：沒達到條件就寫出缺哪幾項；等使用者決定不說成完成，不受影響的部分先做完。
+  - §1 先報 Skill 版本：和狀態卡的版本不同時，從「停下等決定」改成說明差異後繼續；差異會改變這次做法或推翻已確認的決定時才先問。
+  - **description 改寫**：縮窄成設計判斷，逐項比對 Spec 指向 ui-spec-reviewer，派工與交付前驗收指向 delegation。
+- delegation：
+  - §2 再驗：原本「新發現另列下一批」和 §4「必修擋交付」有歧義。改成新問題照 §4 分級：必修仍擋交付並在這一批修完再驗，應修由使用者決定，建議另列下一批。
+  - description 不變。
+
 ## uiux-workflow v5.1.1＋ui-spec-reviewer v2.0.1 — 2026-12-14
 - 來源：5 個 skill 通盤測試（虛構情境）。只要求比對 spec 時，會串讀 ui-spec-reviewer → uiux-workflow → delegation，約 60–65% 用不到；「只審查卻讀 delegation」第 2 次出現。收尾規則照字面可要求多份重疊內容（開場指令＝handoff-note 的「下一步」）。修正稿經 Antigravity 獨立審查後調整。
 - uiux-workflow：
