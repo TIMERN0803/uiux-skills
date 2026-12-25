@@ -1,3 +1,11 @@
+# 2026-12-25（uiux-workflow v5.2.0＋delegation v2.1.1）變更與檢查紀錄
+
+- uiux-workflow v5.1.1 → v5.2.0（description 有改）、delegation v2.1.0 → v2.1.1（description 不變），見 CHANGELOG。其他 skill 不動。
+- 兩份都先在 claude.ai 以提案卡存檔，再用同一組修改同步到這裡，補回 `metadata.version`。
+- 已檢查：每處舊文字在原檔只出現一次才替換；`metadata.version`、標題、README、CHANGELOG 版本一致；description 未超過 1024 字元。
+- 未檢查：沒有做有／無修改的對照測試，也沒有測新 description 的實際觸發。第一次使用時留意該用 uiux-workflow 時有沒有啟用。
+- 合併後打 tag `uiux-workflow-v5.2.0`、`delegation-v2.1.1`（使用者在網頁 Releases 建立）。
+
 # 2026-12-14（uiux-workflow v5.1.1＋ui-spec-reviewer v2.0.1）變更與檢查紀錄
 
 ## 變更
